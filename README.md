@@ -1,56 +1,48 @@
-# Welcome to your Expo app 👋
+# City Roulette 🎲
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Don't know what to do tonight? Spin the wheel.**
 
-## Get started
+City Roulette is a mobile app for Parisians (25–35) who want a quick idea for an outing.
+Tap **"Surprise me"** and get one random activity picked from well-known city blogs,
+with a short summary and a link to the original article.
 
-1. Install dependencies
+> Status: early development — the MVP (the roulette) is being built. Data is mocked for now.
 
-   ```bash
-   npm install
-   ```
+## Features
 
-2. Start the app
+- **Roulette (MVP)** — one tap, one random outing idea, with a "when" filter (tonight / this weekend).
+- *Planned:* filterable list, Tinder-style swipe with favorites, more cities.
 
-   ```bash
-   npx expo start
-   ```
+## Content policy
 
-In the output, you'll find options to open the app in a
+City Roulette does **not** copy blog content. Each activity shows only a title, a short
+summary and a link to the source article, credited to its blog. Data comes from official
+RSS feeds, in line with each site's terms of use.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Tech stack
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- [Expo](https://expo.dev) (SDK 58) + [Expo Router](https://docs.expo.dev/router/introduction/)
+- TypeScript
+- Mock data by default; RSS feeds later (switch via `EXPO_PUBLIC_DATA_PROVIDER`)
 
-## Get a fresh project
+## Run locally
 
-When you're ready, run:
+Requirements: Node.js (LTS) and the [Expo Go](https://expo.dev/go) app on your phone.
 
 ```bash
-npm run reset-project
+git clone <repo-url>
+cd city-roulette
+npm install
+cp .env.example .env
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Scan the QR code with Expo Go, or press `w` to open it in your browser.
 
-### Other setup steps
+## Screenshots
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+_Coming soon._
 
-## Learn more
+## License
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+MIT — see [LICENSE](LICENSE).
