@@ -23,8 +23,9 @@ avec une fiche courte et un lien vers l'article source.
 - `src/app/` — écrans et routes (Expo Router : chaque fichier = un écran)
 - `src/components/` — composants réutilisables
 - `src/constants/`, `src/hooks/` — thème, hooks
-- `src/mocks/` — données fictives réalistes (à créer)
-- `src/data/` — interface du fournisseur d'activités + implémentations mock/real (à créer)
+- `src/mocks/` — données fictives réalistes (`activities.ts` : 20 activités à Paris)
+- `src/data/` — type `Activity`, interface `ActivityProvider` + implémentations mock/real ;
+  les écrans importent uniquement `activityProvider` depuis `@/data`
 
 ## Variables d'environnement
 Voir `.env.example`. `EXPO_PUBLIC_DATA_PROVIDER=mock|real`.
@@ -44,6 +45,11 @@ Ne jamais commiter `.env`.
 - 2026-11-11 — Projet créé (Expo SDK 58, modèle par défaut, git initialisé). Cadrage fait.
   Prochaine étape : nettoyer le modèle Expo et définir le modèle de données « Activité » + les mocks.
   Blocages : aucun.
+- 2026-11-12 — Modèle Expo nettoyé (plus d'onglets, simple pile d'écrans). Type `Activity`,
+  20 activités mockées et `ActivityProvider` (mock / real) en place. L'écran d'accueil affiche
+  le nombre d'activités chargées (écran temporaire). Types, lint et web vérifiés.
+  Prochaine étape : écran « Surprends-moi » (tirage au hasard + fiche + lien source).
+  Blocages : aucun. Question ouverte : langue de l'interface (anglais ou français ?).
 
 ## Décisions
 <!-- Claude ajoute ici les choix importants : date — décision — pourquoi -->
@@ -52,11 +58,13 @@ Ne jamais commiter `.env`.
 - 2026-11-11 — MVP = roulette uniquement. Liste filtrable puis swipe viendront après. Pourquoi : c'est le cœur de la vision et le plus simple ; les 3 modes partagent les mêmes données, donc les suivants coûteront peu.
 - 2026-11-11 — Stack Expo + Expo Router + TypeScript, données mockées d'abord. Pourquoi : gratuit, fonctionne sans clé.
 - 2026-11-11 — Sources : flux RSS officiels, résumé court + lien, pas de copie. Pourquoi : droit d'auteur et CGU des blogs.
+- 2026-11-12 — `ActivityProvider` asynchrone (renvoie une Promise), même pour le mock. Pourquoi : la vraie source passera par le réseau ; les écrans n'auront pas à changer.
+- 2026-11-12 — Le provider « real » lève une erreur claire tant qu'il n'existe pas. Pourquoi : éviter une liste vide silencieuse difficile à diagnostiquer.
 
 ## Feuille de route
 - [ ] MVP — Roulette
-  - [ ] Modèle de données `Activity` + ~20 activités mockées à Paris
-  - [ ] Interface `ActivityProvider` (mock / real) pilotée par `EXPO_PUBLIC_DATA_PROVIDER`
+  - [x] Modèle de données `Activity` + ~20 activités mockées à Paris
+  - [x] Interface `ActivityProvider` (mock / real) pilotée par `EXPO_PUBLIC_DATA_PROVIDER`
   - [ ] Écran « Surprends-moi » : tirage au hasard + fiche courte + lien vers la source
   - [ ] Filtre « quand » (ce soir / ce week-end)
 - [ ] Vraies données : lecture des flux RSS de 1-2 blogs (après vérification des CGU)
