@@ -50,6 +50,12 @@ Ne jamais commiter `.env`.
   le nombre d'activités chargées (écran temporaire). Types, lint et web vérifiés.
   Prochaine étape : écran « Surprends-moi » (tirage au hasard + fiche + lien source).
   Blocages : aucun. Question ouverte : langue de l'interface (anglais ou français ?).
+- 2026-11-12 — Brouillon v0.1 de `docs/product.md` (vision long/court terme, jalons M1-M3,
+  EPICs + US). Objectif court terme choisi : vitrine portfolio. Backlog géré sans Jira :
+  `docs/cockpit/backlog.json` + cockpit HTML qui le lit (à construire après validation).
+  Prochaine étape : Thomas relit `docs/product.md` (hypothèses ⚠️ + 4 questions ouvertes),
+  puis migration en JSON + cockpit, puis écran « Surprends-moi ».
+  Blocages : en attente de la relecture de Thomas.
 
 ## Décisions
 <!-- Claude ajoute ici les choix importants : date — décision — pourquoi -->
