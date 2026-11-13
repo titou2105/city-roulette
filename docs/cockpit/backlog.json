@@ -1,0 +1,313 @@
+{
+  "project": "City Roulette",
+  "updatedAt": "2026-11-13",
+  "visionDoc": "../product.md",
+  "statuses": {
+    "todo": "À faire",
+    "in_progress": "En cours",
+    "done": "Fait"
+  },
+  "sizes": {
+    "S": "1 session",
+    "M": "2 sessions",
+    "L": "3+ sessions"
+  },
+  "milestones": [
+    {
+      "id": "M1",
+      "title": "Roulette jouable",
+      "goal": "L'expérience cœur marche en local, sur mock, en EN/FR.",
+      "estimate": "~5 sessions",
+      "targetDate": null
+    },
+    {
+      "id": "M2",
+      "title": "Démo en ligne",
+      "goal": "URL publique + README portfolio.",
+      "estimate": "~3 sessions",
+      "targetDate": "2026-12-01"
+    },
+    {
+      "id": "M3",
+      "title": "Vraies données",
+      "goal": "Sorties réelles issues d'1-2 blogs, collecte automatique.",
+      "estimate": "~4 sessions",
+      "targetDate": null
+    },
+    {
+      "id": "LATER",
+      "title": "Après le MVP",
+      "goal": "EPICs pas encore découpés en US.",
+      "estimate": null,
+      "targetDate": null
+    }
+  ],
+  "epics": [
+    {
+      "id": "E1",
+      "milestone": "M1",
+      "title": "Roulette « Surprends-moi »",
+      "description": "Le cœur du produit : tirer une sortie au hasard."
+    },
+    {
+      "id": "E2",
+      "milestone": "M1",
+      "title": "Fiche activité",
+      "description": "Donner juste assez d'infos pour décider, puis renvoyer vers la source."
+    },
+    {
+      "id": "E3",
+      "milestone": "M2",
+      "title": "Déploiement web",
+      "description": "Une démo publique, à jour à chaque push."
+    },
+    {
+      "id": "E4",
+      "milestone": "M2",
+      "title": "Vitrine portfolio",
+      "description": "Comprendre le projet et la démarche en 1 minute."
+    },
+    {
+      "id": "E5",
+      "milestone": "M3",
+      "title": "Sorties réelles depuis les blogs (RSS)",
+      "description": "Remplacer les mocks par des sorties réelles, collectées automatiquement."
+    },
+    {
+      "id": "E6",
+      "milestone": "LATER",
+      "title": "Mode liste filtrable",
+      "description": "Parcourir et filtrer (quand, budget, catégorie, quartier)."
+    },
+    {
+      "id": "E7",
+      "milestone": "LATER",
+      "title": "Mode swipe",
+      "description": "Faire défiler les sorties, garder celles qui plaisent."
+    },
+    {
+      "id": "E8",
+      "milestone": "LATER",
+      "title": "Likes, préférences et compte",
+      "description": "Liker et garder ses sorties. Étape 1 : sur le téléphone, sans compte. Étape 2 : compte optionnel (Supabase) pour synchroniser."
+    },
+    {
+      "id": "E9",
+      "milestone": "LATER",
+      "title": "Personnalisation",
+      "description": "Goûts, budget, « avec qui » ; résumés et propositions adaptés par LLM."
+    },
+    {
+      "id": "E10",
+      "milestone": "LATER",
+      "title": "Multi-villes",
+      "description": "Lyon, puis Montréal (une ville = une liste de sources)."
+    },
+    {
+      "id": "E11",
+      "milestone": "LATER",
+      "title": "Partage",
+      "description": "Envoyer une sortie à un ami en un geste."
+    },
+    {
+      "id": "E12",
+      "milestone": "LATER",
+      "title": "App mobile publiée",
+      "description": "Build EAS et publication sur les stores."
+    },
+    {
+      "id": "E13",
+      "milestone": "LATER",
+      "title": "Compte Instagram « top du moment »",
+      "description": "Canal marketing hors app : sélection régulière issue des données de l'app, avec nos propres visuels et les sources citées."
+    }
+  ],
+  "stories": [
+    {
+      "id": "US-1.1",
+      "epic": "E1",
+      "title": "Tirer une sortie",
+      "story": "En tant qu'utilisateur indécis, je veux appuyer sur un bouton « Surprends-moi » afin d'obtenir une idée de sortie sans chercher.",
+      "criteria": [
+        "Un appui affiche une activité tirée au hasard parmi celles disponibles.",
+        "Deux tirages d'affilée ne donnent pas la même activité (sauf s'il n'y en a qu'une).",
+        "Un état de chargement s'affiche pendant la récupération des données."
+      ],
+      "size": "M",
+      "status": "todo"
+    },
+    {
+      "id": "US-1.2",
+      "epic": "E1",
+      "title": "Relancer",
+      "story": "En tant qu'utilisateur, je veux relancer le tirage si la proposition ne me plaît pas, afin de trouver vite une sortie qui me tente.",
+      "criteria": [
+        "Un bouton « Relancer » est visible sur la fiche.",
+        "Les activités déjà vues pendant la session ne reviennent qu'après avoir toutes été vues."
+      ],
+      "size": "S",
+      "status": "todo"
+    },
+    {
+      "id": "US-1.3",
+      "epic": "E1",
+      "title": "Filtrer par moment",
+      "story": "En tant qu'utilisateur, je veux choisir « ce soir » ou « ce week-end » avant de tirer, afin de n'avoir que des sorties faisables au bon moment.",
+      "criteria": [
+        "Un choix « Ce soir / Ce week-end / Peu importe » est visible avant le tirage.",
+        "Le tirage ne propose que des activités compatibles avec le choix."
+      ],
+      "size": "S",
+      "status": "todo",
+      "note": "Plan B : reportable après la démo si on glisse avant le 1er décembre."
+    },
+    {
+      "id": "US-1.4",
+      "epic": "E1",
+      "title": "Cas d'erreur",
+      "story": "En tant qu'utilisateur, je veux un message clair si aucune activité n'est disponible ou si le chargement échoue, afin de ne pas rester devant un écran vide.",
+      "criteria": [
+        "Un message explicite et un bouton « Réessayer » s'affichent en cas d'erreur."
+      ],
+      "size": "S",
+      "status": "todo"
+    },
+    {
+      "id": "US-1.5",
+      "epic": "E1",
+      "title": "Interface bilingue EN/FR",
+      "story": "En tant qu'utilisateur, je veux l'app dans ma langue (anglais ou français), afin de la comprendre sans effort.",
+      "criteria": [
+        "La langue suit celle du téléphone ou du navigateur, avec l'anglais par défaut.",
+        "Tous les textes passent par des fichiers de traduction en / fr."
+      ],
+      "size": "S",
+      "status": "todo",
+      "note": "À faire en premier, pour que chaque écran suivant soit bilingue dès sa livraison (voir DoD)."
+    },
+    {
+      "id": "US-2.1",
+      "epic": "E2",
+      "title": "Lire la fiche",
+      "story": "En tant qu'utilisateur, je veux voir le titre, le résumé, la catégorie, le quartier et le prix indicatif, afin de décider en quelques secondes.",
+      "criteria": [
+        "Le résumé fait 2 phrases maximum.",
+        "La catégorie et le prix sont affichés de façon visuelle (icône ou badge)."
+      ],
+      "size": "S",
+      "status": "todo"
+    },
+    {
+      "id": "US-2.2",
+      "epic": "E2",
+      "title": "Ouvrir l'article source",
+      "story": "En tant qu'utilisateur, je veux ouvrir l'article du blog d'un geste, afin d'avoir tous les détails (horaires, adresse, réservation).",
+      "criteria": [
+        "Le nom du blog est toujours affiché.",
+        "Le lien s'ouvre dans le navigateur intégré sur mobile et dans un nouvel onglet sur le web."
+      ],
+      "size": "S",
+      "status": "todo"
+    },
+    {
+      "id": "US-2.3",
+      "epic": "E2",
+      "title": "Identité visuelle minimale",
+      "story": "En tant que visiteur de la démo, je veux une interface soignée et cohérente, afin d'avoir envie de l'utiliser (et que le portfolio soit crédible).",
+      "criteria": [
+        "Palette de couleurs, typographie et icône d'app définies.",
+        "L'écran fonctionne en thème clair et sombre."
+      ],
+      "size": "M",
+      "status": "todo",
+      "note": "Plan B : reportable après la démo si on glisse avant le 1er décembre."
+    },
+    {
+      "id": "US-3.1",
+      "epic": "E3",
+      "title": "Démo publique",
+      "story": "En tant que recruteur, je veux ouvrir la démo depuis un lien, afin de tester l'app sans rien installer.",
+      "criteria": [
+        "L'app est accessible sur une URL publique gratuite.",
+        "La démo fonctionne sur mobile (navigateur) et sur ordinateur."
+      ],
+      "size": "M",
+      "status": "todo",
+      "note": "GitHub Pages : dépôt public (action de Thomas), export statique (\"output\": \"static\"), sous-chemin /city-roulette/. Plan B : Vercel."
+    },
+    {
+      "id": "US-3.2",
+      "epic": "E3",
+      "title": "Déploiement automatique",
+      "story": "En tant que développeur, je veux que chaque push sur main mette à jour la démo, afin de ne jamais montrer une version périmée.",
+      "criteria": [
+        "Un push sur main déclenche le déploiement sans action manuelle (GitHub Actions)."
+      ],
+      "size": "S",
+      "status": "todo"
+    },
+    {
+      "id": "US-4.1",
+      "epic": "E4",
+      "title": "README portfolio",
+      "story": "En tant que recruteur, je veux comprendre le projet en 1 minute depuis GitHub, afin d'évaluer le travail de Thomas.",
+      "criteria": [
+        "README en anglais avec pitch, lien de démo, captures ou GIF, stack, lancement en local.",
+        "Un lien vers la vision produit et le cockpit."
+      ],
+      "size": "M",
+      "status": "todo"
+    },
+    {
+      "id": "US-4.2",
+      "epic": "E4",
+      "title": "Cockpit public",
+      "story": "En tant que recruteur, je veux voir la vision et le backlog du projet, afin de constater la démarche produit.",
+      "criteria": [
+        "Le cockpit HTML est accessible depuis le README."
+      ],
+      "size": "S",
+      "status": "in_progress",
+      "note": "Version minimale (lecture seule) créée le 2026-11-13 ; reste à la publier et à la lier depuis le README."
+    },
+    {
+      "id": "US-5.1",
+      "epic": "E5",
+      "title": "Recenser les sources",
+      "story": "En tant que porteur du projet, je veux une liste des blogs et sites d'activités parisiens, avec leurs conditions d'utilisation et leur flux RSS, afin de n'utiliser que des sources autorisées.",
+      "criteria": [
+        "Un fichier sources.json liste chaque source : nom, ville, URL du flux RSS, CGU compatibles (oui/non), statut (active, à étudier, refusée) et raison.",
+        "Au moins 5 sources étudiées, au moins 1 active.",
+        "Ajouter une source = ajouter une ligne dans sources.json, sans toucher au code."
+      ],
+      "size": "M",
+      "status": "todo"
+    },
+    {
+      "id": "US-5.2",
+      "epic": "E5",
+      "title": "Lire un flux RSS",
+      "story": "En tant qu'utilisateur, je veux voir des sorties réelles et récentes, afin que les propositions soient vraiment faisables.",
+      "criteria": [
+        "EXPO_PUBLIC_DATA_PROVIDER=real affiche des activités issues d'au moins 1 blog.",
+        "Chaque activité garde le lien et le nom du blog.",
+        "La collecte est automatique : une tâche GitHub Actions planifiée lit les sources actives de sources.json et produit un fichier JSON que l'app lit."
+      ],
+      "size": "L",
+      "status": "todo",
+      "note": "La collecte côté GitHub Actions contourne la restriction CORS des navigateurs."
+    },
+    {
+      "id": "US-5.3",
+      "epic": "E5",
+      "title": "Classer et résumer",
+      "story": "En tant qu'utilisateur, je veux que chaque sortie réelle ait une catégorie, un moment et un résumé court, afin que la roulette et le filtre fonctionnent comme avec les mocks.",
+      "criteria": [
+        "Chaque article est converti au format Activity."
+      ],
+      "size": "L",
+      "status": "todo",
+      "note": "Cible LLM (Claude), hors MVP : règles simples d'abord, derrière LLM_PROVIDER=mock|claude. L'API Claude est payante."
+    }
+  ]
+}
