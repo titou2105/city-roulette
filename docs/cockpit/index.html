@@ -4,260 +4,268 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>City Roulette — Cockpit</title>
+  <!-- Rendu du markdown de la vision. Sans Internet, la vision s'affiche en texte brut. -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
   <style>
-    /* Couleurs en variables : un seul endroit à changer pour le thème clair / sombre */
+    /* Couleurs en variables : un seul endroit à changer pour les thèmes clair et sombre. */
     :root {
-      --bg: #f7f6f3;
-      --surface: #ffffff;
-      --text: #1d1d1f;
-      --muted: #6b6b70;
-      --border: #e3e1dc;
-      --accent: #d9480f;
-      --todo: #8a8a8f;
-      --progress: #1c7ed6;
-      --done: #2b8a3e;
-      --bar-bg: #ebe9e4;
+      --bg: #f6f5f2; --surface: #ffffff; --surface-2: #f0eee9; --text: #1d1d1f; --muted: #6b6b70;
+      --border: #e2dfd8; --accent: #5b4ce0; --todo: #85858b; --progress: #1c7ed6; --done: #2b8a3e;
+      --warn: #c2410c; --bar-bg: #e9e6df;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #141416;
-        --surface: #1e1e21;
-        --text: #ededef;
-        --muted: #9a9aa0;
-        --border: #2e2e33;
-        --accent: #ff8a4c;
-        --todo: #8a8a8f;
-        --progress: #4dabf7;
-        --done: #51cf66;
-        --bar-bg: #2a2a2e;
+        --bg: #131316; --surface: #1c1c20; --surface-2: #24242a; --text: #ececef; --muted: #9b9ba3;
+        --border: #2d2d34; --accent: #a99cff; --todo: #8a8a92; --progress: #4dabf7; --done: #51cf66;
+        --warn: #fb923c; --bar-bg: #2a2a31;
       }
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    }
-    main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
-    h1 { font-size: 26px; margin: 0; }
-    h1 span { color: var(--accent); }
-    .subtitle { color: var(--muted); margin: 4px 0 20px; }
-    .subtitle a { color: inherit; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 920px; margin: 0 auto; padding: 24px 16px 64px; }
+    a { color: var(--accent); }
+    header .kicker { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    header h1 { font-size: 28px; margin: 2px 0 4px; }
+    header .tagline { margin: 0 0 4px; }
+    header .meta { color: var(--muted); font-size: 13px; margin: 0; }
 
-    .countdown {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 24px;
-    }
-    .countdown strong { font-size: 22px; color: var(--accent); }
+    nav.tabs { display: flex; gap: 4px; margin: 20px 0 24px; border-bottom: 1px solid var(--border); overflow-x: auto; }
+    nav.tabs a { padding: 8px 14px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; white-space: nowrap; }
+    nav.tabs a.active { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+    nav.tabs .count { font-size: 11px; background: var(--warn); color: #fff; border-radius: 999px; padding: 0 6px; margin-left: 4px; }
+    section.tab { display: none; }
+    section.tab.active { display: block; }
 
-    .overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 32px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
-    .card h3 { margin: 0 0 2px; font-size: 14px; }
-    .card .meta { color: var(--muted); font-size: 13px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; }
+    .panel h2 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+    .countdown { border-left: 4px solid var(--accent); }
+    .countdown .big { font-size: 24px; font-weight: 700; color: var(--accent); margin-right: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .stat .value { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .stat .label { color: var(--muted); font-size: 13px; }
+    .milestones { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .milestone-card h3 { font-size: 14px; margin: 0; }
+    .milestone-card .meta { color: var(--muted); font-size: 13px; }
     .bar { height: 8px; background: var(--bar-bg); border-radius: 4px; overflow: hidden; margin: 8px 0 4px; }
     .bar > div { height: 100%; background: var(--done); }
+    .next .story-head { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+    ul.plain { margin: 6px 0 0; padding-left: 20px; }
+    .decision-open { border-left: 4px solid var(--warn); }
 
-    section.milestone { margin-bottom: 36px; }
-    section.milestone > h2 { font-size: 20px; margin: 0 0 4px; }
-    section.milestone > p { color: var(--muted); margin: 0 0 14px; }
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+    .filters button { font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+    .filters button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .milestone-block { margin-bottom: 32px; }
+    .milestone-block > h2 { font-size: 20px; margin: 0 0 2px; }
+    .milestone-block > p { color: var(--muted); margin: 0 0 12px; }
     .epic { margin-bottom: 18px; }
     .epic h3 { font-size: 15px; margin: 0 0 2px; }
     .epic > p { color: var(--muted); margin: 0 0 8px; font-size: 14px; }
-
-    details.story {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      margin-bottom: 6px;
-    }
-    details.story summary {
-      cursor: pointer;
-      padding: 10px 12px;
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-      list-style: none;
-    }
+    details.story { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px; }
+    details.story summary { cursor: pointer; padding: 10px 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; list-style: none; }
     details.story summary::-webkit-details-marker { display: none; }
     .story-id { font-weight: 600; font-variant-numeric: tabular-nums; }
     .story-title { flex: 1; min-width: 140px; }
     .story-body { padding: 0 12px 12px; font-size: 14px; }
-    .story-body ul { margin: 6px 0; padding-left: 20px; }
     .note { color: var(--muted); font-style: italic; }
+    .badge { font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+    .badge.todo { color: var(--todo); } .badge.in_progress { color: var(--progress); } .badge.done { color: var(--done); }
+    .badge.muted { color: var(--muted); } .badge.warn { color: var(--warn); }
+    .badge.high { color: var(--warn); } .badge.medium { color: var(--progress); } .badge.low { color: var(--muted); }
 
-    .badge {
-      font-size: 12px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid currentColor;
-      white-space: nowrap;
-    }
-    .badge.todo { color: var(--todo); }
-    .badge.in_progress { color: var(--progress); }
-    .badge.done { color: var(--done); }
-    .badge.size { color: var(--muted); }
-
-    .error { color: #c92a2a; background: var(--surface); padding: 16px; border-radius: 10px; border: 1px solid var(--border); }
+    .vision { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 20px 20px; }
+    .vision table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+    .vision th, .vision td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; }
+    .vision th { background: var(--surface-2); }
+    .vision blockquote { margin: 0; padding: 4px 12px; border-left: 3px solid var(--border); color: var(--muted); }
+    .vision pre { white-space: pre-wrap; }
+    .vision code { background: var(--surface-2); padding: 1px 4px; border-radius: 4px; }
+    .empty { color: var(--muted); }
   </style>
 </head>
 <body>
   <main>
-    <h1>City Roulette — <span>Cockpit</span></h1>
-    <p class="subtitle" id="subtitle">Chargement du backlog…</p>
-    <div id="countdown"></div>
-    <div class="overview" id="overview"></div>
-    <div id="backlog"></div>
+    <header>
+      <div class="kicker">Cockpit produit</div>
+      <h1 id="title"></h1>
+      <p class="tagline" id="tagline"></p>
+      <p class="meta" id="meta"></p>
+    </header>
+    <nav class="tabs" id="tabs">
+      <a href="#apercu" data-tab="apercu">Aperçu</a>
+      <a href="#backlog" data-tab="backlog">Backlog</a>
+      <a href="#vision" data-tab="vision">Vision</a>
+      <a href="#decisions" data-tab="decisions">Décisions et risques</a>
+    </nav>
+    <section class="tab" id="tab-apercu"></section>
+    <section class="tab" id="tab-backlog"></section>
+    <section class="tab" id="tab-vision"></section>
+    <section class="tab" id="tab-decisions"></section>
   </main>
 
+  <!-- Données injectées par build.mjs : backlog.json + docs/product.md. Ne pas modifier à la main. -->
+  <script id="cockpit-data" type="application/json">{"backlog":{"schemaVersion":1,"project":{"name":"City Roulette","tagline":"« Surprends-moi » : décider de sa sortie à Paris en 10 secondes, à partir des blogs reconnus.","repo":"titou2105/city-roulette","updatedAt":"2026-11-13"},"milestones":[{"id":"M1","title":"Roulette jouable","goal":"L'expérience cœur marche en local, sur mock, en EN/FR.","estimate":"~5 sessions","targetDate":null},{"id":"M2","title":"Démo en ligne","goal":"URL publique + README portfolio.","estimate":"~3 sessions","targetDate":"2026-12-01"},{"id":"M3","title":"Vraies données","goal":"Sorties réelles issues d'1-2 blogs, collecte automatique.","estimate":"~4 sessions","targetDate":null},{"id":"LATER","title":"Après le MVP","goal":"EPICs pas encore découpés en US.","estimate":null,"targetDate":null}],"epics":[{"id":"E1","milestone":"M1","title":"Roulette « Surprends-moi »","description":"Le cœur du produit : tirer une sortie au hasard."},{"id":"E2","milestone":"M1","title":"Fiche activité","description":"Donner juste assez d'infos pour décider, puis renvoyer vers la source."},{"id":"E3","milestone":"M2","title":"Déploiement web","description":"Une démo publique, à jour à chaque push."},{"id":"E4","milestone":"M2","title":"Vitrine portfolio","description":"Comprendre le projet et la démarche en 1 minute."},{"id":"E5","milestone":"M3","title":"Sorties réelles depuis les blogs (RSS)","description":"Remplacer les mocks par des sorties réelles, collectées automatiquement."},{"id":"E6","milestone":"LATER","title":"Mode liste filtrable","description":"Parcourir et filtrer (quand, budget, catégorie, quartier)."},{"id":"E7","milestone":"LATER","title":"Mode swipe","description":"Faire défiler les sorties, garder celles qui plaisent."},{"id":"E8","milestone":"LATER","title":"Likes, préférences et compte","description":"Liker et garder ses sorties. Étape 1 : sur le téléphone, sans compte. Étape 2 : compte optionnel (Supabase) pour synchroniser."},{"id":"E9","milestone":"LATER","title":"Personnalisation","description":"Goûts, budget, « avec qui » ; résumés et propositions adaptés par LLM."},{"id":"E10","milestone":"LATER","title":"Multi-villes","description":"Lyon, puis Montréal (une ville = une liste de sources)."},{"id":"E11","milestone":"LATER","title":"Partage","description":"Envoyer une sortie à un ami en un geste."},{"id":"E12","milestone":"LATER","title":"App mobile publiée","description":"Build EAS et publication sur les stores."},{"id":"E13","milestone":"LATER","title":"Compte Instagram « top du moment »","description":"Canal marketing hors app : sélection régulière issue des données de l'app, avec nos propres visuels et les sources citées."}],"stories":[{"id":"US-1.1","epic":"E1","title":"Tirer une sortie","story":"En tant qu'utilisateur indécis, je veux appuyer sur un bouton « Surprends-moi » afin d'obtenir une idée de sortie sans chercher.","criteria":["Un appui affiche une activité tirée au hasard parmi celles disponibles.","Deux tirages d'affilée ne donnent pas la même activité (sauf s'il n'y en a qu'une).","Un état de chargement s'affiche pendant la récupération des données."],"size":"M","status":"todo"},{"id":"US-1.2","epic":"E1","title":"Relancer","story":"En tant qu'utilisateur, je veux relancer le tirage si la proposition ne me plaît pas, afin de trouver vite une sortie qui me tente.","criteria":["Un bouton « Relancer » est visible sur la fiche.","Les activités déjà vues pendant la session ne reviennent qu'après avoir toutes été vues."],"size":"S","status":"todo"},{"id":"US-1.3","epic":"E1","title":"Filtrer par moment","story":"En tant qu'utilisateur, je veux choisir « ce soir » ou « ce week-end » avant de tirer, afin de n'avoir que des sorties faisables au bon moment.","criteria":["Un choix « Ce soir / Ce week-end / Peu importe » est visible avant le tirage.","Le tirage ne propose que des activités compatibles avec le choix."],"size":"S","status":"todo","note":"Plan B : reportable après la démo si on glisse avant le 1er décembre."},{"id":"US-1.4","epic":"E1","title":"Cas d'erreur","story":"En tant qu'utilisateur, je veux un message clair si aucune activité n'est disponible ou si le chargement échoue, afin de ne pas rester devant un écran vide.","criteria":["Un message explicite et un bouton « Réessayer » s'affichent en cas d'erreur."],"size":"S","status":"todo"},{"id":"US-1.5","epic":"E1","title":"Interface bilingue EN/FR","story":"En tant qu'utilisateur, je veux l'app dans ma langue (anglais ou français), afin de la comprendre sans effort.","criteria":["La langue suit celle du téléphone ou du navigateur, avec l'anglais par défaut.","Tous les textes passent par des fichiers de traduction en / fr."],"size":"S","status":"done","note":"Fait le 2026-11-13 : expo-localization + i18n-js, dictionnaires src/i18n/en.ts et fr.ts, hook useTranslation(). Les contenus des activités ne sont pas traduits.","doneAt":"2026-11-13"},{"id":"US-2.1","epic":"E2","title":"Lire la fiche","story":"En tant qu'utilisateur, je veux voir le titre, le résumé, la catégorie, le quartier et le prix indicatif, afin de décider en quelques secondes.","criteria":["Le résumé fait 2 phrases maximum.","La catégorie et le prix sont affichés de façon visuelle (icône ou badge)."],"size":"S","status":"todo"},{"id":"US-2.2","epic":"E2","title":"Ouvrir l'article source","story":"En tant qu'utilisateur, je veux ouvrir l'article du blog d'un geste, afin d'avoir tous les détails (horaires, adresse, réservation).","criteria":["Le nom du blog est toujours affiché.","Le lien s'ouvre dans le navigateur intégré sur mobile et dans un nouvel onglet sur le web."],"size":"S","status":"todo"},{"id":"US-2.3","epic":"E2","title":"Identité visuelle minimale","story":"En tant que visiteur de la démo, je veux une interface soignée et cohérente, afin d'avoir envie de l'utiliser (et que le portfolio soit crédible).","criteria":["Palette de couleurs, typographie et icône d'app définies.","L'écran fonctionne en thème clair et sombre."],"size":"M","status":"todo","note":"Plan B : reportable après la démo si on glisse avant le 1er décembre."},{"id":"US-3.1","epic":"E3","title":"Démo publique","story":"En tant que recruteur, je veux ouvrir la démo depuis un lien, afin de tester l'app sans rien installer.","criteria":["L'app est accessible sur une URL publique gratuite.","La démo fonctionne sur mobile (navigateur) et sur ordinateur."],"size":"M","status":"todo","note":"GitHub Pages : dépôt public (action de Thomas), export statique (\"output\": \"static\"), sous-chemin /city-roulette/. Plan B : Vercel."},{"id":"US-3.2","epic":"E3","title":"Déploiement automatique","story":"En tant que développeur, je veux que chaque push sur main mette à jour la démo, afin de ne jamais montrer une version périmée.","criteria":["Un push sur main déclenche le déploiement sans action manuelle (GitHub Actions)."],"size":"S","status":"todo"},{"id":"US-4.1","epic":"E4","title":"README portfolio","story":"En tant que recruteur, je veux comprendre le projet en 1 minute depuis GitHub, afin d'évaluer le travail de Thomas.","criteria":["README en anglais avec pitch, lien de démo, captures ou GIF, stack, lancement en local.","Un lien vers la vision produit et le cockpit."],"size":"M","status":"todo"},{"id":"US-4.2","epic":"E4","title":"Cockpit public","story":"En tant que recruteur, je veux voir la vision et le backlog du projet, afin de constater la démarche produit.","criteria":["Le cockpit HTML est accessible depuis le README."],"size":"S","status":"in_progress","note":"Version minimale (lecture seule) créée le 2026-11-13 ; reste à la publier et à la lier depuis le README."},{"id":"US-5.1","epic":"E5","title":"Recenser les sources","story":"En tant que porteur du projet, je veux une liste des blogs et sites d'activités parisiens, avec leurs conditions d'utilisation et leur flux RSS, afin de n'utiliser que des sources autorisées.","criteria":["Un fichier sources.json liste chaque source : nom, ville, URL du flux RSS, CGU compatibles (oui/non), statut (active, à étudier, refusée) et raison.","Au moins 5 sources étudiées, au moins 1 active.","Ajouter une source = ajouter une ligne dans sources.json, sans toucher au code."],"size":"M","status":"todo"},{"id":"US-5.2","epic":"E5","title":"Lire un flux RSS","story":"En tant qu'utilisateur, je veux voir des sorties réelles et récentes, afin que les propositions soient vraiment faisables.","criteria":["EXPO_PUBLIC_DATA_PROVIDER=real affiche des activités issues d'au moins 1 blog.","Chaque activité garde le lien et le nom du blog.","La collecte est automatique : une tâche GitHub Actions planifiée lit les sources actives de sources.json et produit un fichier JSON que l'app lit."],"size":"L","status":"todo","note":"La collecte côté GitHub Actions contourne la restriction CORS des navigateurs."},{"id":"US-5.3","epic":"E5","title":"Classer et résumer","story":"En tant qu'utilisateur, je veux que chaque sortie réelle ait une catégorie, un moment et un résumé court, afin que la roulette et le filtre fonctionnent comme avec les mocks.","criteria":["Chaque article est converti au format Activity."],"size":"L","status":"todo","note":"Cible LLM (Claude), hors MVP : règles simples d'abord, derrière LLM_PROVIDER=mock|claude. L'API Claude est payante."}],"decisions":[{"id":"D1","status":"decided","date":"2026-11-11","question":"Que contient le MVP ?","decision":"La roulette uniquement. Liste filtrable puis swipe viendront après, sur les mêmes données.","related":["E1","E6","E7"]},{"id":"D2","status":"decided","date":"2026-11-12","question":"Quel objectif court terme ?","decision":"Une vitrine portfolio : démo web en ligne + README en anglais."},{"id":"D3","status":"decided","date":"2026-11-13","question":"Quel horizon produit ?","decision":"6 mois maximum, jusqu'à mai 2027."},{"id":"D4","status":"decided","date":"2026-11-13","question":"Quelle langue pour l'interface ?","decision":"Bilingue EN/FR dès le M1, inscrit dans la DoD.","related":["US-1.5"]},{"id":"D5","status":"decided","date":"2026-11-13","question":"Quand mettre la démo en ligne ?","decision":"Le 1er décembre 2026 (fin du M2).","related":["E3"]},{"id":"D6","status":"decided","date":"2026-11-13","question":"Comment produire les résumés ?","decision":"Cible LLM (Claude), hors MVP ; règles simples d'abord, derrière LLM_PROVIDER=mock|claude.","related":["US-5.3","E9"]},{"id":"D7","status":"decided","date":"2026-11-13","question":"Quelles villes après Paris ?","decision":"Lyon, puis Montréal.","related":["E10"]},{"id":"D8","status":"decided","date":"2026-11-13","question":"Faut-il des comptes ?","decision":"Optionnels, après le MVP ; likes stockés sur le téléphone d'abord.","related":["E8"]},{"id":"D9","status":"decided","date":"2026-11-13","question":"Quelle place pour le social ?","decision":"Pas de réseau social dans l'app ; un compte Instagram hors app comme canal marketing.","related":["E13"]},{"id":"D10","status":"decided","date":"2026-11-13","question":"Où héberger la démo ?","decision":"GitHub Pages (export statique), ce qui suppose un dépôt public. Plan B : Vercel.","related":["US-3.1"]},{"id":"D11","status":"decided","date":"2026-11-13","question":"Comment collecter les sorties réelles ?","decision":"Sources recensées dans sources.json, collecte par une tâche GitHub Actions planifiée (contourne le CORS, gratuit).","related":["US-5.1","US-5.2"]}],"risks":[{"id":"R1","risk":"Le planning glisse avant la démo du 1er décembre (petites sessions, M1 encore à 1/8 US).","impact":"high","mitigation":"Plan B : reporter US-1.3 (filtre par moment) et US-2.3 (identité visuelle) après la démo."},{"id":"R2","risk":"Le dépôt reste privé : GitHub Pages n'est pas utilisable gratuitement.","impact":"medium","mitigation":"Thomas rend le dépôt public avant le M2 ; sinon, plan B Vercel."},{"id":"R3","risk":"Les blogs n'ont pas de flux RSS exploitable ou leurs conditions d'utilisation l'interdisent.","impact":"medium","mitigation":"Étudier au moins 5 sources dans sources.json (US-5.1) ; ne garder que les sources autorisées ; titre + résumé court + lien, jamais de copie."},{"id":"R4","risk":"Les résumés par LLM coûtent de l'argent (API Claude payante).","impact":"low","mitigation":"Règles simples d'abord ; LLM hors MVP, branchable par LLM_PROVIDER."}]},"vision":"# City Roulette — Vision produit\n\n> v0.3 — 2026-11-13. Relue par Thomas (v0.2 du même jour). Les points marqués ⚠️ restent des hypothèses à confirmer en route.\n> Le backlog (jalons, EPIC, US, décisions, risques) vit dans `docs/cockpit/backlog.json`, pas ici.\n> Cockpit : `docs/cockpit/index.html` (double-clic).\n\n---\n\n## 1. Vision long terme\n\n### Le problème\n« On fait quoi ce soir ? » Les idées de sorties existent (blogs, Instagram, newsletters), mais elles sont\n**éparpillées** et **trop nombreuses**. Résultat : on scrolle, on hésite, et on finit par ne rien faire\nou refaire la même chose.\n\n### Pour qui\n- **Cœur de cible** : actifs urbains de 25-35 ans, à Paris d'abord, qui sortent souvent mais manquent d'idées\n  ou de temps pour chercher.\n- **Moment d'usage** : le soir même ou en préparant le week-end, souvent sur mobile, parfois à plusieurs.\n\n### La promesse\n**Décider en 10 secondes.** Un bouton, une sortie, une fiche courte, un lien vers l'article du blog\nqui l'a repérée. Si ça ne plaît pas, on relance.\n\n### Ce que l'app peut devenir (horizon 6 mois max, jusqu'à mai 2027)\n- **3 façons de choisir**, sur les mêmes données :\n  - 🎰 **Roulette** : « Surprends-moi » (le cœur, le MVP).\n  - 📋 **Liste filtrable** : quand on veut garder la main (quand, budget, catégorie, quartier).\n  - 👆 **Swipe** : on fait défiler, on garde ce qui plaît.\n- **Likes, favoris** et historique (« déjà fait / à refaire »), enregistrés sur le téléphone d'abord.\n- **Compte optionnel** : retrouver ses likes et préférences sur plusieurs appareils.\n- **Personnalisation légère** : goûts, budget, « avec qui » (seul, en couple, entre amis), et résumés adaptés par un LLM.\n- **Plusieurs grandes villes** : Paris → Lyon → Montréal (clin d'œil au projet Canada, et marché francophone).\n- **Partage** : envoyer une sortie à un ami en un geste.\n- **Bilingue EN/FR** dès le départ.\n- **Hors app** : un compte Instagram qui publie un « top du moment » pour faire connaître l'app.\n\n### Ce qu'on ne fera pas\n- ❌ Copier les articles des blogs : on **résume en 2 phrases et on renvoie vers eux** (on leur apporte du trafic).\n- ❌ Produire nos propres contenus éditoriaux.\n- ❌ Réservation, billetterie, paiement.\n- ❌ Réseau social dans l'app (profils publics, commentaires, notes). Le compte sert seulement à sauvegarder ses données.\n- ❌ Fonctions payantes, tant que le projet est un side project.\n\n### Principes produit\n1. **Moins de choix, plus de décisions** : chaque écran doit réduire l'hésitation, pas l'augmenter.\n2. **Respect des sources** : toujours le nom du blog et le lien, jamais de copie.\n3. **Gratuit et sans compte** pour l'usage de base ; le compte est un bonus, jamais une obligation.\n4. **Mobile d'abord**, mais une version web qui marche (pour la démo).\n\n---\n\n## 2. Vision court terme\n\n### Objectif\nAvoir une **vitrine portfolio** : une démo web en ligne, propre, avec un README en anglais qui\nraconte le produit et montre le travail (produit + tech + IA).\n\n### Critères de succès\n- [ ] Une **URL publique** où n'importe qui peut lancer la roulette, sans installer quoi que ce soit.\n- [ ] Un tirage s'affiche en **moins d'une seconde**, et chaque fiche a un **nom de blog et un lien source**.\n- [ ] Le **README** contient : pitch, captures (ou GIF), stack, comment lancer en local, et ce document de vision.\n- [ ] À la fin du jalon M3, la démo affiche des **vraies sorties** issues d'au moins 1 blog.\n\n### Dans le périmètre / hors périmètre\n| Dans le périmètre (MVP) | Hors périmètre (plus tard) |\n|---|---|\n| Roulette + fiche + lien source | Liste filtrable, swipe |\n| Filtre « ce soir / ce week-end » | Likes, comptes, Supabase |\n| Interface bilingue EN/FR | Résumés par LLM (Claude) |\n| Données mock, puis 1-2 flux RSS | Autres villes, compte Instagram |\n| Démo web déployée gratuitement | Publication sur les stores (App Store / Play Store) |\n| README + captures | Personnalisation, notifications |\n\n### Choix de séquencement\nComme la priorité est la **vitrine**, on **déploie tôt, sur les données mock** (jalon M2), avant de\nbrancher les vraies données (jalon M3). Avantage : un lien à montrer très vite, et chaque amélioration\nensuite est visible en ligne. Le détail des jalons (M1 roulette jouable, M2 démo en ligne le\n1er décembre 2026, M3 vraies données) et le plan B sont dans le cockpit.\n\n### Rythme et estimation\nPetites sessions, le soir ou le week-end. Tailles : S = 1 session, M = 2, L = 3+.\n\n### Definition of Done (DoD)\nUne US est « faite » quand :\n- [ ] Tous ses critères d'acceptation sont remplis.\n- [ ] Les textes affichés existent **en anglais et en français** (aucun texte en dur hors des fichiers de traduction).\n- [ ] Les types (`npx tsc --noEmit`) et le linter (`npx expo lint`) passent.\n- [ ] Ça a été vérifié dans l'app (web au minimum).\n- [ ] Le statut est mis à jour dans `docs/cockpit/backlog.json`.\n","generatedAt":"2026-11-13T22:35:47.099Z"}</script>
   <script>
-    // Le cockpit est en lecture seule : la source de vérité est backlog.json.
-    // Pour changer un statut, on modifie le JSON, pas cette page.
+    const { backlog, vision, generatedAt } = JSON.parse(document.getElementById("cockpit-data").textContent);
+    const STATUS = { todo: "À faire", in_progress: "En cours", done: "Fait" };
+    const IMPACT = { high: "Impact fort", medium: "Impact moyen", low: "Impact faible" };
+    const SESSIONS = { S: 1, M: 2, L: 3, ...(backlog.settings?.sessionsPerSize ?? {}) };
+    const decisions = backlog.decisions ?? [];
+    const risks = backlog.risks ?? [];
 
-    const DAY_MS = 24 * 60 * 60 * 1000;
+    // Échappe le texte avant de l'insérer dans la page (évite qu'un « < » casse l'affichage).
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const fmtDate = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+    const fmtNum = (n) => n.toLocaleString("fr-FR", { maximumFractionDigits: 1 });
+    const plural = (n, word) => `${fmtNum(n)} ${word}${n > 1 ? "s" : ""}`;
 
-    // Crée un élément avec du texte. textContent (et non innerHTML) évite
-    // qu'un texte du JSON soit interprété comme du HTML.
-    function el(tag, className, text) {
-      const node = document.createElement(tag);
-      if (className) node.className = className;
-      if (text !== undefined && text !== null) node.textContent = text;
-      return node;
+    // Index utiles : quel EPIC appartient à quel jalon, quelles US à quel EPIC.
+    const epicById = Object.fromEntries(backlog.epics.map((e) => [e.id, e]));
+    const milestoneOrder = backlog.milestones.map((m) => m.id);
+    const storiesOf = (epicId) => backlog.stories.filter((s) => s.epic === epicId);
+    const storiesOfMilestone = (mId) => backlog.stories.filter((s) => epicById[s.epic]?.milestone === mId);
+    const planned = backlog.stories.filter((s) => epicById[s.epic]?.milestone !== "LATER");
+    const remainingSessions = (stories) => stories.filter((s) => s.status !== "done").reduce((sum, s) => sum + (SESSIONS[s.size] ?? 0), 0);
+    const doneCount = (stories) => stories.filter((s) => s.status === "done").length;
+
+    // Prochaine US : d'abord celle en cours, sinon la première « à faire » du jalon le plus proche.
+    function nextStory() {
+      const inProgress = planned.find((s) => s.status === "in_progress");
+      if (inProgress) return inProgress;
+      for (const mId of milestoneOrder) {
+        if (mId === "LATER") continue;
+        const todo = storiesOfMilestone(mId).find((s) => s.status === "todo");
+        if (todo) return todo;
+      }
+      return null;
     }
 
-    function formatDate(isoDate) {
-      return new Date(isoDate + "T00:00:00").toLocaleDateString("fr-FR", {
-        day: "numeric", month: "long", year: "numeric",
+    // Prochain jalon daté et pas encore terminé, pour le compte à rebours.
+    function nextDatedMilestone() {
+      const today = new Date().toISOString().slice(0, 10);
+      return backlog.milestones.find((m) => {
+        const stories = storiesOfMilestone(m.id);
+        return m.targetDate && m.targetDate >= today && doneCount(stories) < stories.length;
       });
     }
 
-    function storiesOfMilestone(data, milestoneId) {
-      const epicIds = data.epics.filter((e) => e.milestone === milestoneId).map((e) => e.id);
-      return data.stories.filter((s) => epicIds.includes(s.epic));
+    const badge = (cls, text) => `<span class="badge ${cls}">${esc(text)}</span>`;
+    function storyBadges(s) {
+      return [s.tech ? badge("muted", "tech") : "", badge("muted", s.size), badge(s.status, STATUS[s.status])].join("");
+    }
+    function storyDetails(s) {
+      return `
+        <p>${esc(s.story)}</p>
+        ${s.criteria.length ? `<strong>Critères d'acceptation</strong><ul class="plain">${s.criteria.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
+        ${s.note ? `<p class="note">${esc(s.note)}</p>` : ""}
+        ${s.doneAt ? `<p class="note">Fait le ${esc(fmtDate(s.doneAt))}</p>` : ""}
+        ${s.issue ? `<p><a href="${esc(s.issue)}">Issue GitHub</a></p>` : ""}`;
     }
 
-    // Prochain jalon avec une date cible pas encore passée.
-    function renderCountdown(data) {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const next = data.milestones
-        .filter((m) => m.targetDate && new Date(m.targetDate + "T00:00:00") >= today)
-        .sort((a, b) => a.targetDate.localeCompare(b.targetDate))[0];
-      const box = document.getElementById("countdown");
-      if (!next) return;
-
-      const days = Math.round((new Date(next.targetDate + "T00:00:00") - today) / DAY_MS);
-      const stories = storiesOfMilestone(data, next.id);
-      const doneCount = stories.filter((s) => s.status === "done").length;
-
-      box.className = "countdown";
-      box.append(
-        el("strong", null, days === 0 ? "Aujourd'hui" : `J-${days}`),
-        el("span", null, ` avant ${next.id} — ${next.title} (${formatDate(next.targetDate)})`),
-      );
-      // Les US des jalons précédents doivent aussi être finies pour tenir la date.
-      const before = data.milestones.slice(0, data.milestones.indexOf(next) + 1);
-      const remaining = before
-        .flatMap((m) => storiesOfMilestone(data, m.id))
-        .filter((s) => s.status !== "done").length;
-      box.append(el("div", "meta", `${remaining} US restantes d'ici là (dont ${stories.length - doneCount} dans ${next.id}).`));
+    function renderHeader() {
+      const p = backlog.project;
+      document.title = `${p.name} — Cockpit`;
+      document.getElementById("title").textContent = p.name;
+      document.getElementById("tagline").textContent = p.tagline ?? "";
+      const repo = p.repo ? ` · <a href="https://github.com/${esc(p.repo)}">${esc(p.repo)}</a>` : "";
+      document.getElementById("meta").innerHTML =
+        `Backlog mis à jour le ${esc(fmtDate(p.updatedAt))} · ${planned.length} US planifiées, ${backlog.epics.length} EPIC${repo}`;
+      const open = decisions.filter((d) => d.status === "open").length;
+      if (open) document.querySelector('[data-tab="decisions"]').insertAdjacentHTML("beforeend", `<span class="count">${open}</span>`);
     }
 
-    function renderOverview(data) {
-      const container = document.getElementById("overview");
-      for (const m of data.milestones) {
-        const stories = storiesOfMilestone(data, m.id);
-        if (stories.length === 0) continue; // « Après le MVP » n'a pas encore d'US
-        const doneCount = stories.filter((s) => s.status === "done").length;
-        const percent = Math.round((doneCount / stories.length) * 100);
-
-        const card = el("div", "card");
-        card.append(el("h3", null, `${m.id} — ${m.title}`));
-        const bar = el("div", "bar");
-        const fill = el("div");
-        fill.style.width = percent + "%";
-        bar.append(fill);
-        card.append(bar);
-        card.append(el("div", "meta", `${doneCount}/${stories.length} US faites · ${percent} %`));
-        container.append(card);
+    function renderOverview() {
+      const m = nextDatedMilestone();
+      let countdown = "";
+      if (m) {
+        const days = Math.ceil((new Date(m.targetDate + "T12:00:00") - new Date()) / 86400000);
+        const upTo = backlog.stories.filter((s) => milestoneOrder.indexOf(epicById[s.epic]?.milestone) <= milestoneOrder.indexOf(m.id));
+        countdown = `<div class="panel countdown"><span class="big">J-${days}</span>avant <strong>${esc(m.id)} — ${esc(m.title)}</strong> (${esc(fmtDate(m.targetDate))})
+          <div class="note">${plural(upTo.length - doneCount(upTo), "US restante")} d'ici là, soit environ ${plural(remainingSessions(upTo), "session")}.</div></div>`;
       }
+      const stats = `<div class="stats">
+        <div class="stat"><div class="value">${doneCount(planned)}/${planned.length}</div><div class="label">US planifiées faites</div></div>
+        <div class="stat"><div class="value">${planned.filter((s) => s.status === "in_progress").length}</div><div class="label">US en cours</div></div>
+        <div class="stat"><div class="value">≈ ${fmtNum(remainingSessions(planned))}</div><div class="label">sessions restantes</div></div>
+        <div class="stat"><div class="value">${decisions.filter((d) => d.status === "open").length}</div><div class="label">décisions à trancher</div></div>
+      </div>`;
+      const cards = backlog.milestones.filter((ms) => ms.id !== "LATER").map((ms) => {
+        const st = storiesOfMilestone(ms.id);
+        const pct = st.length ? Math.round((doneCount(st) / st.length) * 100) : 0;
+        return `<div class="stat milestone-card"><h3>${esc(ms.id)} — ${esc(ms.title)}</h3>
+          <div class="bar"><div style="width:${pct}%"></div></div>
+          <div class="meta">${doneCount(st)}/${st.length} US · ${pct} %${ms.targetDate ? ` · ${esc(fmtDate(ms.targetDate))}` : ""}</div></div>`;
+      }).join("");
+      const n = nextStory();
+      const next = n ? `<div class="panel next"><h2>Prochaine US · ${esc(epicById[n.epic].id)} ${esc(epicById[n.epic].title)}</h2>
+          <div class="story-head">${esc(n.id)} — ${esc(n.title)} ${storyBadges(n)}</div>${storyDetails(n)}</div>`
+        : `<div class="panel"><h2>Prochaine US</h2><p class="empty">Tout le backlog planifié est fait. 🎉</p></div>`;
+      const open = decisions.filter((d) => d.status === "open");
+      const toDecide = open.length ? `<div class="panel decision-open"><h2>À trancher</h2><ul class="plain">${open.map((d) => `<li><strong>${esc(d.id)}</strong> — ${esc(d.question)}</li>`).join("")}</ul></div>` : "";
+      document.getElementById("tab-apercu").innerHTML = countdown + stats + `<div class="milestones">${cards}</div>` + next + toDecide;
     }
 
-    function renderStory(data, story) {
-      const details = el("details", "story");
-      const summary = el("summary");
-      summary.append(
-        el("span", "story-id", story.id),
-        el("span", "story-title", story.title),
-        el("span", "badge size", story.size),
-        el("span", `badge ${story.status}`, data.statuses[story.status] ?? story.status),
-      );
-      details.append(summary);
-
-      const body = el("div", "story-body");
-      body.append(el("p", null, story.story));
-      const list = el("ul");
-      for (const criterion of story.criteria) list.append(el("li", null, criterion));
-      body.append(list);
-      if (story.note) body.append(el("p", "note", story.note));
-      details.append(body);
-      return details;
+    function renderBacklog(filter = "all") {
+      const keep = (s) => filter === "all" || s.status === filter;
+      const filters = [["all", "Tout"], ["todo", "À faire"], ["in_progress", "En cours"], ["done", "Fait"]]
+        .map(([k, label]) => `<button data-filter="${k}" class="${k === filter ? "active" : ""}">${label}</button>`).join("");
+      const blocks = backlog.milestones.map((m) => {
+        const epics = backlog.epics.filter((e) => e.milestone === m.id).map((e) => {
+          const stories = storiesOf(e.id).filter(keep);
+          if (filter !== "all" && !stories.length) return "";
+          const list = stories.map((s) => `<details class="story"><summary><span class="story-id">${esc(s.id)}</span>
+              <span class="story-title">${esc(s.title)}</span>${storyBadges(s)}</summary><div class="story-body">${storyDetails(s)}</div></details>`).join("");
+          return `<div class="epic"><h3>${esc(e.id)} — ${esc(e.title)}</h3><p>${esc(e.description)}</p>${list}</div>`;
+        }).join("");
+        if (!epics.trim()) return "";
+        const meta = [m.estimate, m.targetDate ? fmtDate(m.targetDate) : null].filter(Boolean).map(esc).join(" · ");
+        return `<div class="milestone-block"><h2>${m.id === "LATER" ? "" : esc(m.id) + " — "}${esc(m.title)}</h2>
+          <p>${esc(m.goal)}${meta ? ` · ${meta}` : ""}</p>${epics}</div>`;
+      }).join("");
+      const tab = document.getElementById("tab-backlog");
+      tab.innerHTML = `<div class="filters">${filters}</div>${blocks || '<p class="empty">Aucune US pour ce filtre.</p>'}`;
+      tab.querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => renderBacklog(b.dataset.filter)));
     }
 
-    function renderBacklog(data) {
-      const container = document.getElementById("backlog");
-      for (const m of data.milestones) {
-        const section = el("section", "milestone");
-        const dateText = m.targetDate ? ` · cible ${formatDate(m.targetDate)}` : "";
-        const estimateText = m.estimate ? ` · ${m.estimate}` : "";
-        section.append(el("h2", null, `${m.id} — ${m.title}`));
-        section.append(el("p", null, `${m.goal}${estimateText}${dateText}`));
-
-        for (const epic of data.epics.filter((e) => e.milestone === m.id)) {
-          const block = el("div", "epic");
-          block.append(el("h3", null, `${epic.id} — ${epic.title}`));
-          block.append(el("p", null, epic.description));
-          for (const story of data.stories.filter((s) => s.epic === epic.id)) {
-            block.append(renderStory(data, story));
-          }
-          section.append(block);
-        }
-        container.append(section);
-      }
+    function renderVision() {
+      const tab = document.getElementById("tab-vision");
+      if (!vision) { tab.innerHTML = '<p class="empty">Pas de docs/product.md.</p>'; return; }
+      // marked vient du CDN ; sans connexion, on affiche le markdown tel quel.
+      const html = window.marked ? window.marked.parse(vision) : `<pre>${esc(vision)}</pre>`;
+      tab.innerHTML = `<article class="vision">${html}</article>`;
     }
 
-    async function main() {
-      const subtitle = document.getElementById("subtitle");
-      try {
-        // cache: "no-store" pour voir tout de suite les changements du JSON
-        const response = await fetch("backlog.json", { cache: "no-store" });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const data = await response.json();
-
-        subtitle.textContent = `Backlog mis à jour le ${formatDate(data.updatedAt)} · `;
-        const link = el("a", null, "vision produit");
-        link.href = data.visionDoc;
-        subtitle.append(link);
-
-        renderCountdown(data);
-        renderOverview(data);
-        renderBacklog(data);
-      } catch (error) {
-        // Cas typique : page ouverte par double-clic (file://), le navigateur bloque la lecture du JSON.
-        subtitle.textContent = "";
-        const box = el("div", "error",
-          `Impossible de charger backlog.json (${error.message}). ` +
-          "Lance un serveur local : npx serve docs/cockpit, puis ouvre http://localhost:3000.");
-        document.getElementById("backlog").append(box);
-      }
+    function renderDecisions() {
+      const open = decisions.filter((d) => d.status === "open");
+      const decided = decisions.filter((d) => d.status === "decided");
+      const decisionItem = (d) => `<div class="panel ${d.status === "open" ? "decision-open" : ""}">
+          <strong>${esc(d.id)} — ${esc(d.question)}</strong>${d.related?.length ? " " + d.related.map((r) => badge("muted", r)).join(" ") : ""}
+          ${d.options?.length ? `<ul class="plain">${d.options.map((o) => `<li>${esc(o)}</li>`).join("")}</ul>` : ""}
+          ${d.decision ? `<p>✅ ${esc(d.decision)}${d.date ? ` <span class="note">(${esc(fmtDate(d.date))})</span>` : ""}</p>` : ""}</div>`;
+      const riskItem = (r) => `<div class="panel"><strong>${esc(r.id)} — ${esc(r.risk)}</strong> ${badge(r.impact, IMPACT[r.impact])}
+          <p class="note">Parade : ${esc(r.mitigation)}</p></div>`;
+      document.getElementById("tab-decisions").innerHTML = `
+        <h2>À trancher (${open.length})</h2>${open.map(decisionItem).join("") || '<p class="empty">Rien à trancher.</p>'}
+        <h2>Risques (${risks.length})</h2>${risks.map(riskItem).join("") || '<p class="empty">Aucun risque noté.</p>'}
+        <h2>Décisions prises (${decided.length})</h2>${decided.map(decisionItem).join("") || '<p class="empty">Aucune pour l\'instant.</p>'}`;
     }
 
-    main();
+    // Onglets pilotés par l'ancre de l'URL (#backlog…), pour pouvoir partager un lien direct.
+    function showTab() {
+      const name = (location.hash || "#apercu").slice(1);
+      const valid = ["apercu", "backlog", "vision", "decisions"].includes(name) ? name : "apercu";
+      document.querySelectorAll("section.tab").forEach((s) => s.classList.toggle("active", s.id === "tab-" + valid));
+      document.querySelectorAll("nav.tabs a").forEach((a) => a.classList.toggle("active", a.dataset.tab === valid));
+    }
+
+    renderHeader();
+    renderOverview();
+    renderBacklog();
+    renderVision();
+    renderDecisions();
+    window.addEventListener("hashchange", showTab);
+    showTab();
   </script>
 </body>
 </html>

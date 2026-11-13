@@ -1,7 +1,8 @@
-# City Roulette — Vision produit et backlog
+# City Roulette — Vision produit
 
-> v0.2 — 2026-11-13. Relue et validée par Thomas (v0.1 du 2026-11-12). Les points marqués ⚠️ restent des hypothèses à confirmer en route.
-> Le backlog détaillé est dans `docs/cockpit/backlog.json` (source de vérité), affiché par le cockpit HTML.
+> v0.3 — 2026-11-13. Relue par Thomas (v0.2 du même jour). Les points marqués ⚠️ restent des hypothèses à confirmer en route.
+> Le backlog (jalons, EPIC, US, décisions, risques) vit dans `docs/cockpit/backlog.json`, pas ici.
+> Cockpit : `docs/cockpit/index.html` (double-clic).
 
 ---
 
@@ -74,19 +75,11 @@ raconte le produit et montre le travail (produit + tech + IA).
 ### Choix de séquencement
 Comme la priorité est la **vitrine**, on **déploie tôt, sur les données mock** (jalon M2), avant de
 brancher les vraies données (jalon M3). Avantage : un lien à montrer très vite, et chaque amélioration
-ensuite est visible en ligne.
+ensuite est visible en ligne. Le détail des jalons (M1 roulette jouable, M2 démo en ligne le
+1er décembre 2026, M3 vraies données) et le plan B sont dans le cockpit.
 
-### Plan par jalons
-Estimation en sessions de travail (S = 1 session, M = 2, L = 3+).
-
-| Jalon | Objectif | EPICs | Estimation ⚠️ | Date cible |
-|---|---|---|---|---|
-| **M1 — Roulette jouable** | L'expérience cœur marche en local, sur mock, en EN/FR | E1, E2 | ~5 sessions | — |
-| **M2 — Démo en ligne** | URL publique + README portfolio | E3, E4 | ~3 sessions | **1er décembre 2026** |
-| **M3 — Vraies données** | Sorties réelles issues d'1-2 blogs, collecte automatique | E5 | ~4 sessions | — |
-
-**Plan B si on glisse avant le 1er décembre** : on reporte US-1.3 (filtre par moment) et US-2.3
-(identité visuelle) après la démo.
+### Rythme et estimation
+Petites sessions, le soir ou le week-end. Tailles : S = 1 session, M = 2, L = 3+.
 
 ### Definition of Done (DoD)
 Une US est « faite » quand :
@@ -95,26 +88,3 @@ Une US est « faite » quand :
 - [ ] Les types (`npx tsc --noEmit`) et le linter (`npx expo lint`) passent.
 - [ ] Ça a été vérifié dans l'app (web au minimum).
 - [ ] Le statut est mis à jour dans `docs/cockpit/backlog.json`.
-
----
-
-## 3. Backlog
-
-Le backlog (jalons, EPICs, US, statuts) vit dans [`cockpit/backlog.json`](cockpit/backlog.json),
-seule source de vérité. Il s'affiche dans le cockpit [`cockpit/index.html`](cockpit/index.html).
-
-Pour le voir en local : `npx serve docs/cockpit`, puis ouvrir http://localhost:3000.
-
----
-
-## 4. Questions tranchées (2026-11-13)
-1. **Langue** : bilingue EN/FR dès le M1, inscrit dans la DoD (US-1.5).
-2. **Calendrier** : démo en ligne (fin M2) le **1er décembre 2026**.
-3. **Résumés** : cible LLM (Claude), hors MVP ; règles simples d'abord (US-5.3).
-4. **Villes suivantes** : Lyon puis Montréal.
-5. **Comptes** : optionnels, après le MVP ; likes sur le téléphone d'abord (E8).
-6. **Social** : pas de réseau social dans l'app ; un compte Instagram hors app (E13).
-7. **Hébergement** : GitHub Pages, ce qui suppose un dépôt public (US-3.1).
-
-## 5. Questions ouvertes
-- Aucune pour l'instant.

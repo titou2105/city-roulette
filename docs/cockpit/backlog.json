@@ -1,16 +1,10 @@
 {
-  "project": "City Roulette",
-  "updatedAt": "2026-11-13",
-  "visionDoc": "../product.md",
-  "statuses": {
-    "todo": "À faire",
-    "in_progress": "En cours",
-    "done": "Fait"
-  },
-  "sizes": {
-    "S": "1 session",
-    "M": "2 sessions",
-    "L": "3+ sessions"
+  "schemaVersion": 1,
+  "project": {
+    "name": "City Roulette",
+    "tagline": "« Surprends-moi » : décider de sa sortie à Paris en 10 secondes, à partir des blogs reconnus.",
+    "repo": "titou2105/city-roulette",
+    "updatedAt": "2026-11-13"
   },
   "milestones": [
     {
@@ -183,7 +177,8 @@
       ],
       "size": "S",
       "status": "done",
-      "note": "Fait le 2026-11-13 : expo-localization + i18n-js, dictionnaires src/i18n/en.ts et fr.ts, hook useTranslation(). Les contenus des activités ne sont pas traduits."
+      "note": "Fait le 2026-11-13 : expo-localization + i18n-js, dictionnaires src/i18n/en.ts et fr.ts, hook useTranslation(). Les contenus des activités ne sont pas traduits.",
+      "doneAt": "2026-11-13"
     },
     {
       "id": "US-2.1",
@@ -308,6 +303,142 @@
       "size": "L",
       "status": "todo",
       "note": "Cible LLM (Claude), hors MVP : règles simples d'abord, derrière LLM_PROVIDER=mock|claude. L'API Claude est payante."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "status": "decided",
+      "date": "2026-11-11",
+      "question": "Que contient le MVP ?",
+      "decision": "La roulette uniquement. Liste filtrable puis swipe viendront après, sur les mêmes données.",
+      "related": [
+        "E1",
+        "E6",
+        "E7"
+      ]
+    },
+    {
+      "id": "D2",
+      "status": "decided",
+      "date": "2026-11-12",
+      "question": "Quel objectif court terme ?",
+      "decision": "Une vitrine portfolio : démo web en ligne + README en anglais."
+    },
+    {
+      "id": "D3",
+      "status": "decided",
+      "date": "2026-11-13",
+      "question": "Quel horizon produit ?",
+      "decision": "6 mois maximum, jusqu'à mai 2027."
+    },
+    {
+      "id": "D4",
+      "status": "decided",
+      "date": "2026-11-13",
+      "question": "Quelle langue pour l'interface ?",
+      "decision": "Bilingue EN/FR dès le M1, inscrit dans la DoD.",
+      "related": [
+        "US-1.5"
+      ]
+    },
+    {
+      "id": "D5",
+      "status": "decided",
+      "date": "2026-11-13",
+      "question": "Quand mettre la démo en ligne ?",
+      "decision": "Le 1er décembre 2026 (fin du M2).",
+      "related": [
+        "E3"
+      ]
+    },
+    {
+      "id": "D6",
+      "status": "decided",
+      "date": "2026-11-13",
+      "question": "Comment produire les résumés ?",
+      "decision": "Cible LLM (Claude), hors MVP ; règles simples d'abord, derrière LLM_PROVIDER=mock|claude.",
+      "related": [
+        "US-5.3",
+        "E9"
+      ]
+    },
+    {
+      "id": "D7",
+      "status": "decided",
+      "date": "2026-11-13",
+      "question": "Quelles villes après Paris ?",
+      "decision": "Lyon, puis Montréal.",
+      "related": [
+        "E10"
+      ]
+    },
+    {
+      "id": "D8",
+      "status": "decided",
+      "date": "2026-11-13",
+      "question": "Faut-il des comptes ?",
+      "decision": "Optionnels, après le MVP ; likes stockés sur le téléphone d'abord.",
+      "related": [
+        "E8"
+      ]
+    },
+    {
+      "id": "D9",
+      "status": "decided",
+      "date": "2026-11-13",
+      "question": "Quelle place pour le social ?",
+      "decision": "Pas de réseau social dans l'app ; un compte Instagram hors app comme canal marketing.",
+      "related": [
+        "E13"
+      ]
+    },
+    {
+      "id": "D10",
+      "status": "decided",
+      "date": "2026-11-13",
+      "question": "Où héberger la démo ?",
+      "decision": "GitHub Pages (export statique), ce qui suppose un dépôt public. Plan B : Vercel.",
+      "related": [
+        "US-3.1"
+      ]
+    },
+    {
+      "id": "D11",
+      "status": "decided",
+      "date": "2026-11-13",
+      "question": "Comment collecter les sorties réelles ?",
+      "decision": "Sources recensées dans sources.json, collecte par une tâche GitHub Actions planifiée (contourne le CORS, gratuit).",
+      "related": [
+        "US-5.1",
+        "US-5.2"
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "id": "R1",
+      "risk": "Le planning glisse avant la démo du 1er décembre (petites sessions, M1 encore à 1/8 US).",
+      "impact": "high",
+      "mitigation": "Plan B : reporter US-1.3 (filtre par moment) et US-2.3 (identité visuelle) après la démo."
+    },
+    {
+      "id": "R2",
+      "risk": "Le dépôt reste privé : GitHub Pages n'est pas utilisable gratuitement.",
+      "impact": "medium",
+      "mitigation": "Thomas rend le dépôt public avant le M2 ; sinon, plan B Vercel."
+    },
+    {
+      "id": "R3",
+      "risk": "Les blogs n'ont pas de flux RSS exploitable ou leurs conditions d'utilisation l'interdisent.",
+      "impact": "medium",
+      "mitigation": "Étudier au moins 5 sources dans sources.json (US-5.1) ; ne garder que les sources autorisées ; titre + résumé court + lien, jamais de copie."
+    },
+    {
+      "id": "R4",
+      "risk": "Les résumés par LLM coûtent de l'argent (API Claude payante).",
+      "impact": "low",
+      "mitigation": "Règles simples d'abord ; LLM hors MVP, branchable par LLM_PROVIDER."
     }
   ]
 }

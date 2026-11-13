@@ -18,6 +18,9 @@ avec une fiche courte et un lien vers l'article source.
 - Vérifier les types : `npx tsc --noEmit`
 - Linter : `npx expo lint`
 - Ajouter un paquet : `npx expo install <paquet>` (jamais `npm install` direct)
+- Régénérer le cockpit (après chaque modif de `backlog.json` ou `product.md`) :
+  `node ~/projets/harnais/global/skills/cockpit/build.mjs` (`--check` pour vérifier sans générer)
+- Voir le cockpit : double-clic sur `docs/cockpit/index.html` (ou `start docs\cockpit\index.html`)
 
 ## Structure
 - `src/app/` — écrans et routes (Expo Router : chaque fichier = un écran)
@@ -27,6 +30,9 @@ avec une fiche courte et un lien vers l'article source.
 - `src/mocks/` — données fictives réalistes (`activities.ts` : 20 activités à Paris)
 - `src/data/` — type `Activity`, interface `ActivityProvider` + implémentations mock/real ;
   les écrans importent uniquement `activityProvider` depuis `@/data`
+- `docs/product.md` — vision produit (texte uniquement)
+- `docs/cockpit/backlog.json` — jalons, EPIC, US, décisions, risques (format v1 du harnais, source de vérité)
+- `docs/cockpit/index.html` — cockpit **généré** par `build.mjs`, ne jamais le modifier à la main
 
 ## Variables d'environnement
 Voir `.env.example`. `EXPO_PUBLIC_DATA_PROVIDER=mock|real`.
@@ -87,6 +93,7 @@ Ne jamais commiter `.env`.
 - 2026-11-13 — Hébergement de la démo sur GitHub Pages (export statique), dépôt rendu public avant M2. Pourquoi : gratuit, même outil que la collecte (GitHub Actions). Plan B : Vercel si le dépôt reste privé.
 - 2026-11-13 — Sources recensées dans `sources.json`, collecte automatique par GitHub Actions planifiée. Pourquoi : contourne le CORS, gratuit, ajouter une source sans toucher au code.
 - 2026-11-13 — Résumés : cible LLM (Claude) pour la personnalisation, mais hors MVP (règles simples d'abord, `LLM_PROVIDER=mock|claude`). Pourquoi : l'API est payante.
+- 2026-11-13 — Cockpit au format commun du harnais (skill `/cockpit`) : `product.md` = vision seule, `backlog.json` v1 = tout ce qui a un id/statut/date (dont décisions D1-D11 et risques R1-R4), `index.html` généré avec les données intégrées. Pourquoi : un seul format pour tous les projets, et le cockpit s'ouvre en double-clic sans serveur.
 - 2026-11-13 — Comptes optionnels après le MVP ; likes stockés sur le téléphone d'abord. Pas de réseau social dans l'app ; Instagram comme canal marketing. Pourquoi : un réseau vide dessert la démo, et l'usage de base doit rester sans compte.
 
 ## Feuille de route
