@@ -66,6 +66,12 @@ Ne jamais commiter `.env`.
   Prochaine étape : migrer le backlog en `docs/cockpit/backlog.json` + cockpit HTML, puis US-1.5 (i18n)
   et écran « Surprends-moi ».
   Blocages : aucun. À faire par Thomas avant M2 : rendre le dépôt public (requis par GitHub Pages).
+- 2026-11-13 (fin de session) — Cockpit minimal en place : backlog dans `docs/cockpit/backlog.json`
+  (source de vérité), affiché par `docs/cockpit/index.html` (voir avec `npx serve docs/cockpit`).
+  US-1.5 faite : interface bilingue EN/FR (`src/i18n/`, hook `useTranslation()`), vérifiée sur le web
+  (FR, EN, repli anglais). Pas encore testée sur téléphone (Expo Go). M1 : 1/8 US. J-18 avant la démo.
+  Prochaine étape : écran « Surprends-moi » (US-1.1 tirage, US-1.2 relancer, US-2.1/2.2 fiche + lien).
+  Blocages : aucun. Rien n'est poussé sur GitHub.
 
 ## Décisions
 <!-- Claude ajoute ici les choix importants : date — décision — pourquoi -->
