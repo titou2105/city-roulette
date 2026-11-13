@@ -182,8 +182,8 @@
         "Tous les textes passent par des fichiers de traduction en / fr."
       ],
       "size": "S",
-      "status": "todo",
-      "note": "À faire en premier, pour que chaque écran suivant soit bilingue dès sa livraison (voir DoD)."
+      "status": "done",
+      "note": "Fait le 2026-11-13 : expo-localization + i18n-js, dictionnaires src/i18n/en.ts et fr.ts, hook useTranslation(). Les contenus des activités ne sont pas traduits."
     },
     {
       "id": "US-2.1",

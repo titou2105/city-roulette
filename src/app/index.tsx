@@ -6,10 +6,12 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { activityProvider } from '@/data';
+import { useTranslation } from '@/i18n';
 
 // Écran temporaire : il prouve que les données mockées sont bien chargées.
 // Le vrai écran « Surprends-moi » arrive à l'étape suivante.
 export default function HomeScreen() {
+  const t = useTranslation();
   const [count, setCount] = useState<number | null>(null);
 
   // Chargement au premier affichage de l'écran.
@@ -21,10 +23,10 @@ export default function HomeScreen() {
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
         <ThemedText type="title" style={styles.centered}>
-          City Roulette
+          {t('home.title')}
         </ThemedText>
         <ThemedText themeColor="textSecondary" style={styles.centered}>
-          {count === null ? 'Loading…' : `${count} activities loaded in Paris`}
+          {count === null ? t('home.loading') : t('home.activitiesLoaded', { count })}
         </ThemedText>
       </SafeAreaView>
     </ThemedView>

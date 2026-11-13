@@ -23,6 +23,7 @@ avec une fiche courte et un lien vers l'article source.
 - `src/app/` — écrans et routes (Expo Router : chaque fichier = un écran)
 - `src/components/` — composants réutilisables
 - `src/constants/`, `src/hooks/` — thème, hooks
+- `src/i18n/` — traductions (`en.ts` = référence, `fr.ts`) et hook `useTranslation`
 - `src/mocks/` — données fictives réalistes (`activities.ts` : 20 activités à Paris)
 - `src/data/` — type `Activity`, interface `ActivityProvider` + implémentations mock/real ;
   les écrans importent uniquement `activityProvider` depuis `@/data`
@@ -39,6 +40,9 @@ Ne jamais commiter `.env`.
 - Toute source externe passe par une interface unique (`ActivityProvider`) avec une
   implémentation mock et une réelle, choisie par variable d'environnement.
 - Code et README en anglais, commentaires et commits en français.
+- Interface bilingue EN/FR (DoD) : aucun texte affiché en dur. Chaque texte est une clé dans
+  `src/i18n/en.ts` puis `src/i18n/fr.ts`, affichée via `const t = useTranslation()` (`@/i18n`).
+  La langue suit l'appareil, anglais par défaut. Les contenus des activités ne sont pas traduits.
 
 ## Où on en est
 <!-- Mis à jour en fin de session : date — état actuel — prochaine étape — blocages -->
