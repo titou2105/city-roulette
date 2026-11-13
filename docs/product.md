@@ -1,6 +1,6 @@
 # City Roulette — Vision produit et backlog
 
-> Brouillon v0.1 — 2026-11-12. Les points marqués ⚠️ sont des **hypothèses de Claude** à valider ou corriger par Thomas.
+> v0.2 — 2026-11-13. Relue et validée par Thomas (v0.1 du 2026-11-12). Les points marqués ⚠️ restent des hypothèses à confirmer en route.
 > Une fois validé, le backlog sera migré dans `docs/cockpit/backlog.json` (source de vérité) et affiché dans le cockpit HTML.
 
 ---
@@ -21,27 +21,30 @@ ou refaire la même chose.
 **Décider en 10 secondes.** Un bouton, une sortie, une fiche courte, un lien vers l'article du blog
 qui l'a repérée. Si ça ne plaît pas, on relance.
 
-### Ce que l'app peut devenir (horizon 1-2 ans ⚠️)
+### Ce que l'app peut devenir (horizon 6 mois max, jusqu'à mai 2027)
 - **3 façons de choisir**, sur les mêmes données :
   - 🎰 **Roulette** : « Surprends-moi » (le cœur, le MVP).
   - 📋 **Liste filtrable** : quand on veut garder la main (quand, budget, catégorie, quartier).
   - 👆 **Swipe** : on fait défiler, on garde ce qui plaît.
-- **Favoris** et historique (« déjà fait / à refaire »).
-- **Personnalisation légère** : goûts, budget, « avec qui » (seul, en couple, entre amis).
-- **Plusieurs grandes villes** : Paris → Lyon → Montréal ⚠️ (clin d'œil au projet Canada, et marché francophone).
+- **Likes, favoris** et historique (« déjà fait / à refaire »), enregistrés sur le téléphone d'abord.
+- **Compte optionnel** : retrouver ses likes et préférences sur plusieurs appareils.
+- **Personnalisation légère** : goûts, budget, « avec qui » (seul, en couple, entre amis), et résumés adaptés par un LLM.
+- **Plusieurs grandes villes** : Paris → Lyon → Montréal (clin d'œil au projet Canada, et marché francophone).
 - **Partage** : envoyer une sortie à un ami en un geste.
+- **Bilingue EN/FR** dès le départ.
+- **Hors app** : un compte Instagram qui publie un « top du moment » pour faire connaître l'app.
 
 ### Ce qu'on ne fera pas
 - ❌ Copier les articles des blogs : on **résume en 2 phrases et on renvoie vers eux** (on leur apporte du trafic).
 - ❌ Produire nos propres contenus éditoriaux.
 - ❌ Réservation, billetterie, paiement.
-- ❌ Réseau social (profils publics, commentaires, notes).
+- ❌ Réseau social dans l'app (profils publics, commentaires, notes). Le compte sert seulement à sauvegarder ses données.
 - ❌ Fonctions payantes, tant que le projet est un side project.
 
 ### Principes produit
 1. **Moins de choix, plus de décisions** : chaque écran doit réduire l'hésitation, pas l'augmenter.
 2. **Respect des sources** : toujours le nom du blog et le lien, jamais de copie.
-3. **Gratuit et sans compte** pour l'usage de base.
+3. **Gratuit et sans compte** pour l'usage de base ; le compte est un bonus, jamais une obligation.
 4. **Mobile d'abord**, mais une version web qui marche (pour la démo).
 
 ---
@@ -62,8 +65,9 @@ raconte le produit et montre le travail (produit + tech + IA).
 | Dans le périmètre (MVP) | Hors périmètre (plus tard) |
 |---|---|
 | Roulette + fiche + lien source | Liste filtrable, swipe |
-| Filtre « ce soir / ce week-end » | Favoris, comptes, Supabase |
-| Données mock, puis 1-2 flux RSS | Autres villes |
+| Filtre « ce soir / ce week-end » | Likes, comptes, Supabase |
+| Interface bilingue EN/FR | Résumés par LLM (Claude) |
+| Données mock, puis 1-2 flux RSS | Autres villes, compte Instagram |
 | Démo web déployée gratuitement | Publication sur les stores (App Store / Play Store) |
 | README + captures | Personnalisation, notifications |
 
@@ -75,11 +79,22 @@ ensuite est visible en ligne.
 ### Plan par jalons
 Estimation en sessions de travail (S = 1 session, M = 2, L = 3+).
 
-| Jalon | Objectif | EPICs | Estimation ⚠️ |
-|---|---|---|---|
-| **M1 — Roulette jouable** | L'expérience cœur marche en local, sur mock | E1, E2 | ~4 sessions |
-| **M2 — Démo en ligne** | URL publique + README portfolio | E3, E4 | ~3 sessions |
-| **M3 — Vraies données** | Sorties réelles issues d'1-2 blogs | E5 | ~4 sessions |
+| Jalon | Objectif | EPICs | Estimation ⚠️ | Date cible |
+|---|---|---|---|---|
+| **M1 — Roulette jouable** | L'expérience cœur marche en local, sur mock, en EN/FR | E1, E2 | ~5 sessions | — |
+| **M2 — Démo en ligne** | URL publique + README portfolio | E3, E4 | ~3 sessions | **1er décembre 2026** |
+| **M3 — Vraies données** | Sorties réelles issues d'1-2 blogs, collecte automatique | E5 | ~4 sessions | — |
+
+**Plan B si on glisse avant le 1er décembre** : on reporte US-1.3 (filtre par moment) et US-2.3
+(identité visuelle) après la démo.
+
+### Definition of Done (DoD)
+Une US est « faite » quand :
+- [ ] Tous ses critères d'acceptation sont remplis.
+- [ ] Les textes affichés existent **en anglais et en français** (aucun texte en dur hors des fichiers de traduction).
+- [ ] Les types (`npx tsc --noEmit`) et le linter (`npx expo lint`) passent.
+- [ ] Ça a été vérifié dans l'app (web au minimum).
+- [ ] Le statut est mis à jour dans le backlog.
 
 ---
 
@@ -113,6 +128,12 @@ Le cœur du produit : tirer une sortie au hasard.
   En tant qu'utilisateur, je veux un message clair si aucune activité n'est disponible ou si le
   chargement échoue, afin de ne pas rester devant un écran vide.
   - CA : un message explicite et un bouton « Réessayer » s'affichent en cas d'erreur.
+- **US-1.5 — Interface bilingue EN/FR** · S · à faire
+  En tant qu'utilisateur, je veux l'app dans ma langue (anglais ou français), afin de la comprendre
+  sans effort.
+  - CA : la langue suit celle du téléphone ou du navigateur, avec l'anglais par défaut.
+  - CA : tous les textes passent par des fichiers de traduction `en` / `fr`.
+  - Note : à faire en premier, pour que chaque écran suivant soit bilingue dès sa livraison (voir DoD).
 
 #### E2 — Fiche activité
 Donner juste assez d'infos pour décider, puis renvoyer vers la source.
@@ -140,12 +161,13 @@ Donner juste assez d'infos pour décider, puis renvoyer vers la source.
   En tant que recruteur, je veux ouvrir la démo depuis un lien, afin de tester l'app sans rien installer.
   - CA : l'app est accessible sur une URL publique gratuite.
   - CA : la démo fonctionne sur mobile (navigateur) et sur ordinateur.
-  - Note technique ⚠️ : hébergement gratuit à choisir (EAS Hosting, Vercel ou GitHub Pages) ; l'app est
-    actuellement configurée en rendu serveur (`"output": "server"`), à passer peut-être en site statique.
+  - Note technique : hébergement sur **GitHub Pages**. Conditions : (1) rendre le dépôt public (GitHub
+    Pages gratuit ne marche pas sur un dépôt privé) — action de Thomas ; (2) passer l'app en site statique
+    (`"output": "static"`) ; (3) régler le sous-chemin `/city-roulette/`. Plan B si le dépôt reste privé : Vercel.
 - **US-3.2 — Déploiement automatique** · S · à faire
   En tant que développeur, je veux que chaque push sur `main` mette à jour la démo, afin de ne jamais
   montrer une version périmée.
-  - CA : un push sur `main` déclenche le déploiement sans action manuelle.
+  - CA : un push sur `main` déclenche le déploiement sans action manuelle (GitHub Actions).
 
 #### E4 — Vitrine portfolio
 - **US-4.1 — README portfolio** · M · à faire
@@ -160,39 +182,53 @@ Donner juste assez d'infos pour décider, puis renvoyer vers la source.
 ### Jalon M3 — Vraies données
 
 #### E5 — Sorties réelles depuis les blogs (RSS)
-- **US-5.1 — Choisir les sources** · S · à faire
-  En tant que porteur du projet, je veux vérifier les conditions d'utilisation et la présence d'un flux RSS
-  pour 2-3 blogs, afin de n'utiliser que des sources autorisées.
-  - CA : un tableau des blogs étudiés avec : flux RSS (oui/non), CGU compatibles (oui/non), décision.
+- **US-5.1 — Recenser les sources** · M · à faire
+  En tant que porteur du projet, je veux une liste des blogs et sites d'activités parisiens, avec leurs
+  conditions d'utilisation et leur flux RSS, afin de n'utiliser que des sources autorisées.
+  - CA : un fichier `sources.json` liste chaque source : nom, ville, URL du flux RSS, CGU compatibles
+    (oui/non), statut (`active`, `à étudier`, `refusée`) et raison.
+  - CA : au moins 5 sources étudiées, au moins 1 active.
+  - CA : ajouter une source = ajouter une ligne dans `sources.json`, sans toucher au code.
 - **US-5.2 — Lire un flux RSS** · L · à faire
   En tant qu'utilisateur, je veux voir des sorties réelles et récentes, afin que les propositions soient
   vraiment faisables.
   - CA : `EXPO_PUBLIC_DATA_PROVIDER=real` affiche des activités issues d'au moins 1 blog.
   - CA : chaque activité garde le lien et le nom du blog.
-  - Note technique ⚠️ : un navigateur ne peut souvent pas lire directement le flux d'un autre site
-    (restriction « CORS »). Piste : un petit script qui récupère les flux à intervalle régulier
-    (ex. GitHub Actions, gratuit) et produit un fichier JSON que l'app lit.
+  - CA : la collecte est **automatique** : une tâche GitHub Actions planifiée lit toutes les sources
+    `active` de `sources.json` (ex. une fois par jour) et produit un fichier JSON que l'app lit.
+  - Note technique : un navigateur ne peut souvent pas lire directement le flux d'un autre site
+    (restriction « CORS »), d'où la collecte côté GitHub Actions (gratuit).
 - **US-5.3 — Classer et résumer** · L · à faire
   En tant qu'utilisateur, je veux que chaque sortie réelle ait une catégorie, un moment et un résumé court,
   afin que la roulette et le filtre fonctionnent comme avec les mocks.
   - CA : chaque article est converti au format `Activity`.
-  - Question ouverte ⚠️ : classement et résumé faits par des règles simples, ou par un LLM (Claude) ?
-    Le LLM est plus fiable mais payant → implémentation `mock` d'abord, `LLM_PROVIDER=mock|claude`.
+  - Décision : **cible = LLM (Claude)**, qui ouvre aussi la porte à la personnalisation (E9). Mais **pas
+    dans le MVP** : règles simples d'abord, derrière `LLM_PROVIDER=mock|claude`.
+    ⚠️ L'API Claude est payante (quelques centimes par collecte avec un petit modèle).
 
 ### Après le MVP (EPICs seulement, pas encore découpés)
 - **E6 — Mode liste filtrable** : parcourir et filtrer (quand, budget, catégorie, quartier).
 - **E7 — Mode swipe** : faire défiler les sorties, garder celles qui plaisent.
-- **E8 — Favoris et historique** : garder et retrouver ses sorties (local d'abord, Supabase si comptes).
-- **E9 — Personnalisation** : goûts, budget, « avec qui ».
+- **E8 — Likes, préférences et compte** : liker et garder ses sorties, enregistrer ses préférences.
+  Étape 1 : sur le téléphone, sans compte. Étape 2 : compte optionnel (Supabase) pour synchroniser.
+- **E9 — Personnalisation** : goûts, budget, « avec qui » ; résumés et propositions adaptés par LLM.
 - **E10 — Multi-villes** : Lyon, Montréal… (une ville = une liste de sources).
 - **E11 — Partage** : envoyer une sortie à un ami.
 - **E12 — App mobile publiée** : build EAS et publication sur les stores.
+- **E13 — Compte Instagram « top du moment »** : canal marketing hors app. Publier régulièrement une
+  sélection issue des données de l'app, avec nos propres visuels (jamais les photos des blogs) et les
+  sources citées.
 
 ---
 
-## 4. Questions ouvertes
-1. **Langue de l'interface** ⚠️ : je propose l'anglais pour la V1 (cible portfolio internationale), puis
-   le français via une traduction (i18n) plus tard. Ou français d'abord, puisque la cible est parisienne ?
-2. **Calendrier** ⚠️ : veux-tu une date cible pour la démo en ligne (fin M2) ?
-3. **Résumés des vraies données** : règles simples ou LLM (voir US-5.3) ?
-4. **Villes suivantes** : Lyon et Montréal te conviennent comme hypothèse de travail ?
+## 4. Questions tranchées (2026-11-13)
+1. **Langue** : bilingue EN/FR dès le M1, inscrit dans la DoD (US-1.5).
+2. **Calendrier** : démo en ligne (fin M2) le **1er décembre 2026**.
+3. **Résumés** : cible LLM (Claude), hors MVP ; règles simples d'abord (US-5.3).
+4. **Villes suivantes** : Lyon puis Montréal.
+5. **Comptes** : optionnels, après le MVP ; likes sur le téléphone d'abord (E8).
+6. **Social** : pas de réseau social dans l'app ; un compte Instagram hors app (E13).
+7. **Hébergement** : GitHub Pages, ce qui suppose un dépôt public (US-3.1).
+
+## 5. Questions ouvertes
+- Aucune pour l'instant.

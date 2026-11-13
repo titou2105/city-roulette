@@ -56,6 +56,12 @@ Ne jamais commiter `.env`.
   Prochaine étape : Thomas relit `docs/product.md` (hypothèses ⚠️ + 4 questions ouvertes),
   puis migration en JSON + cockpit, puis écran « Surprends-moi ».
   Blocages : en attente de la relecture de Thomas.
+- 2026-11-13 — `docs/product.md` v0.2 validée : horizon 6 mois, démo en ligne le 1er décembre,
+  bilingue EN/FR dans la DoD (nouvelle US-1.5), GitHub Pages, `sources.json` + collecte GitHub Actions,
+  LLM ciblé hors MVP, comptes optionnels (E8), Instagram hors app (E13).
+  Prochaine étape : migrer le backlog en `docs/cockpit/backlog.json` + cockpit HTML, puis US-1.5 (i18n)
+  et écran « Surprends-moi ».
+  Blocages : aucun. À faire par Thomas avant M2 : rendre le dépôt public (requis par GitHub Pages).
 
 ## Décisions
 <!-- Claude ajoute ici les choix importants : date — décision — pourquoi -->
@@ -66,15 +72,23 @@ Ne jamais commiter `.env`.
 - 2026-11-11 — Sources : flux RSS officiels, résumé court + lien, pas de copie. Pourquoi : droit d'auteur et CGU des blogs.
 - 2026-11-12 — `ActivityProvider` asynchrone (renvoie une Promise), même pour le mock. Pourquoi : la vraie source passera par le réseau ; les écrans n'auront pas à changer.
 - 2026-11-12 — Le provider « real » lève une erreur claire tant qu'il n'existe pas. Pourquoi : éviter une liste vide silencieuse difficile à diagnostiquer.
+- 2026-11-13 — Horizon produit de 6 mois max ; démo en ligne visée le 1er décembre 2026. Pourquoi : garder un projet tenable en petites sessions. Plan B si retard : reporter le filtre « moment » et l'identité visuelle.
+- 2026-11-13 — Interface bilingue EN/FR dès le M1, inscrite dans la DoD. Pourquoi : public parisien + portfolio international ; traduire au fil de l'eau coûte peu avec l'IA.
+- 2026-11-13 — Hébergement de la démo sur GitHub Pages (export statique), dépôt rendu public avant M2. Pourquoi : gratuit, même outil que la collecte (GitHub Actions). Plan B : Vercel si le dépôt reste privé.
+- 2026-11-13 — Sources recensées dans `sources.json`, collecte automatique par GitHub Actions planifiée. Pourquoi : contourne le CORS, gratuit, ajouter une source sans toucher au code.
+- 2026-11-13 — Résumés : cible LLM (Claude) pour la personnalisation, mais hors MVP (règles simples d'abord, `LLM_PROVIDER=mock|claude`). Pourquoi : l'API est payante.
+- 2026-11-13 — Comptes optionnels après le MVP ; likes stockés sur le téléphone d'abord. Pas de réseau social dans l'app ; Instagram comme canal marketing. Pourquoi : un réseau vide dessert la démo, et l'usage de base doit rester sans compte.
 
 ## Feuille de route
 - [ ] MVP — Roulette
   - [x] Modèle de données `Activity` + ~20 activités mockées à Paris
   - [x] Interface `ActivityProvider` (mock / real) pilotée par `EXPO_PUBLIC_DATA_PROVIDER`
+  - [ ] Interface bilingue EN/FR (i18n)
   - [ ] Écran « Surprends-moi » : tirage au hasard + fiche courte + lien vers la source
   - [ ] Filtre « quand » (ce soir / ce week-end)
-- [ ] Vraies données : lecture des flux RSS de 1-2 blogs (après vérification des CGU)
+- [ ] Démo web sur GitHub Pages + README portfolio (cible : 1er décembre 2026)
+- [ ] Vraies données : `sources.json` + collecte RSS automatique (GitHub Actions)
 - [ ] Mode liste filtrable
-- [ ] Mode swipe + favoris (Supabase si besoin)
-- [ ] Portfolio : captures dans le README, démo web déployée
-- [ ] Plus tard : autres grandes villes
+- [ ] Mode swipe + likes (local, puis compte optionnel Supabase)
+- [ ] Résumés et personnalisation par LLM
+- [ ] Plus tard : autres grandes villes (Lyon, Montréal), compte Instagram
