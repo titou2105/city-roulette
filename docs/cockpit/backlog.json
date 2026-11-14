@@ -4,7 +4,7 @@
     "name": "City Roulette",
     "tagline": "« Surprends-moi » : décider de sa sortie à Paris en 10 secondes, à partir des blogs reconnus.",
     "repo": "titou2105/city-roulette",
-    "updatedAt": "2026-11-13"
+    "updatedAt": "2026-11-14"
   },
   "milestones": [
     {
@@ -179,6 +179,21 @@
       "status": "done",
       "note": "Fait le 2026-11-13 : expo-localization + i18n-js, dictionnaires src/i18n/en.ts et fr.ts, hook useTranslation(). Les contenus des activités ne sont pas traduits.",
       "doneAt": "2026-11-13"
+    },
+    {
+      "id": "US-1.6",
+      "epic": "E1",
+      "title": "Premiers tests sur la logique de tirage",
+      "size": "S",
+      "status": "todo",
+      "tech": true,
+      "story": "En tant que porteur du projet, je veux des tests automatiques sur le tirage et le fournisseur d'activités, afin de pouvoir faire évoluer la roulette sans la casser.",
+      "criteria": [
+        "Un script `npm test` existe et il est ajouté à `npm run check` (donc lancé par la CI).",
+        "Le fournisseur mock est testé : il renvoie des activités valides, et le choix mock/réel suit la variable d'environnement.",
+        "Dès que la logique de tirage existe (US-1.1, US-1.2), elle est testée : pas deux fois la même activité d'affilée."
+      ],
+      "note": "Ajoutée le 2026-11-14 par l'harmonisation des vérifications (le projet n'a aucun test). Priorité à trancher."
     },
     {
       "id": "US-2.1",

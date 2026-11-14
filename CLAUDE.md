@@ -13,10 +13,11 @@ avec une fiche courte et un lien vers l'article source.
 - Supabase plus tard, seulement si besoin (favoris, comptes)
 
 ## Commandes
+- Tout vérifier : `npm run check` (types + lint + tests ; lancé aussi par la CI GitHub à chaque push)
 - Lancer en local : `npx expo start` (puis scanner le QR code avec Expo Go)
 - Lancer dans le navigateur : `npm run web`
-- Vérifier les types : `npx tsc --noEmit`
-- Linter : `npx expo lint`
+- Vérifier les types : `npm run typecheck`
+- Linter : `npm run lint`
 - Ajouter un paquet : `npx expo install <paquet>` (jamais `npm install` direct)
 - Régénérer le cockpit (après chaque modif de `backlog.json` ou `product.md`) :
   `node ~/projets/harnais/global/skills/cockpit/build.mjs` (`--check` pour vérifier sans générer)
