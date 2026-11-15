@@ -79,6 +79,12 @@ Ne jamais commiter `.env`.
   (FR, EN, repli anglais). Pas encore testée sur téléphone (Expo Go). M1 : 1/8 US. J-18 avant la démo.
   Prochaine étape : écran « Surprends-moi » (US-1.1 tirage, US-1.2 relancer, US-2.1/2.2 fiche + lien).
   Blocages : aucun. Rien n'est poussé sur GitHub.
+- 2026-11-15 — Mise à niveau du harnais (sans US) : scripts `typecheck` et `check`, CI GitHub Actions verte,
+  déclaration des imports CSS pour la CI, US-1.6 « premiers tests » ajoutée au backlog (le projet n'a aucun test),
+  modèle de PR. Le dépôt est sur GitHub et à jour. Désormais : une US = une branche `us-<id>-<slug>` = une PR.
+  Prochaine étape : US-4.2 (cockpit public) toujours `in_progress` depuis le 13/11 — à clore ou reprendre ;
+  puis l'écran « Surprends-moi » (US-1.1, US-1.2, US-2.1/2.2).
+  Blocages : aucun.
 
 ## Décisions
 <!-- Claude ajoute ici les choix importants : date — décision — pourquoi -->
