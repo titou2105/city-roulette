@@ -4,7 +4,7 @@ import { realActivityProvider } from '@/data/real-activity-provider';
 
 export type { ActivityFilter, ActivityProvider } from '@/data/activity-provider';
 export type * from '@/data/types';
-export { pickRandomActivity } from '@/data/pick-random-activity';
+export { pickRandomActivity, type DrawResult } from '@/data/pick-random-activity';
 
 // Point d'entrée unique : choisit la source selon la variable d'environnement.
 // Par défaut « mock », pour que l'app marche sans aucune configuration.

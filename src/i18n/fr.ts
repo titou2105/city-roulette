@@ -8,6 +8,7 @@ export const fr: Translations = {
     loading: 'Chargement…',
     prompt: 'Pas d’idée pour ce soir ? Laisse faire le hasard.',
     surpriseMe: 'Surprends-moi',
+    reroll: 'Relancer',
     source: 'Repéré par %{name}',
   },
 };

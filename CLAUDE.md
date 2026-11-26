@@ -53,8 +53,8 @@ Ne jamais commiter `.env`.
 
 ## Où on en est
 <!-- Remplacé (pas complété) en fin de session, 5 lignes maximum : date — état actuel — prochaine étape — blocages -->
-2026-11-26 — M1 : 2/9 US (US-1.5 bilingue, US-1.1 tirage « Surprends-moi » sur la branche `us-1.1-tirer-une-sortie`, PR à ouvrir).
-Prochaine étape : US-1.2 (Relancer), puis US-2.1/2.2 (fiche + lien source). US-4.2 (cockpit public) attend le passage du dépôt en public.
+2026-11-26 — M1 : 3/9 US (US-1.5 bilingue, US-1.1 tirage fusionnée, US-1.2 « Relancer » sur la branche `us-1.2-relancer`, PR à ouvrir).
+Prochaine étape : US-2.1/2.2 (fiche + lien source). US-4.2 (cockpit public) attend le passage du dépôt en public.
 Blocages : dépôt privé (GitHub Pages). Démo en ligne visée le 1er décembre.
 
 ## Décisions

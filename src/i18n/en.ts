@@ -7,6 +7,7 @@ export const en = {
     loading: 'Loading…',
     prompt: 'No idea what to do tonight? Let chance decide.',
     surpriseMe: 'Surprise me',
+    reroll: 'Try another',
     // %{name} = nom du blog source.
     source: 'Spotted by %{name}',
   },

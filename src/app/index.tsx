@@ -10,13 +10,16 @@ import { useTheme } from '@/hooks/use-theme';
 import { useTranslation } from '@/i18n';
 
 // Écran « Surprends-moi » (US-1.1) : un bouton tire une sortie au hasard.
-// La fiche complète (US-2.1), le lien vers l'article (US-2.2) et « Relancer » (US-1.2) viendront ensuite.
+// « Relancer » (US-1.2) : pas de répétition avant d'avoir tout vu.
+// La fiche complète (US-2.1) et le lien vers l'article (US-2.2) viendront ensuite.
 export default function HomeScreen() {
   const t = useTranslation();
   const theme = useTheme();
   // null = pas encore chargé : on affiche l'état de chargement.
   const [activities, setActivities] = useState<Activity[] | null>(null);
   const [current, setCurrent] = useState<Activity | undefined>();
+  // Activités déjà vues pendant la session (en mémoire : vidée si on recharge l'app).
+  const [seenIds, setSeenIds] = useState<string[]>([]);
 
   // Chargement au premier affichage de l'écran.
   useEffect(() => {
@@ -27,8 +30,10 @@ export default function HomeScreen() {
 
   function handleSurprise() {
     if (!activities) return;
-    // On passe l'activité affichée pour ne pas la retirer deux fois d'affilée.
-    setCurrent(pickRandomActivity(activities, current?.id));
+    // On passe les activités déjà vues pour ne pas les reproposer avant la fin du tour.
+    const draw = pickRandomActivity(activities, seenIds);
+    setCurrent(draw.activity);
+    setSeenIds(draw.seenIds);
   }
 
   return (
@@ -59,7 +64,10 @@ export default function HomeScreen() {
             styles.button,
             { backgroundColor: theme.text, opacity: isLoading ? 0.4 : pressed ? 0.8 : 1 },
           ]}>
-          <ThemedText style={{ color: theme.background }}>{t('home.surpriseMe')}</ThemedText>
+          {/* Une fois une fiche affichée, le bouton devient « Relancer » (US-1.2). */}
+          <ThemedText style={{ color: theme.background }}>
+            {current ? t('home.reroll') : t('home.surpriseMe')}
+          </ThemedText>
         </Pressable>
       </SafeAreaView>
     </ThemedView>

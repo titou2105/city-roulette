@@ -142,7 +142,9 @@
         "Les activités déjà vues pendant la session ne reviennent qu'après avoir toutes été vues."
       ],
       "size": "S",
-      "status": "todo"
+      "status": "done",
+      "doneAt": "2026-11-26",
+      "note": "Fait le 2026-11-26 : pickRandomActivity suit les activités vues (seenIds, en mémoire) ; le bouton devient « Relancer » une fois une fiche affichée. Nouveau tour sans répéter la dernière vue."
     },
     {
       "id": "US-1.3",
