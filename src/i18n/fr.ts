@@ -11,4 +11,15 @@ export const fr: Translations = {
     reroll: 'Relancer',
     source: 'Repéré par %{name}',
   },
+  category: {
+    culture: 'Culture',
+    food: 'À table',
+    nightlife: 'Sortir le soir',
+    outdoor: 'Plein air',
+    show: 'Spectacle',
+    unusual: 'Insolite',
+  },
+  price: {
+    free: 'Gratuit',
+  },
 };

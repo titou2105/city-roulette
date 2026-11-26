@@ -2,16 +2,18 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Badge } from '@/components/badge';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { activityProvider, pickRandomActivity, type Activity } from '@/data';
+import type { ActivityCategory } from '@/data/types';
 import { useTheme } from '@/hooks/use-theme';
 import { useTranslation } from '@/i18n';
 
 // Écran « Surprends-moi » (US-1.1) : un bouton tire une sortie au hasard.
 // « Relancer » (US-1.2) : pas de répétition avant d'avoir tout vu.
-// La fiche complète (US-2.1) et le lien vers l'article (US-2.2) viendront ensuite.
+// Fiche complète (US-2.1). Le lien vers l'article (US-2.2) viendra ensuite.
 export default function HomeScreen() {
   const t = useTranslation();
   const theme = useTheme();
@@ -74,9 +76,21 @@ export default function HomeScreen() {
   );
 }
 
-// Carte minimale de l'activité tirée. Elle sera enrichie par l'US-2.1.
+// Pictogramme de chaque catégorie : on reconnaît le type de sortie sans lire.
+const CATEGORY_ICONS: Record<ActivityCategory, string> = {
+  culture: '🖼️',
+  food: '🍽️',
+  nightlife: '🍸',
+  outdoor: '🌳',
+  show: '🎭',
+  unusual: '✨',
+};
+
+// Fiche de l'activité tirée (US-2.1) : de quoi décider en quelques secondes.
 function ActivityCard({ activity }: { activity: Activity }) {
   const t = useTranslation();
+  // « free » se traduit ; les niveaux en € s'affichent tels quels.
+  const priceLabel = activity.price === 'free' ? t('price.free') : activity.price;
 
   return (
     <ThemedView type="backgroundElement" style={styles.card}>
@@ -84,6 +98,11 @@ function ActivityCard({ activity }: { activity: Activity }) {
         {activity.neighborhood}
       </ThemedText>
       <ThemedText style={styles.cardTitle}>{activity.title}</ThemedText>
+      <ThemedView type="backgroundElement" style={styles.badges}>
+        <Badge icon={CATEGORY_ICONS[activity.category]} label={t(`category.${activity.category}`)} />
+        <Badge label={priceLabel} />
+      </ThemedView>
+      <ThemedText>{activity.summary}</ThemedText>
       <ThemedText type="small" themeColor="textSecondary">
         {t('home.source', { name: activity.sourceName })}
       </ThemedText>
@@ -116,6 +135,11 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
     padding: Spacing.four,
     borderRadius: Spacing.three,
+    gap: Spacing.two,
+  },
+  badges: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: Spacing.two,
   },
   cardTitle: {

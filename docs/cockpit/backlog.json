@@ -209,7 +209,8 @@
         "La catégorie et le prix sont affichés de façon visuelle (icône ou badge)."
       ],
       "size": "S",
-      "status": "todo"
+      "status": "done",
+      "doneAt": "2026-11-26"
     },
     {
       "id": "US-2.2",

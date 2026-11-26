@@ -11,6 +11,19 @@ export const en = {
     // %{name} = nom du blog source.
     source: 'Spotted by %{name}',
   },
+  // Libellés des catégories d'activités (badge de la fiche, US-2.1).
+  category: {
+    culture: 'Culture',
+    food: 'Food & drinks',
+    nightlife: 'Nightlife',
+    outdoor: 'Outdoors',
+    show: 'Show',
+    unusual: 'Unusual',
+  },
+  // Prix indicatif : seul « free » a besoin d'un mot, les € se lisent partout.
+  price: {
+    free: 'Free',
+  },
 };
 
 // Forme attendue de chaque dictionnaire : mêmes clés que l'anglais, valeurs en texte.
