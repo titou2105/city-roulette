@@ -10,6 +10,7 @@ export const fr: Translations = {
     surpriseMe: 'Surprends-moi',
     reroll: 'Relancer',
     source: 'Repéré par %{name}',
+    readArticle: 'Lire l’article ↗',
   },
   category: {
     culture: 'Culture',

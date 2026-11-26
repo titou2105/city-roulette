@@ -53,9 +53,10 @@ Ne jamais commiter `.env`.
 
 ## Où on en est
 <!-- Remplacé (pas complété) en fin de session, 5 lignes maximum : date — état actuel — prochaine étape — blocages -->
-2026-11-26 — M1 : 4/9 US (US-1.5, 1.1, 1.2 fusionnées ; US-2.1 « Lire la fiche » sur `us-2.1-lire-la-fiche`, PR à ouvrir).
-Prochaine étape : US-2.2 (lien vers l'article source). US-4.2 (cockpit public) attend le passage du dépôt en public.
-Blocages : dépôt privé (GitHub Pages). Démo en ligne visée le 1er décembre.
+2026-11-26 — M1 : 5/9 US (US-1.5, 1.1, 1.2, 2.1 fusionnées ; US-2.2 « Ouvrir l'article source » close sur sa branche, PR à fusionner).
+Dépôt audité et préparé à la mise en public (PR #6 fusionnée) ; passage en public = action de Thomas.
+Prochaine étape : trancher démo minimale le 1er déc. (US-1.4, 3.1, 4.1) ou périmètre complet avec date décalée.
+Blocages : dépôt encore privé (GitHub Pages, US-3.1 et 4.2).
 
 ## Décisions
 Dans `docs/decisions.md` (lu à la demande). Les décisions produit vont dans le backlog.

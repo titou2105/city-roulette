@@ -1,8 +1,10 @@
+import type { ExternalPathString } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Badge } from '@/components/badge';
+import { ExternalLink } from '@/components/external-link';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
@@ -13,7 +15,7 @@ import { useTranslation } from '@/i18n';
 
 // Écran « Surprends-moi » (US-1.1) : un bouton tire une sortie au hasard.
 // « Relancer » (US-1.2) : pas de répétition avant d'avoir tout vu.
-// Fiche complète (US-2.1). Le lien vers l'article (US-2.2) viendra ensuite.
+// Fiche complète (US-2.1), avec le lien vers l'article source (US-2.2).
 export default function HomeScreen() {
   const t = useTranslation();
   const theme = useTheme();
@@ -89,6 +91,7 @@ const CATEGORY_ICONS: Record<ActivityCategory, string> = {
 // Fiche de l'activité tirée (US-2.1) : de quoi décider en quelques secondes.
 function ActivityCard({ activity }: { activity: Activity }) {
   const t = useTranslation();
+  const theme = useTheme();
   // « free » se traduit ; les niveaux en € s'affichent tels quels.
   const priceLabel = activity.price === 'free' ? t('price.free') : activity.price;
 
@@ -106,6 +109,17 @@ function ActivityCard({ activity }: { activity: Activity }) {
       <ThemedText type="small" themeColor="textSecondary">
         {t('home.source', { name: activity.sourceName })}
       </ThemedText>
+      {/* Lien vers l'article (US-2.2) : navigateur intégré sur mobile, nouvel onglet sur le web.
+          On renvoie le lecteur vers le blog pour tous les détails (horaires, adresse, réservation).
+          Expo Router type ses liens : une URL « https://… » est valide, on le lui précise. */}
+      <ExternalLink
+        href={activity.sourceUrl as ExternalPathString}
+        accessibilityRole="link"
+        style={styles.sourceLink}>
+        <ThemedText type="smallBold" style={{ color: theme.text }}>
+          {t('home.readArticle')}
+        </ThemedText>
+      </ExternalLink>
     </ThemedView>
   );
 }
@@ -141,6 +155,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: Spacing.two,
+  },
+  sourceLink: {
+    alignSelf: 'flex-start',
+    // Zone de clic confortable au doigt, sans changer l'alignement visuel.
+    paddingVertical: Spacing.one,
   },
   cardTitle: {
     fontSize: 22,

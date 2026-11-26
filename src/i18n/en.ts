@@ -10,6 +10,8 @@ export const en = {
     reroll: 'Try another',
     // %{name} = nom du blog source.
     source: 'Spotted by %{name}',
+    // Lien vers l'article du blog (US-2.2).
+    readArticle: 'Read the article ↗',
   },
   // Libellés des catégories d'activités (badge de la fiche, US-2.1).
   category: {

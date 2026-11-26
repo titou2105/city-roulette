@@ -222,7 +222,9 @@
         "Le lien s'ouvre dans le navigateur intégré sur mobile et dans un nouvel onglet sur le web."
       ],
       "size": "S",
-      "status": "todo"
+      "status": "done",
+      "doneAt": "2026-11-26",
+      "note": "Fait le 2026-11-26 : lien « Lire l'article ↗ » sous « Repéré par <blog> », via le composant ExternalLink (navigateur intégré sur mobile, nouvel onglet sur le web). Les liens mock pointent vers l'accueil des blogs ; les vrais articles arrivent avec le M3."
     },
     {
       "id": "US-2.3",
@@ -438,7 +440,7 @@
   "risks": [
     {
       "id": "R1",
-      "risk": "Le planning glisse avant la démo du 1er décembre (petites sessions, M1 encore à 1/8 US).",
+      "risk": "Le planning glisse avant la démo du 1er décembre (petites sessions, M1 à 5/9 US le 2026-11-26).",
       "impact": "high",
       "mitigation": "Plan B : reporter US-1.3 (filtre par moment) et US-2.3 (identité visuelle) après la démo."
     },
@@ -446,7 +448,7 @@
       "id": "R2",
       "risk": "Le dépôt reste privé : GitHub Pages n'est pas utilisable gratuitement.",
       "impact": "medium",
-      "mitigation": "Thomas rend le dépôt public avant le M2 ; sinon, plan B Vercel."
+      "mitigation": "Dépôt audité et préparé le 2026-11-26 (PR #6) ; reste à Thomas de le passer en public. Sinon, plan B Vercel."
     },
     {
       "id": "R3",
