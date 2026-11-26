@@ -53,9 +53,9 @@ Ne jamais commiter `.env`.
 
 ## Où on en est
 <!-- Remplacé (pas complété) en fin de session, 5 lignes maximum : date — état actuel — prochaine étape — blocages -->
-2026-11-15 — M1 : 1/8 US (US-1.5 bilingue EN/FR, pas encore testée sur téléphone). Socle Activity + mocks, cockpit, CI verte, dépôt sur GitHub.
-Prochaine étape : clore ou reprendre US-4.2 (cockpit public, `in_progress` depuis le 13/11), puis l'écran « Surprends-moi » (US-1.1, US-1.2, US-2.1/2.2).
-Blocages : aucun. Démo en ligne visée le 1er décembre ; avant M2, Thomas rend le dépôt public (requis par GitHub Pages).
+2026-11-26 — M1 : 2/9 US (US-1.5 bilingue, US-1.1 tirage « Surprends-moi » sur la branche `us-1.1-tirer-une-sortie`, PR à ouvrir).
+Prochaine étape : US-1.2 (Relancer), puis US-2.1/2.2 (fiche + lien source). US-4.2 (cockpit public) attend le passage du dépôt en public.
+Blocages : dépôt privé (GitHub Pages). Démo en ligne visée le 1er décembre.
 
 ## Décisions
 Dans `docs/decisions.md` (lu à la demande). Les décisions produit vont dans le backlog.

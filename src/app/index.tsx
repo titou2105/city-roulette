@@ -1,34 +1,84 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
-import { activityProvider } from '@/data';
+import { activityProvider, pickRandomActivity, type Activity } from '@/data';
+import { useTheme } from '@/hooks/use-theme';
 import { useTranslation } from '@/i18n';
 
-// Écran temporaire : il prouve que les données mockées sont bien chargées.
-// Le vrai écran « Surprends-moi » arrive à l'étape suivante.
+// Écran « Surprends-moi » (US-1.1) : un bouton tire une sortie au hasard.
+// La fiche complète (US-2.1), le lien vers l'article (US-2.2) et « Relancer » (US-1.2) viendront ensuite.
 export default function HomeScreen() {
   const t = useTranslation();
-  const [count, setCount] = useState<number | null>(null);
+  const theme = useTheme();
+  // null = pas encore chargé : on affiche l'état de chargement.
+  const [activities, setActivities] = useState<Activity[] | null>(null);
+  const [current, setCurrent] = useState<Activity | undefined>();
 
   // Chargement au premier affichage de l'écran.
   useEffect(() => {
-    activityProvider.getActivities().then((activities) => setCount(activities.length));
+    activityProvider.getActivities().then(setActivities);
   }, []);
+
+  const isLoading = activities === null;
+
+  function handleSurprise() {
+    if (!activities) return;
+    // On passe l'activité affichée pour ne pas la retirer deux fois d'affilée.
+    setCurrent(pickRandomActivity(activities, current?.id));
+  }
 
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
-        <ThemedText type="title" style={styles.centered}>
+        <ThemedText type="subtitle" style={styles.centered}>
           {t('home.title')}
         </ThemedText>
-        <ThemedText themeColor="textSecondary" style={styles.centered}>
-          {count === null ? t('home.loading') : t('home.activitiesLoaded', { count })}
-        </ThemedText>
+
+        {isLoading ? (
+          <ThemedView style={styles.loading} accessibilityRole="progressbar">
+            <ActivityIndicator color={theme.textSecondary} />
+            <ThemedText themeColor="textSecondary">{t('home.loading')}</ThemedText>
+          </ThemedView>
+        ) : current ? (
+          <ActivityCard activity={current} />
+        ) : (
+          <ThemedText themeColor="textSecondary" style={styles.centered}>
+            {t('home.prompt')}
+          </ThemedText>
+        )}
+
+        <Pressable
+          accessibilityRole="button"
+          disabled={isLoading}
+          onPress={handleSurprise}
+          style={({ pressed }) => [
+            styles.button,
+            { backgroundColor: theme.text, opacity: isLoading ? 0.4 : pressed ? 0.8 : 1 },
+          ]}>
+          <ThemedText style={{ color: theme.background }}>{t('home.surpriseMe')}</ThemedText>
+        </Pressable>
       </SafeAreaView>
+    </ThemedView>
+  );
+}
+
+// Carte minimale de l'activité tirée. Elle sera enrichie par l'US-2.1.
+function ActivityCard({ activity }: { activity: Activity }) {
+  const t = useTranslation();
+
+  return (
+    <ThemedView type="backgroundElement" style={styles.card}>
+      <ThemedText type="smallBold" themeColor="textSecondary">
+        {activity.neighborhood}
+      </ThemedText>
+      <ThemedText style={styles.cardTitle}>{activity.title}</ThemedText>
+      <ThemedText type="small" themeColor="textSecondary">
+        {t('home.source', { name: activity.sourceName })}
+      </ThemedText>
     </ThemedView>
   );
 }
@@ -45,9 +95,29 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.four,
     justifyContent: 'center',
     alignItems: 'center',
-    gap: Spacing.three,
+    gap: Spacing.four,
   },
   centered: {
     textAlign: 'center',
+  },
+  loading: {
+    alignItems: 'center',
+    gap: Spacing.two,
+  },
+  card: {
+    alignSelf: 'stretch',
+    padding: Spacing.four,
+    borderRadius: Spacing.three,
+    gap: Spacing.two,
+  },
+  cardTitle: {
+    fontSize: 22,
+    lineHeight: 28,
+    fontWeight: 600,
+  },
+  button: {
+    paddingVertical: Spacing.three,
+    paddingHorizontal: Spacing.five,
+    borderRadius: Spacing.six,
   },
 });

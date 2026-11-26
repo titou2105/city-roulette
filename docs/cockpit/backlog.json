@@ -4,7 +4,7 @@
     "name": "City Roulette",
     "tagline": "« Surprends-moi » : décider de sa sortie à Paris en 10 secondes, à partir des blogs reconnus.",
     "repo": "titou2105/city-roulette",
-    "updatedAt": "2026-11-14"
+    "updatedAt": "2026-11-26"
   },
   "milestones": [
     {
@@ -128,7 +128,9 @@
         "Un état de chargement s'affiche pendant la récupération des données."
       ],
       "size": "M",
-      "status": "todo"
+      "status": "done",
+      "doneAt": "2026-11-26",
+      "note": "Fait le 2026-11-26 : fonction pure pickRandomActivity (src/data), écran avec chargement, bouton et carte minimale. Le mock simule 300 ms de latence."
     },
     {
       "id": "US-1.2",

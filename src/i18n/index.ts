@@ -30,7 +30,7 @@ export function detectLanguage(): Language {
 }
 
 // Toutes les clés possibles, sous forme « home.loading ». Un objet avec « one/other »
-// est une clé de pluriel : on s'arrête à son nom (« home.activitiesLoaded »).
+// est une clé de pluriel : on s'arrête à son nom (ex. « home.count » pour { one, other }).
 type KeyPaths<T, Prefix extends string = ''> = {
   [K in keyof T & string]: T[K] extends string
     ? `${Prefix}${K}`

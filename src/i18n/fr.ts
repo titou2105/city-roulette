@@ -6,10 +6,8 @@ export const fr: Translations = {
   home: {
     title: 'City Roulette',
     loading: 'Chargement…',
-    // En français, 0 et 1 prennent le singulier (« 0 activité »).
-    activitiesLoaded: {
-      one: '%{count} activité chargée à Paris',
-      other: '%{count} activités chargées à Paris',
-    },
+    prompt: 'Pas d’idée pour ce soir ? Laisse faire le hasard.',
+    surpriseMe: 'Surprends-moi',
+    source: 'Repéré par %{name}',
   },
 };

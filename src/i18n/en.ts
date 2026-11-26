@@ -5,11 +5,10 @@ export const en = {
   home: {
     title: 'City Roulette',
     loading: 'Loading…',
-    // Pluriel : « one » pour 1, « other » pour le reste.
-    activitiesLoaded: {
-      one: '%{count} activity loaded in Paris',
-      other: '%{count} activities loaded in Paris',
-    },
+    prompt: 'No idea what to do tonight? Let chance decide.',
+    surpriseMe: 'Surprise me',
+    // %{name} = nom du blog source.
+    source: 'Spotted by %{name}',
   },
 };
 
