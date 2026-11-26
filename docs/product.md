@@ -1,6 +1,6 @@
 # City Roulette — Vision produit
 
-> v0.3 — 2026-11-13. Relue par Thomas (v0.2 du même jour). Les points marqués ⚠️ restent des hypothèses à confirmer en route.
+> v0.4 — 2026-11-26. Relue par Thomas (v0.3 du 2026-11-13, retouche avant mise en public). Les points marqués ⚠️ restent des hypothèses à confirmer en route.
 > Le backlog (jalons, EPIC, US, décisions, risques) vit dans `docs/cockpit/backlog.json`, pas ici.
 > Cockpit : `docs/cockpit/index.html` (double-clic).
 
@@ -30,7 +30,7 @@ qui l'a repérée. Si ça ne plaît pas, on relance.
 - **Likes, favoris** et historique (« déjà fait / à refaire »), enregistrés sur le téléphone d'abord.
 - **Compte optionnel** : retrouver ses likes et préférences sur plusieurs appareils.
 - **Personnalisation légère** : goûts, budget, « avec qui » (seul, en couple, entre amis), et résumés adaptés par un LLM.
-- **Plusieurs grandes villes** : Paris → Lyon → Montréal (clin d'œil au projet Canada, et marché francophone).
+- **Plusieurs grandes villes** : Paris → Lyon → Montréal (marché francophone).
 - **Partage** : envoyer une sortie à un ami en un geste.
 - **Bilingue EN/FR** dès le départ.
 - **Hors app** : un compte Instagram qui publie un « top du moment » pour faire connaître l'app.
