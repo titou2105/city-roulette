@@ -33,7 +33,7 @@ Requirements: Node.js (LTS) and the [Expo Go](https://expo.dev/go) app on your p
 git clone <repo-url>
 cd city-roulette
 npm install
-cp .env.example .env
+npm run setup   # creates .env in mock mode (never overwrites an existing one)
 npx expo start
 ```
 
