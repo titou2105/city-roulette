@@ -70,7 +70,10 @@ describe('activityProvider', () => {
     else process.env.EXPO_PUBLIC_DATA_PROVIDER = choice;
   }
 
-  afterEach(() => setChoice(initialChoice));
+  afterEach(() => {
+    setChoice(initialChoice);
+    jest.useRealTimers();
+  });
 
   // Le choix se fait au chargement du module : on le recharge avec la variable voulue.
   function loadProvider(choice: string | undefined): ActivityProvider {
@@ -86,6 +89,8 @@ describe('activityProvider', () => {
   });
 
   test('uses the real source when the variable is "real"', async () => {
+    // Au plus tard à minuit le jour de la collecte (heure de Paris) : aucune sortie n'est terminée.
+    jest.useFakeTimers({ now: new Date(`${collected.collectedAt}T00:00:00+02:00`) });
     const activities = await loadProvider('real').getActivities();
 
     expect(activities).toHaveLength(collected.activities.length);

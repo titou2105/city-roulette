@@ -60,8 +60,8 @@ Ne jamais commiter `.env`.
 
 ## Où on en est
 2026-12-24 — M1 : 8/9 US. Reste au M1 : US-2.3 (identité visuelle, à cadrer avec Thomas).
-US-5.2 livrée : en mode `real`, la roulette tire de vraies sorties de Que Faire à Paris, collectées par `npm run collect`. Le mode mock reste le défaut.
-Prochaine étape : US-5.4 (S, prête : « Ce soir / Ce week-end » sur les vraies dates, choix masqué en mode real d'ici là), puis 5.5 avec Thomas. À trancher : D12 (démo). Thomas écrit aux 4 sites « à étudier » (D13).
+US-5.2 et 5.4 livrées : en mode `real`, la roulette tire de vraies sorties de Que Faire à Paris, filtrées sur leurs vraies dates (règles : `src/data/schedule-rules.ts`). Le mode mock reste le défaut.
+Prochaine étape : US-5.5 avec Thomas (tâche planifiée qui écrit dans le dépôt). À vérifier sur téléphone : « Ce soir » en mode real. À trancher : D12 (démo), sorties pour seniors, libellé « Lire l'article ». Thomas écrit aux 4 sites « à étudier » (D13).
 Blocages : dépôt encore privé, passage en public = action de Thomas (GitHub Pages, US-3.1 et 4.2).
 
 ## Décisions

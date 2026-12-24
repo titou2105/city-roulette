@@ -16,7 +16,3 @@ export const activityProvider: ActivityProvider = isReal ? realActivityProvider 
 // La licence ODbL demande de citer la base et sa licence là où ses données sont affichées.
 // null en mode mock : les données fictives n'ont pas de licence à citer.
 export const dataLicenseUrl = isReal ? 'https://opendatacommons.org/licenses/odbl/1-0/' : null;
-
-// Les vraies sorties ne sont pas encore filtrées par date (US-5.4) : on n'affiche pas un choix
-// « Ce soir » qu'on ne saurait pas tenir.
-export const canFilterByMoment = !isReal;

@@ -11,7 +11,6 @@ import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
 import {
   activityProvider,
-  canFilterByMoment,
   dataLicenseUrl,
   filterByMoment,
   pickRandomActivity,
@@ -38,6 +37,9 @@ export default function HomeScreen() {
 
   // undefined = « peu importe » : choix par défaut, pour tirer sans rien régler.
   const [moment, setMoment] = useState<ActivityMoment | undefined>();
+  // Heure de la dernière action : l'app peut rester ouverte longtemps, et une sortie se terminer
+  // entre-temps (US-5.4). Chaque action la remet à jour.
+  const [now, setNow] = useState(() => new Date());
 
   function loadActivities() {
     activityProvider.getActivities().then(setActivities, (error: unknown) => {
@@ -56,32 +58,41 @@ export default function HomeScreen() {
     // On revient à l'état de chargement avant de relancer la demande.
     setHasLoadError(false);
     setActivities(null);
+    setNow(new Date());
     loadActivities();
   }
 
   const isLoading = activities === null && !hasLoadError;
   // On filtre ici plutôt que de recharger : changer de moment est instantané.
-  const candidates = activities ? filterByMoment(activities, moment) : [];
+  const candidates = activities ? filterByMoment(activities, moment, now) : [];
   // Message à afficher quand aucun tirage n'est possible (sinon null).
   const problemKey = hasLoadError
     ? 'home.loadError'
-    : activities?.length === 0
-      ? 'home.empty'
-      : activities && candidates.length === 0
+    : activities && candidates.length === 0
+      ? // « Choisis un autre moment » n'aide que si un moment est choisi et qu'il y a des sorties.
+        moment && activities.length > 0
         ? 'home.emptyForMoment'
-        : null;
+        : 'home.empty'
+      : null;
 
   function handleMomentChange(newMoment: ActivityMoment | undefined) {
+    const changeTime = new Date();
     setMoment(newMoment);
+    setNow(changeTime);
     // Une fiche déjà affichée mais infaisable au nouveau moment contredirait le choix : on l'enlève.
-    if (current && filterByMoment([current], newMoment).length === 0) setCurrent(undefined);
+    if (current && filterByMoment([current], newMoment, changeTime).length === 0) setCurrent(undefined);
   }
 
   function handleSurprise() {
+    // On filtre à l'heure du clic : `candidates` date de l'action précédente.
+    const drawTime = new Date();
+    const available = filterByMoment(activities ?? [], moment, drawTime);
+    setNow(drawTime);
     // On passe les activités déjà vues pour ne pas les reproposer avant la fin du tour.
-    const draw = pickRandomActivity(candidates, seenIds);
+    const draw = pickRandomActivity(available, seenIds);
     setCurrent(draw.activity);
-    setSeenIds(draw.seenIds);
+    // Rien à tirer (tout vient de se terminer) : on garde la mémoire des sorties déjà vues.
+    if (draw.activity) setSeenIds(draw.seenIds);
   }
 
   return (
@@ -93,9 +104,7 @@ export default function HomeScreen() {
             {t('home.title')}
           </ThemedText>
 
-          {canFilterByMoment ? (
-            <MomentFilter value={moment} onChange={handleMomentChange} />
-          ) : null}
+          <MomentFilter value={moment} onChange={handleMomentChange} />
 
           {isLoading ? (
             <ThemedView style={styles.loading} accessibilityRole="progressbar">

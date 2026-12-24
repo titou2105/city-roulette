@@ -142,4 +142,47 @@ describe('HomeScreen', () => {
       expect(screen.getByText(en.home.emptyForMoment)).toBeOnTheScreen();
     });
   });
+
+  // L'app peut rester ouverte : le tirage se fait à l'heure du clic (US-5.4).
+  describe('real dates', () => {
+    const concert = {
+      ...activity,
+      moments: [],
+      schedule: { startDate: '2027-01-15', endDate: '2027-01-15', sessions: ['2027-01-15 20:00-22:00'] },
+    };
+
+    beforeEach(() => {
+      // Vendredi 15 janvier 2027, 21 h à Paris.
+      jest.useFakeTimers({ now: new Date('2027-01-15T20:00Z') });
+      getActivities.mockResolvedValue([concert]);
+    });
+
+    afterEach(() => jest.useRealTimers());
+
+    test('draws an activity taking place tonight', async () => {
+      await render(<HomeScreen />);
+      await screen.findByText(en.home.prompt);
+      await fireEvent.press(screen.getByRole('radio', { name: en.moment.tonight }));
+
+      await press(en.home.surpriseMe);
+
+      expect(screen.getByText(concert.title)).toBeOnTheScreen();
+    });
+
+    test.each([
+      [en.moment.tonight, en.home.emptyForMoment],
+      [en.moment.any, en.home.empty],
+    ])('says so when everything ended while the app was open: %s', async (label, message) => {
+      await render(<HomeScreen />);
+      await screen.findByText(en.home.prompt);
+      await fireEvent.press(screen.getByRole('radio', { name: label }));
+
+      // 22 h à Paris : le concert vient de finir.
+      jest.setSystemTime(new Date('2027-01-15T21:00Z'));
+      await press(en.home.surpriseMe);
+
+      expect(screen.queryByText(concert.title)).not.toBeOnTheScreen();
+      expect(screen.getByText(message)).toBeOnTheScreen();
+    });
+  });
 });

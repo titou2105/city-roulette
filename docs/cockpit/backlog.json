@@ -333,8 +333,9 @@
         "Une sortie terminée n'est jamais tirée, même si le fichier date de plusieurs jours ; des tests couvrent ces règles, dont le vendredi soir et le dimanche."
       ],
       "size": "S",
-      "status": "todo",
-      "note": "Après l'US-5.2. Le calcul se fait dans l'app au moment du tirage, pas à la collecte. Mesuré le 2026-12-24 : 81 sorties ce soir, 340 ce week-end ; environ 1 sortie sur 6 n'a pas d'horaire détaillé (seulement un début et une fin). Réaffiche le choix du moment en mode real. Le seuil de 18 h et la règle « sans horaire » sont des défauts proposés, à ajuster par Thomas."
+      "status": "done",
+      "doneAt": "2026-12-24",
+      "note": "Après l'US-5.2. Le calcul se fait dans l'app au moment du tirage, pas à la collecte. Mesuré le 2026-12-24 : 81 sorties ce soir, 340 ce week-end ; environ 1 sortie sur 6 n'a pas d'horaire détaillé (seulement un début et une fin). Réaffiche le choix du moment en mode real. Le seuil de 18 h et la règle « sans horaire » sont des défauts proposés, à ajuster par Thomas. Livré avec ces défauts ; le seuil est EVENING_START dans src/data/schedule-rules.ts."
     },
     {
       "id": "US-5.5",

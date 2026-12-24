@@ -37,6 +37,7 @@ export type Activity = {
   category: ActivityCategory;
   /** Quartier ou lieu, avec l'arrondissement ou la ville, ex. « Le Marais (3e) ». */
   neighborhood: string;
+  /** Données fictives seulement : une vraie sortie est jugée sur `schedule` au tirage (US-5.4). */
   moments: ActivityMoment[];
   /** Absent des données fictives, qui n'ont pas de vraies dates. */
   schedule?: ActivitySchedule;
