@@ -12,6 +12,10 @@ export const en = {
     source: 'Spotted by %{name}',
     // Lien vers l'article du blog (US-2.2).
     readArticle: 'Read the article ↗',
+    // Cas d'erreur (US-1.4) : chargement échoué, ou aucune activité disponible.
+    loadError: 'We couldn’t load the activities. Check your connection and try again.',
+    empty: 'No activities available right now. Try again in a moment.',
+    retry: 'Try again',
   },
   // Libellés des catégories d'activités (badge de la fiche, US-2.1).
   category: {

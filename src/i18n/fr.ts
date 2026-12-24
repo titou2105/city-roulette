@@ -11,6 +11,9 @@ export const fr: Translations = {
     reroll: 'Relancer',
     source: 'Repéré par %{name}',
     readArticle: 'Lire l’article ↗',
+    loadError: 'Impossible de charger les sorties. Vérifie ta connexion et réessaie.',
+    empty: 'Aucune sortie disponible pour le moment. Réessaie dans un instant.',
+    retry: 'Réessayer',
   },
   category: {
     culture: 'Culture',

@@ -16,21 +16,44 @@ import { useTranslation } from '@/i18n';
 // Écran « Surprends-moi » (US-1.1) : un bouton tire une sortie au hasard.
 // « Relancer » (US-1.2) : pas de répétition avant d'avoir tout vu.
 // Fiche complète (US-2.1), avec le lien vers l'article source (US-2.2).
+// Chargement échoué ou liste vide : un message et « Réessayer » (US-1.4).
 export default function HomeScreen() {
   const t = useTranslation();
   const theme = useTheme();
-  // null = pas encore chargé : on affiche l'état de chargement.
+  // null = pas (encore) de données : chargement en cours, ou échoué si hasLoadError.
   const [activities, setActivities] = useState<Activity[] | null>(null);
+  const [hasLoadError, setHasLoadError] = useState(false);
   const [current, setCurrent] = useState<Activity | undefined>();
   // Activités déjà vues pendant la session (en mémoire : vidée si on recharge l'app).
   const [seenIds, setSeenIds] = useState<string[]>([]);
 
+  function loadActivities() {
+    activityProvider.getActivities().then(setActivities, (error: unknown) => {
+      // Le détail technique va dans la console ; l'utilisateur voit un message simple.
+      console.warn('Failed to load activities', error);
+      setHasLoadError(true);
+    });
+  }
+
   // Chargement au premier affichage de l'écran.
   useEffect(() => {
-    activityProvider.getActivities().then(setActivities);
+    loadActivities();
   }, []);
 
-  const isLoading = activities === null;
+  function handleRetry() {
+    // On revient à l'état de chargement avant de relancer la demande.
+    setHasLoadError(false);
+    setActivities(null);
+    loadActivities();
+  }
+
+  const isLoading = activities === null && !hasLoadError;
+  // Message à afficher quand aucun tirage n'est possible (sinon null).
+  const problemKey = hasLoadError
+    ? 'home.loadError'
+    : activities?.length === 0
+      ? 'home.empty'
+      : null;
 
   function handleSurprise() {
     if (!activities) return;
@@ -52,6 +75,11 @@ export default function HomeScreen() {
             <ActivityIndicator color={theme.textSecondary} />
             <ThemedText themeColor="textSecondary">{t('home.loading')}</ThemedText>
           </ThemedView>
+        ) : problemKey ? (
+          // « alert » : signale le message aux lecteurs d'écran.
+          <ThemedText accessibilityRole="alert" style={styles.centered}>
+            {t(problemKey)}
+          </ThemedText>
         ) : current ? (
           <ActivityCard activity={current} />
         ) : (
@@ -63,14 +91,15 @@ export default function HomeScreen() {
         <Pressable
           accessibilityRole="button"
           disabled={isLoading}
-          onPress={handleSurprise}
+          onPress={problemKey ? handleRetry : handleSurprise}
           style={({ pressed }) => [
             styles.button,
             { backgroundColor: theme.text, opacity: isLoading ? 0.4 : pressed ? 0.8 : 1 },
           ]}>
-          {/* Une fois une fiche affichée, le bouton devient « Relancer » (US-1.2). */}
+          {/* Un seul bouton : « Réessayer » en cas de problème (US-1.4),
+              « Relancer » une fois une fiche affichée (US-1.2). */}
           <ThemedText style={{ color: theme.background }}>
-            {current ? t('home.reroll') : t('home.surpriseMe')}
+            {t(problemKey ? 'home.retry' : current ? 'home.reroll' : 'home.surpriseMe')}
           </ThemedText>
         </Pressable>
       </SafeAreaView>
