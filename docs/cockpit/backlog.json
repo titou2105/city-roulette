@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "project": {
     "name": "City Roulette",
-    "tagline": "« Surprends-moi » : décider de sa sortie à Paris en 10 secondes, à partir des blogs reconnus.",
+    "tagline": "« Surprends-moi » : décider de sa sortie à Paris en 10 secondes, à partir de sources reconnues.",
     "repo": "titou2105/city-roulette",
     "updatedAt": "2026-12-24"
   },
@@ -24,7 +24,7 @@
     {
       "id": "M3",
       "title": "Vraies données",
-      "goal": "Sorties réelles issues d'1-2 blogs, collecte automatique.",
+      "goal": "Sorties réelles issues d'1-2 sources autorisées, collecte automatique.",
       "estimate": "~4 sessions",
       "targetDate": null
     },
@@ -64,7 +64,7 @@
     {
       "id": "E5",
       "milestone": "M3",
-      "title": "Sorties réelles depuis les blogs (RSS)",
+      "title": "Sorties réelles depuis des sources autorisées",
       "description": "Remplacer les mocks par des sorties réelles, collectées automatiquement."
     },
     {
@@ -308,16 +308,16 @@
     {
       "id": "US-5.2",
       "epic": "E5",
-      "title": "Lire un flux RSS",
+      "title": "Collecter les sorties réelles",
       "story": "En tant qu'utilisateur, je veux voir des sorties réelles et récentes, afin que les propositions soient vraiment faisables.",
       "criteria": [
-        "EXPO_PUBLIC_DATA_PROVIDER=real affiche des activités issues d'au moins 1 blog.",
-        "Chaque activité garde le lien et le nom du blog.",
+        "EXPO_PUBLIC_DATA_PROVIDER=real affiche des activités issues d'au moins 1 source active de sources.json (Que Faire à Paris d'abord, D13).",
+        "Chaque activité garde le lien et le nom de la source.",
         "La collecte est automatique : une tâche GitHub Actions planifiée lit les sources actives de sources.json et produit un fichier JSON que l'app lit."
       ],
       "size": "L",
       "status": "todo",
-      "note": "La collecte côté GitHub Actions contourne la restriction CORS des navigateurs. Prévoir un délai maximum de chargement : sans réponse, l'écran resterait sur « Chargement… » (relecture US-1.4)."
+      "note": "La collecte côté GitHub Actions contourne la restriction CORS des navigateurs. Prévoir un délai maximum de chargement : sans réponse, l'écran resterait sur « Chargement… » (relecture US-1.4). Que Faire à Paris se lit par son API (apiUrl), son flux RSS étant presque vide ; licence ODbL : citer la source et publier la base produite sous ODbL."
     },
     {
       "id": "US-5.3",
@@ -456,17 +456,14 @@
     },
     {
       "id": "D13",
-      "status": "open",
+      "status": "decided",
       "question": "La seule source autorisée aujourd'hui est l'agenda de la Ville de Paris, pas un blog : comment alimenter l'app en vraies sorties ?",
-      "options": [
-        "Démarrer avec Que Faire à Paris seul, et adapter la promesse « blogs reconnus » et le critère de l'US-5.2",
-        "Écrire d'abord à Paris Secret, Sortir à Paris, Le Bonbon et Vivre Paris pour demander leur accord",
-        "Les deux : démarrer avec Que Faire à Paris et écrire aux blogs en parallèle"
-      ],
       "related": [
         "US-5.2",
         "US-5.3"
-      ]
+      ],
+      "date": "2026-12-24",
+      "decision": "Les deux : démarrer avec Que Faire à Paris (open data de la Ville) et demander en parallèle leur accord à Paris Secret, Sortir à Paris, Le Bonbon et Vivre Paris. La promesse parle de « sources reconnues » plutôt que de « blogs reconnus »."
     }
   ],
   "risks": [

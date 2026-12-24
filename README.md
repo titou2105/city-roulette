@@ -3,7 +3,7 @@
 **Don't know what to do tonight? Spin the wheel.**
 
 City Roulette is a mobile app for Parisians (25–35) who want a quick idea for an outing.
-Tap **"Surprise me"** and get one random activity picked from well-known city blogs,
+Tap **"Surprise me"** and get one random activity picked from trusted local sources,
 with a short summary and a link to the original article.
 
 > Status: early development — the MVP (the roulette) is being built. Data is mocked for now.
@@ -16,7 +16,7 @@ with a short summary and a link to the original article.
 ## Content policy
 
 City Roulette does **not** copy blog content. Each activity shows only a title, a short
-summary and a link to the source article, credited to its blog. Data will come from official
+summary and a link to the source article, credited by name. Data will come from official
 feeds and open data, in line with each site's terms of use: every source reviewed so far, and why
 it is allowed or not, is listed in [`sources.json`](sources.json).
 

@@ -1,6 +1,6 @@
 # City Roulette — Vision produit
 
-> v0.4 — 2026-11-26. Relue par Thomas (v0.3 du 2026-11-13, retouche avant mise en public). Les points marqués ⚠️ restent des hypothèses à confirmer en route.
+> v0.5 — 2026-12-24. Relue par Thomas en v0.3 (2026-11-13) ; v0.5 : sources élargies au-delà des blogs (D13). Les points marqués ⚠️ restent des hypothèses à confirmer en route.
 > Le backlog (jalons, EPIC, US, décisions, risques) vit dans `docs/cockpit/backlog.json`, pas ici.
 > Cockpit : `docs/cockpit/index.html` (double-clic).
 
@@ -19,7 +19,7 @@ ou refaire la même chose.
 - **Moment d'usage** : le soir même ou en préparant le week-end, souvent sur mobile, parfois à plusieurs.
 
 ### La promesse
-**Décider en 10 secondes.** Un bouton, une sortie, une fiche courte, un lien vers l'article du blog
+**Décider en 10 secondes.** Un bouton, une sortie, une fiche courte, un lien vers l'article de la source
 qui l'a repérée. Si ça ne plaît pas, on relance.
 
 ### Ce que l'app peut devenir (horizon 6 mois max, jusqu'à mai 2027)
@@ -44,7 +44,7 @@ qui l'a repérée. Si ça ne plaît pas, on relance.
 
 ### Principes produit
 1. **Moins de choix, plus de décisions** : chaque écran doit réduire l'hésitation, pas l'augmenter.
-2. **Respect des sources** : toujours le nom du blog et le lien, jamais de copie.
+2. **Respect des sources** : toujours le nom de la source et le lien, jamais de copie.
 3. **Gratuit et sans compte** pour l'usage de base ; le compte est un bonus, jamais une obligation.
 4. **Mobile d'abord**, mais une version web qui marche (pour la démo).
 
@@ -58,9 +58,9 @@ raconte le produit et montre le travail (produit + tech + IA).
 
 ### Critères de succès
 - [ ] Une **URL publique** où n'importe qui peut lancer la roulette, sans installer quoi que ce soit.
-- [ ] Un tirage s'affiche en **moins d'une seconde**, et chaque fiche a un **nom de blog et un lien source**.
+- [ ] Un tirage s'affiche en **moins d'une seconde**, et chaque fiche a un **nom de source et un lien**.
 - [ ] Le **README** contient : pitch, captures (ou GIF), stack, comment lancer en local, et ce document de vision.
-- [ ] À la fin du jalon M3, la démo affiche des **vraies sorties** issues d'au moins 1 blog.
+- [ ] À la fin du jalon M3, la démo affiche des **vraies sorties** issues d'au moins 1 source autorisée.
 
 ### Dans le périmètre / hors périmètre
 | Dans le périmètre (MVP) | Hors périmètre (plus tard) |
@@ -68,7 +68,7 @@ raconte le produit et montre le travail (produit + tech + IA).
 | Roulette + fiche + lien source | Liste filtrable, swipe |
 | Filtre « ce soir / ce week-end » | Likes, comptes, Supabase |
 | Interface bilingue EN/FR | Résumés par LLM (Claude) |
-| Données mock, puis 1-2 flux RSS | Autres villes, compte Instagram |
+| Données mock, puis 1-2 sources autorisées | Autres villes, compte Instagram |
 | Démo web déployée gratuitement | Publication sur les stores (App Store / Play Store) |
 | README + captures | Personnalisation, notifications |
 

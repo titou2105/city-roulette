@@ -4,12 +4,12 @@
 
 ## En une phrase
 Pour les Parisiens de 25-35 ans qui ne savent pas quoi faire ce soir ou ce week-end :
-un bouton « Surprends-moi » tire une sortie au hasard, issue de blogs reconnus (ex. Paris Secret),
+un bouton « Surprends-moi » tire une sortie au hasard, issue de sources reconnues (agenda de la Ville, blogs avec leur accord),
 avec une fiche courte et un lien vers l'article source.
 
 ## Stack
 - Expo SDK 58 + Expo Router + TypeScript (modèle `default` de `create-expo-app`)
-- Données : mock d'abord (`src/mocks/`), flux RSS des blogs ensuite
+- Données : mock d'abord (`src/mocks/`), sources actives de `sources.json` ensuite
 - Supabase plus tard, seulement si besoin (favoris, comptes)
 
 ## Commandes
@@ -45,8 +45,8 @@ Les variables `EXPO_PUBLIC_*` sont visibles dans l'app : jamais de secret dedans
 Ne jamais commiter `.env`.
 
 ## Conventions du projet
-- Contenus des blogs : ne jamais copier les articles. Titre + résumé court (2 phrases max,
-  reformulé) + lien vers la source + nom du blog. Passer par les flux RSS officiels et
+- Contenus des sources : ne jamais copier les articles. Titre + résumé court (2 phrases max,
+  reformulé) + lien vers la source + nom de la source. Passer par les flux RSS ou API open data officiels et
   respecter les conditions d'utilisation de chaque site.
 - Toute source externe passe par une interface unique (`ActivityProvider`) avec une
   implémentation mock et une réelle, choisie par variable d'environnement.
@@ -60,7 +60,7 @@ Ne jamais commiter `.env`.
 2026-12-24 — M1 : 8/9 US. Reste au M1 : US-2.3 (identité visuelle, à cadrer avec Thomas).
 La roulette filtre par moment (ce soir / ce week-end) et gère les cas d'erreur ; tirage, fournisseurs et cas d'erreur ont des tests automatiques, lancés par la CI.
 Sources étudiées (US-5.1) : 8 dans `sources.json`, une seule active, l'agenda open data de la Ville (pas un blog).
-Prochaine étape : trancher D12 (date et périmètre de la démo) et D13 (d'où viennent les vraies sorties), puis redécouper l'US-5.2 (L).
+Prochaine étape : trancher D12 (date et périmètre de la démo), redécouper l'US-5.2 (L) avec Que Faire à Paris. En parallèle, Thomas écrit aux 4 sites « à étudier » (D13).
 Blocages : dépôt encore privé, passage en public = action de Thomas (GitHub Pages, US-3.1 et 4.2).
 
 ## Décisions
@@ -74,7 +74,7 @@ Dans `docs/decisions.md` (lu à la demande). Les décisions produit vont dans le
   - [x] Écran « Surprends-moi » : tirage au hasard + fiche courte + lien vers la source
   - [x] Filtre « quand » (ce soir / ce week-end)
 - [ ] Démo web sur GitHub Pages + README portfolio (cible : 1er décembre 2026)
-- [ ] Vraies données : `sources.json` + collecte RSS automatique (GitHub Actions)
+- [ ] Vraies données : `sources.json` + collecte automatique (GitHub Actions)
 - [ ] Mode liste filtrable
 - [ ] Mode swipe + likes (local, puis compte optionnel Supabase)
 - [ ] Résumés et personnalisation par LLM
