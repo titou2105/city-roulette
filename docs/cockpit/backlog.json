@@ -191,7 +191,8 @@
       "epic": "E1",
       "title": "Premiers tests sur la logique de tirage",
       "size": "S",
-      "status": "todo",
+      "status": "done",
+      "doneAt": "2026-12-24",
       "tech": true,
       "story": "En tant que porteur du projet, je veux des tests automatiques sur le tirage et le fournisseur d'activités, afin de pouvoir faire évoluer la roulette sans la casser.",
       "criteria": [
@@ -199,7 +200,7 @@
         "Le fournisseur mock est testé : il renvoie des activités valides, et le choix mock/réel suit la variable d'environnement.",
         "Dès que la logique de tirage existe (US-1.1, US-1.2), elle est testée : pas deux fois la même activité d'affilée."
       ],
-      "note": "Ajoutée le 2026-11-14 par l'harmonisation des vérifications (le projet n'a aucun test). Priorité à trancher."
+      "note": "Ajoutée le 2026-11-14 par l'harmonisation des vérifications. Couvre aussi les cas d'erreur de l'écran (US-1.4)."
     },
     {
       "id": "US-2.1",

@@ -39,6 +39,8 @@ npx expo start
 
 Scan the QR code with Expo Go, or press `w` to open it in your browser.
 
+Run every check (types, lint, tests) with `npm run check`, or only the tests with `npm test`.
+
 ## Screenshots
 
 _Coming soon._

@@ -14,6 +14,7 @@ avec une fiche courte et un lien vers l'article source.
 
 ## Commandes
 - Tout vérifier : `npm run check` (types + lint + tests ; lancé aussi par la CI GitHub à chaque push)
+- Lancer les tests : `npm test` (un seul fichier : `npx jest pick-random`)
 - Lancer en local : `npx expo start` (puis scanner le QR code avec Expo Go)
 - Lancer dans le navigateur : `npm run web`
 - Vérifier les types : `npm run typecheck`
@@ -28,6 +29,7 @@ avec une fiche courte et un lien vers l'article source.
 - `src/components/` — composants réutilisables
 - `src/constants/`, `src/hooks/` — thème, hooks
 - `src/i18n/` — traductions (`en.ts` = référence, `fr.ts`) et hook `useTranslation`
+- `src/__tests__/` — tests Jest (jamais dans `src/app/` : chaque fichier y devient un écran)
 - `src/mocks/` — données fictives réalistes (`activities.ts` : 20 activités à Paris)
 - `src/data/` — type `Activity`, interface `ActivityProvider` + implémentations mock/real ;
   les écrans importent uniquement `activityProvider` depuis `@/data`
@@ -53,8 +55,8 @@ Ne jamais commiter `.env`.
 
 ## Où on en est
 <!-- Remplacé (pas complété) en fin de session, 5 lignes maximum : date — état actuel — prochaine étape — blocages -->
-2026-12-24 — M1 : 6/9 US (US-1.5, 1.1, 1.2, 1.4, 2.1, 2.2 livrées). Reste au M1 : US-1.3, 1.6, 2.3.
-La roulette gère les cas d'erreur : message et « Réessayer » si le chargement échoue ou si la liste est vide.
+2026-12-24 — M1 : 7/9 US (US-1.5, 1.1, 1.2, 1.4, 1.6, 2.1, 2.2 livrées). Reste au M1 : US-1.3, 2.3.
+La roulette gère les cas d'erreur ; tirage, fournisseurs et cas d'erreur ont des tests automatiques, lancés par la CI.
 Prochaine étape : trancher D12 (la date de démo du 1er déc. est dépassée : démo minimale ou périmètre complet).
 Blocages : dépôt encore privé, passage en public = action de Thomas (GitHub Pages, US-3.1 et 4.2).
 

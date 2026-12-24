@@ -1,0 +1,82 @@
+import { fireEvent, render, screen } from '@testing-library/react-native';
+
+import HomeScreen from '@/app/index';
+import { activityProvider } from '@/data';
+import { en } from '@/i18n/en';
+import { mockActivities } from '@/mocks/activities';
+
+// Langue fixée : le test ne doit pas dépendre de celle de l'ordinateur.
+jest.mock('expo-localization', () => ({ getLocales: () => [{ languageCode: 'en' }] }));
+// Jest ne lit pas le CSS, qui ne sert qu'au web : on le remplace par un module vide.
+jest.mock('@/global.css', () => ({}));
+
+const [activity] = mockActivities;
+
+// On remplace la source par des réponses choisies, pour provoquer chaque cas d'erreur (US-1.4).
+let getActivities: jest.SpiedFunction<typeof activityProvider.getActivities>;
+let warn: jest.SpiedFunction<typeof console.warn>;
+
+beforeEach(() => {
+  getActivities = jest.spyOn(activityProvider, 'getActivities');
+  // L'écran note l'échec dans la console : on le vérifie sans polluer la sortie des tests.
+  warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+});
+
+afterEach(() => jest.restoreAllMocks());
+
+async function press(label: string) {
+  await fireEvent.press(await screen.findByRole('button', { name: label }));
+}
+
+describe('HomeScreen', () => {
+  test('draws an activity when the button is pressed', async () => {
+    getActivities.mockResolvedValue([activity]);
+    await render(<HomeScreen />);
+
+    await press(en.home.surpriseMe);
+
+    expect(screen.getByText(activity.title)).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: en.home.reroll })).toBeOnTheScreen();
+  });
+
+  test('draws a different activity when "Try another" is pressed', async () => {
+    const [first, second] = mockActivities;
+    getActivities.mockResolvedValue([first, second]);
+    // Hasard fixé sur le premier choix : sans la mémoire des activités vues, `first` reviendrait.
+    jest.spyOn(Math, 'random').mockReturnValue(0);
+    await render(<HomeScreen />);
+
+    await press(en.home.surpriseMe);
+    expect(screen.getByText(first.title)).toBeOnTheScreen();
+
+    await press(en.home.reroll);
+    expect(screen.getByText(second.title)).toBeOnTheScreen();
+  });
+
+  test('shows an error when loading fails, then recovers with "Try again"', async () => {
+    getActivities.mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce([activity]);
+    await render(<HomeScreen />);
+
+    expect(await screen.findByText(en.home.loadError)).toBeOnTheScreen();
+    expect(warn).toHaveBeenCalledTimes(1);
+
+    await press(en.home.retry);
+
+    expect(await screen.findByText(en.home.prompt)).toBeOnTheScreen();
+    expect(screen.queryByText(en.home.loadError)).not.toBeOnTheScreen();
+    expect(getActivities).toHaveBeenCalledTimes(2);
+  });
+
+  test('shows a message when the list is empty, then recovers with "Try again"', async () => {
+    getActivities.mockResolvedValueOnce([]).mockResolvedValueOnce([activity]);
+    await render(<HomeScreen />);
+
+    expect(await screen.findByText(en.home.empty)).toBeOnTheScreen();
+
+    await press(en.home.retry);
+
+    expect(await screen.findByText(en.home.prompt)).toBeOnTheScreen();
+    expect(screen.queryByText(en.home.empty)).not.toBeOnTheScreen();
+    expect(getActivities).toHaveBeenCalledTimes(2);
+  });
+});
