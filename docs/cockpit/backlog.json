@@ -302,7 +302,8 @@
         "Ajouter une source = ajouter une ligne dans sources.json, sans toucher au code."
       ],
       "size": "M",
-      "status": "todo"
+      "status": "done",
+      "doneAt": "2026-12-24"
     },
     {
       "id": "US-5.2",
@@ -451,6 +452,20 @@
       "related": [
         "E3",
         "E4"
+      ]
+    },
+    {
+      "id": "D13",
+      "status": "open",
+      "question": "La seule source autorisée aujourd'hui est l'agenda de la Ville de Paris, pas un blog : comment alimenter l'app en vraies sorties ?",
+      "options": [
+        "Démarrer avec Que Faire à Paris seul, et adapter la promesse « blogs reconnus » et le critère de l'US-5.2",
+        "Écrire d'abord à Paris Secret, Sortir à Paris, Le Bonbon et Vivre Paris pour demander leur accord",
+        "Les deux : démarrer avec Que Faire à Paris et écrire aux blogs en parallèle"
+      ],
+      "related": [
+        "US-5.2",
+        "US-5.3"
       ]
     }
   ],

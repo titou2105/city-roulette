@@ -1,0 +1,90 @@
+[
+  {
+    "name": "Que Faire à Paris",
+    "city": "Paris",
+    "rssUrl": "https://opendata.paris.fr/explore/dataset/que-faire-a-paris-/rss/",
+    "apiUrl": "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/que-faire-a-paris-/records",
+    "termsUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "termsCompatible": true,
+    "status": "active",
+    "reason": "Agenda de la Ville de Paris, en open data sous licence ODbL : réutilisation permise si on cite la source et si la base qu'on en tire reste sous ODbL. La licence couvre la base, pas forcément chaque texte ou photo : garder titre, résumé reformulé et lien. Le flux RSS ne donne qu'un numéro et un lien ; titre, dates, lieu et prix sont dans l'API (apiUrl).",
+    "checkedAt": "2026-12-24"
+  },
+  {
+    "name": "Sortir à Paris",
+    "city": "Paris",
+    "rssUrl": "https://www.sortiraparis.com/rss/sortir",
+    "apiUrl": null,
+    "termsUrl": "https://www.sortiraparis.com/infos-legales/tou",
+    "termsCompatible": false,
+    "status": "to-review",
+    "reason": "Flux public et à jour, mais les conditions trouvées visent les membres inscrits (usage personnel et non commercial) et ne parlent pas du flux. Demander l'accord de l'éditeur.",
+    "checkedAt": "2026-12-24"
+  },
+  {
+    "name": "Le Bonbon",
+    "city": "Paris",
+    "rssUrl": "https://rss.lebonbon.fr/feeds/paris",
+    "apiUrl": null,
+    "termsUrl": "https://www.lebonbon.fr/mentions/",
+    "termsCompatible": false,
+    "status": "to-review",
+    "reason": "Flux public et à jour, mais aucune condition de réutilisation trouvée : l'absence de règle ne vaut pas autorisation. Demander l'accord de l'éditeur.",
+    "checkedAt": "2026-12-24"
+  },
+  {
+    "name": "Vivre Paris",
+    "city": "Paris",
+    "rssUrl": "https://vivreparis.fr/feed/",
+    "apiUrl": null,
+    "termsUrl": "https://vivreparis.fr/mentions-legales/",
+    "termsCompatible": false,
+    "status": "to-review",
+    "reason": "Flux public et à jour, mentions légales muettes sur la réutilisation. Le robots.txt réserve des droits face à l'IA, à prendre en compte si un LLM résume les articles. Demander l'accord de l'éditeur.",
+    "checkedAt": "2026-12-24"
+  },
+  {
+    "name": "Paris Secret",
+    "city": "Paris",
+    "rssUrl": "https://parissecret.com/feed/",
+    "apiUrl": null,
+    "termsUrl": "https://feverup.com/legal/terms_fr.html",
+    "termsCompatible": false,
+    "status": "to-review",
+    "reason": "Flux public et à jour (sans « www » : l'adresse en www répond 404). Le site renvoie aux conditions de Fever, qui limitent l'usage au personnel et protègent les textes, sans parler du flux ni citer Paris Secret. Demander l'accord de l'éditeur.",
+    "checkedAt": "2026-12-24"
+  },
+  {
+    "name": "Paris ZigZag",
+    "city": "Paris",
+    "rssUrl": "https://www.pariszigzag.fr/feed/",
+    "apiUrl": null,
+    "termsUrl": "https://www.pariszigzag.fr/mentions-legales/",
+    "termsCompatible": false,
+    "status": "rejected",
+    "reason": "Flux public, mais toute reproduction ou adaptation est interdite sans autorisation écrite préalable. À revoir si l'éditeur donne son accord.",
+    "checkedAt": "2026-12-24"
+  },
+  {
+    "name": "Time Out Paris",
+    "city": "Paris",
+    "rssUrl": "https://www.timeout.fr/paris/feed.rss",
+    "apiUrl": null,
+    "termsUrl": "https://www.timeout.com/fr/conditions-dutilisation",
+    "termsCompatible": false,
+    "status": "rejected",
+    "reason": "Flux public et à jour, mais les conditions limitent l'usage au personnel et non commercial. À revoir si l'éditeur donne son accord.",
+    "checkedAt": "2026-12-24"
+  },
+  {
+    "name": "Télérama",
+    "city": "Paris",
+    "rssUrl": "https://www.telerama.fr/rss/une.xml",
+    "apiUrl": null,
+    "termsUrl": "https://www.telerama.fr/mentionslegales.php",
+    "termsCompatible": false,
+    "status": "rejected",
+    "reason": "Le flux trouvé est général (séries, livres, musique), pas dédié aux sorties, et la licence se limite à un usage privé et non collectif.",
+    "checkedAt": "2026-12-24"
+  }
+]

@@ -30,6 +30,8 @@ avec une fiche courte et un lien vers l'article source.
 - `src/constants/`, `src/hooks/` — thème, hooks
 - `src/i18n/` — traductions (`en.ts` = référence, `fr.ts`) et hook `useTranslation`
 - `src/__tests__/` — tests Jest (jamais dans `src/app/` : chaque fichier y devient un écran)
+- `sources.json` — sources étudiées : flux, CGU, statut (`active`, `to-review` = à étudier, `rejected` = refusée), raison.
+  `termsCompatible: true` seulement si les conditions ont été lues et l'autorisent ; en cas de doute, `to-review`
 - `src/mocks/` — données fictives réalistes (`activities.ts` : 20 activités à Paris)
 - `src/data/` — type `Activity`, interface `ActivityProvider` + implémentations mock/real ;
   les écrans importent uniquement `activityProvider` depuis `@/data`
@@ -57,7 +59,8 @@ Ne jamais commiter `.env`.
 <!-- Remplacé (pas complété) en fin de session, 5 lignes maximum : date — état actuel — prochaine étape — blocages -->
 2026-12-24 — M1 : 8/9 US. Reste au M1 : US-2.3 (identité visuelle, à cadrer avec Thomas).
 La roulette filtre par moment (ce soir / ce week-end) et gère les cas d'erreur ; tirage, fournisseurs et cas d'erreur ont des tests automatiques, lancés par la CI.
-Prochaine étape : trancher D12 (la date de démo du 1er déc. est dépassée : démo minimale ou périmètre complet).
+Sources étudiées (US-5.1) : 8 dans `sources.json`, une seule active, l'agenda open data de la Ville (pas un blog).
+Prochaine étape : trancher D12 (date et périmètre de la démo) et D13 (d'où viennent les vraies sorties), puis redécouper l'US-5.2 (L).
 Blocages : dépôt encore privé, passage en public = action de Thomas (GitHub Pages, US-3.1 et 4.2).
 
 ## Décisions

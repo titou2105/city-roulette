@@ -16,14 +16,15 @@ with a short summary and a link to the original article.
 ## Content policy
 
 City Roulette does **not** copy blog content. Each activity shows only a title, a short
-summary and a link to the source article, credited to its blog. Data comes from official
-RSS feeds, in line with each site's terms of use.
+summary and a link to the source article, credited to its blog. Data will come from official
+feeds and open data, in line with each site's terms of use: every source reviewed so far, and why
+it is allowed or not, is listed in [`sources.json`](sources.json).
 
 ## Tech stack
 
 - [Expo](https://expo.dev) (SDK 58) + [Expo Router](https://docs.expo.dev/router/introduction/)
 - TypeScript
-- Mock data by default; RSS feeds later (switch via `EXPO_PUBLIC_DATA_PROVIDER`)
+- Mock data by default; feeds and open data later (switch via `EXPO_PUBLIC_DATA_PROVIDER`)
 
 ## Run locally
 
