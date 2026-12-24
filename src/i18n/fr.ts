@@ -10,6 +10,7 @@ export const fr: Translations = {
     surpriseMe: 'Surprends-moi',
     reroll: 'Relancer',
     source: 'Repéré par %{name}',
+    dataLicense: 'Données : Ville de Paris, licence ODbL ↗',
     readArticle: 'Lire l’article ↗',
     loadError: 'Impossible de charger les sorties. Vérifie ta connexion et réessaie.',
     empty: 'Aucune sortie disponible pour le moment. Réessaie dans un instant.',
@@ -29,8 +30,11 @@ export const fr: Translations = {
     outdoor: 'Plein air',
     show: 'Spectacle',
     unusual: 'Insolite',
+    leisure: 'Loisirs',
   },
   price: {
     free: 'Gratuit',
+    conditional: 'Gratuit sous condition',
+    paid: 'Payant',
   },
 };

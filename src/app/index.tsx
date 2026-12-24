@@ -9,10 +9,17 @@ import { MomentFilter } from '@/components/moment-filter';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
-import { activityProvider, filterByMoment, pickRandomActivity, type Activity } from '@/data';
-import type { ActivityCategory, ActivityMoment } from '@/data/types';
+import {
+  activityProvider,
+  canFilterByMoment,
+  dataLicenseUrl,
+  filterByMoment,
+  pickRandomActivity,
+  type Activity,
+} from '@/data';
+import type { ActivityCategory, ActivityMoment, PriceLevel } from '@/data/types';
 import { useTheme } from '@/hooks/use-theme';
-import { useTranslation } from '@/i18n';
+import { useTranslation, type TranslationKey } from '@/i18n';
 
 // Écran « Surprends-moi » (US-1.1) : un bouton tire une sortie au hasard.
 // « Relancer » (US-1.2) : pas de répétition avant d'avoir tout vu.
@@ -86,7 +93,9 @@ export default function HomeScreen() {
             {t('home.title')}
           </ThemedText>
 
-          <MomentFilter value={moment} onChange={handleMomentChange} />
+          {canFilterByMoment ? (
+            <MomentFilter value={moment} onChange={handleMomentChange} />
+          ) : null}
 
           {isLoading ? (
             <ThemedView style={styles.loading} accessibilityRole="progressbar">
@@ -134,14 +143,22 @@ const CATEGORY_ICONS: Record<ActivityCategory, string> = {
   outdoor: '🌳',
   show: '🎭',
   unusual: '✨',
+  leisure: '🎯',
+};
+
+// Prix à traduire ; les niveaux en € s'affichent tels quels.
+const PRICE_KEYS: Partial<Record<PriceLevel, TranslationKey>> = {
+  free: 'price.free',
+  conditional: 'price.conditional',
+  paid: 'price.paid',
 };
 
 // Fiche de l'activité tirée (US-2.1) : de quoi décider en quelques secondes.
 function ActivityCard({ activity }: { activity: Activity }) {
   const t = useTranslation();
   const theme = useTheme();
-  // « free » se traduit ; les niveaux en € s'affichent tels quels.
-  const priceLabel = activity.price === 'free' ? t('price.free') : activity.price;
+  const priceKey = PRICE_KEYS[activity.price];
+  const priceLabel = priceKey ? t(priceKey) : activity.price;
 
   return (
     <ThemedView type="backgroundElement" style={styles.card}>
@@ -168,6 +185,16 @@ function ActivityCard({ activity }: { activity: Activity }) {
           {t('home.readArticle')}
         </ThemedText>
       </ExternalLink>
+      {dataLicenseUrl ? (
+        <ExternalLink
+          href={dataLicenseUrl as ExternalPathString}
+          accessibilityRole="link"
+          style={styles.sourceLink}>
+          <ThemedText type="small" themeColor="textSecondary">
+            {t('home.dataLicense')}
+          </ThemedText>
+        </ExternalLink>
+      ) : null}
     </ThemedView>
   );
 }

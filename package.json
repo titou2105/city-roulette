@@ -32,6 +32,7 @@
   "devDependencies": {
     "@testing-library/react-native": "^14.1.1",
     "@types/jest": "30.0.0",
+    "@types/node": "^26.6.12",
     "@types/react": "~19.3.0",
     "eslint": "^9.0.0",
     "eslint-config-expo": "~58.0.4",
@@ -49,6 +50,7 @@
     "typecheck": "tsc --noEmit",
     "test": "jest",
     "check": "npm run typecheck && npm run lint && npm test",
+    "collect": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/collect-activities.ts",
     "setup": "node scripts/setup.mjs"
   },
   "private": true,

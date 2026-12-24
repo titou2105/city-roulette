@@ -9,7 +9,7 @@ avec une fiche courte et un lien vers l'article source.
 
 ## Stack
 - Expo SDK 58 + Expo Router + TypeScript (modèle `default` de `create-expo-app`)
-- Données : mock d'abord (`src/mocks/`), sources actives de `sources.json` ensuite
+- Données : mock par défaut (`src/mocks/`), ou vraies sorties de Que Faire à Paris (`src/data/collected/`)
 - Supabase plus tard, seulement si besoin (favoris, comptes)
 
 ## Commandes
@@ -19,6 +19,7 @@ avec une fiche courte et un lien vers l'article source.
 - Lancer dans le navigateur : `npm run web`
 - Vérifier les types : `npm run typecheck`
 - Linter : `npm run lint`
+- Mettre à jour les vraies sorties : `npm run collect` (réseau, sans clé ; puis relire le diff et commiter)
 - Ajouter un paquet : `npx expo install <paquet>` (jamais `npm install` direct)
 - Régénérer le cockpit (après chaque modif de `backlog.json` ou `product.md`) :
   `node ~/projets/harnais/global/skills/cockpit/build.mjs` (`--check` pour vérifier sans générer)
@@ -35,6 +36,8 @@ avec une fiche courte et un lien vers l'article source.
 - `src/mocks/` — données fictives réalistes (`activities.ts` : 20 activités à Paris)
 - `src/data/` — type `Activity`, interface `ActivityProvider` + implémentations mock/real ;
   les écrans importent uniquement `activityProvider` depuis `@/data`
+- `src/data/collected/` — sorties réelles, fichier **généré** par `npm run collect`, sous licence ODbL (ne pas le modifier ni le lire en entier : 1,8 Mo)
+- `scripts/collect-activities.ts`, `scripts/collect/` — la collecte : un fichier par source, fonctions pures testées
 - `docs/product.md` — vision produit (texte uniquement)
 - `docs/cockpit/backlog.json` — jalons, EPIC, US, décisions, risques (format v1 du harnais, source de vérité)
 - `docs/cockpit/index.html` — cockpit **généré** par `build.mjs`, ne jamais le modifier à la main
@@ -56,11 +59,9 @@ Ne jamais commiter `.env`.
   La langue suit l'appareil, anglais par défaut. Les contenus des activités ne sont pas traduits.
 
 ## Où on en est
-<!-- Remplacé (pas complété) en fin de session, 5 lignes maximum : date — état actuel — prochaine étape — blocages -->
 2026-12-24 — M1 : 8/9 US. Reste au M1 : US-2.3 (identité visuelle, à cadrer avec Thomas).
-La roulette filtre par moment (ce soir / ce week-end) et gère les cas d'erreur ; tirage, fournisseurs et cas d'erreur ont des tests automatiques, lancés par la CI.
-Sources étudiées (US-5.1) : 8 dans `sources.json`, une seule active, l'agenda open data de la Ville (pas un blog).
-Prochaine étape : trancher D12 (date et périmètre de la démo), ou attaquer l'US-5.2 (M, prête : tirer une vraie sortie de Que Faire à Paris ; suite en 5.4 à 5.6). En parallèle, Thomas écrit aux 4 sites « à étudier » (D13).
+US-5.2 livrée : en mode `real`, la roulette tire de vraies sorties de Que Faire à Paris, collectées par `npm run collect`. Le mode mock reste le défaut.
+Prochaine étape : US-5.4 (S, prête : « Ce soir / Ce week-end » sur les vraies dates, choix masqué en mode real d'ici là), puis 5.5 avec Thomas. À trancher : D12 (démo). Thomas écrit aux 4 sites « à étudier » (D13).
 Blocages : dépôt encore privé, passage en public = action de Thomas (GitHub Pages, US-3.1 et 4.2).
 
 ## Décisions

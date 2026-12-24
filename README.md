@@ -6,7 +6,7 @@ City Roulette is a mobile app for Parisians (25–35) who want a quick idea for 
 Tap **"Surprise me"** and get one random activity picked from trusted local sources,
 with a short summary and a link to the original article.
 
-> Status: early development — the MVP (the roulette) is being built. Data is mocked for now.
+> Status: early development — the MVP (the roulette) is being built. Data is mocked by default.
 
 ## Features
 
@@ -24,7 +24,7 @@ it is allowed or not, is listed in [`sources.json`](sources.json).
 
 - [Expo](https://expo.dev) (SDK 58) + [Expo Router](https://docs.expo.dev/router/introduction/)
 - TypeScript
-- Mock data by default; feeds and open data later (switch via `EXPO_PUBLIC_DATA_PROVIDER`)
+- Mock data by default; real events from the City of Paris open data (switch via `EXPO_PUBLIC_DATA_PROVIDER`)
 
 ## Run locally
 
@@ -42,10 +42,19 @@ Scan the QR code with Expo Go, or press `w` to open it in your browser.
 
 Run every check (types, lint, tests) with `npm run check`, or only the tests with `npm test`.
 
+### Real events
+
+Set `EXPO_PUBLIC_DATA_PROVIDER=real` in `.env` to draw from real upcoming events. They are read from
+a JSON file bundled with the app; refresh it with `npm run collect` (Node.js 22.18+, no API key).
+
 ## Screenshots
 
 _Coming soon._
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Code: MIT — see [LICENSE](LICENSE).
+
+Event data: `src/data/collected/que-faire-a-paris.json` is adapted from
+[Que Faire à Paris](https://opendata.paris.fr/explore/dataset/que-faire-a-paris-/) (Ville de Paris) and made available
+under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).

@@ -1,4 +1,5 @@
 import type { ActivityProvider } from '@/data';
+import collected from '@/data/collected/que-faire-a-paris.json';
 import { mockActivityProvider } from '@/data/mock-activity-provider';
 import type { ActivityCategory, ActivityMoment, PriceLevel } from '@/data/types';
 
@@ -10,9 +11,17 @@ const CATEGORIES: Record<ActivityCategory, true> = {
   outdoor: true,
   show: true,
   unusual: true,
+  leisure: true,
 };
 const MOMENTS: Record<ActivityMoment, true> = { tonight: true, weekend: true };
-const PRICES: Record<PriceLevel, true> = { free: true, '€': true, '€€': true, '€€€': true };
+const PRICES: Record<PriceLevel, true> = {
+  free: true,
+  conditional: true,
+  paid: true,
+  '€': true,
+  '€€': true,
+  '€€€': true,
+};
 
 describe('mockActivityProvider', () => {
   test('returns valid activities', async () => {
@@ -77,9 +86,37 @@ describe('activityProvider', () => {
   });
 
   test('uses the real source when the variable is "real"', async () => {
-    // La vraie source n'existe pas encore : son erreur prouve que c'est bien elle qui répond.
-    await expect(loadProvider('real').getActivities()).rejects.toThrow(
-      'Real data provider not implemented yet',
+    const activities = await loadProvider('real').getActivities();
+
+    expect(activities).toHaveLength(collected.activities.length);
+    expect(activities[0].sourceName).toBe('Que Faire à Paris');
+  });
+});
+
+// Garde-fou du fichier produit par `npm run collect` : lu tel quel, sans appel réseau.
+describe('collected activities', () => {
+  test('credit the source and the ODbL license', () => {
+    expect(collected.source).toContain('Que Faire à Paris');
+    expect(collected.license).toContain('ODbL');
+    expect(collected.licenseUrl).toMatch(/^https:/);
+    expect(collected.collectedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
+  test('are complete and unique', () => {
+    const { activities } = collected;
+    expect(new Set(activities.map(({ id }) => id)).size).toBe(activities.length);
+
+    // Une liste des anomalies plutôt que des milliers d'assertions : plus rapide, et lisible.
+    const broken = activities.filter(
+      (activity) =>
+        !activity.title ||
+        !activity.summary ||
+        !activity.neighborhood ||
+        !(activity.category in CATEGORIES) ||
+        !(activity.price in PRICES) ||
+        !activity.sourceUrl.startsWith('https://') ||
+        activity.schedule.endDate < collected.collectedAt,
     );
+    expect(broken).toEqual([]);
   });
 });

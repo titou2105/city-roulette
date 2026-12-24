@@ -11,6 +11,7 @@ export const en = {
     // %{name} = nom du blog source.
     source: 'Spotted by %{name}',
     // Lien vers l'article du blog (US-2.2).
+    dataLicense: 'Data: Ville de Paris, ODbL license ↗',
     readArticle: 'Read the article ↗',
     // Cas d'erreur (US-1.4) : chargement échoué, ou aucune activité disponible.
     loadError: 'We couldn’t load the activities. Check your connection and try again.',
@@ -34,10 +35,13 @@ export const en = {
     outdoor: 'Outdoors',
     show: 'Show',
     unusual: 'Unusual',
+    leisure: 'Leisure',
   },
-  // Prix indicatif : seul « free » a besoin d'un mot, les € se lisent partout.
+  // Prix indicatif : les niveaux en € se lisent partout, pas besoin de les traduire.
   price: {
     free: 'Free',
+    conditional: 'Free, conditions apply',
+    paid: 'Paid',
   },
 };
 

@@ -317,7 +317,8 @@
         "Les sorties réservées aux enfants et celles sans lien sont écartées ; le fichier publié mentionne la source et la licence ODbL."
       ],
       "size": "M",
-      "status": "todo",
+      "status": "done",
+      "doneAt": "2026-12-24",
       "note": "À faire en premier. Lire apiUrl (le flux RSS est presque vide). Mesuré le 2026-12-24 : 3264 sorties à venir, étiquettes sur presque toutes, prix limité à gratuit / payant (PriceLevel à adapter, sans inventer de fourchette). Garder les dates de chaque sortie dans le fichier pour l'US-5.4. ODbL : citer la source et publier la base produite sous ODbL. Le choix « Ce soir / Ce week-end » reste masqué en mode real jusqu'à l'US-5.4, pour ne pas promettre une date non vérifiée."
     },
     {
