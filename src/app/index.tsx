@@ -1,6 +1,6 @@
 import type { ExternalPathString } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Badge } from '@/components/badge';
@@ -17,6 +17,7 @@ import {
   type Activity,
 } from '@/data';
 import type { ActivityCategory, ActivityMoment, PriceLevel } from '@/data/types';
+import { useIosAnnouncement } from '@/hooks/use-ios-announcement';
 import { useTheme } from '@/hooks/use-theme';
 import { useTranslation, type TranslationKey } from '@/i18n';
 
@@ -75,6 +76,8 @@ export default function HomeScreen() {
         : 'home.empty'
       : null;
 
+  useIosAnnouncement(problemKey ? t(problemKey) : current?.title);
+
   function handleMomentChange(newMoment: ActivityMoment | undefined) {
     const changeTime = new Date();
     setMoment(newMoment);
@@ -100,29 +103,34 @@ export default function HomeScreen() {
       <SafeAreaView style={styles.safeArea}>
         {/* Centré quand tout tient à l'écran, défilable sinon (petit téléphone, grands caractères). */}
         <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
-          <ThemedText type="subtitle" style={styles.centered}>
+          <ThemedText type="subtitle" headingLevel={1} style={styles.centered}>
             {t('home.title')}
           </ThemedText>
 
           <MomentFilter value={moment} onChange={handleMomentChange} />
 
-          {isLoading ? (
-            <ThemedView style={styles.loading} accessibilityRole="progressbar">
-              <ActivityIndicator color={theme.textSecondary} />
-              <ThemedText themeColor="textSecondary">{t('home.loading')}</ThemedText>
-            </ThemedView>
-          ) : problemKey ? (
-            // « alert » : signale le message aux lecteurs d'écran.
-            <ThemedText accessibilityRole="alert" style={styles.centered}>
-              {t(problemKey)}
-            </ThemedText>
-          ) : current ? (
-            <ActivityCard activity={current} />
-          ) : (
-            <ThemedText themeColor="textSecondary" style={styles.centered}>
-              {t('home.prompt')}
-            </ThemedText>
-          )}
+          {/* « aria-live » : le lecteur d'écran lit la sortie tirée ou le message d'erreur dès qu'il
+              apparaît. La zone doit rester à l'écran : seul son contenu change.
+              « collapsable » : sans lui, Android supprime cette vue de simple mise en page, et l'annonce avec. */}
+          <View aria-live="polite" collapsable={false} style={styles.result}>
+            {isLoading ? (
+              <View style={styles.loading}>
+                {/* Décoratif : le texte dit déjà que ça charge. */}
+                <View aria-hidden>
+                  <ActivityIndicator color={theme.textSecondary} />
+                </View>
+                <ThemedText themeColor="textSecondary">{t('home.loading')}</ThemedText>
+              </View>
+            ) : problemKey ? (
+              <ThemedText style={styles.centered}>{t(problemKey)}</ThemedText>
+            ) : current ? (
+              <ActivityCard activity={current} />
+            ) : (
+              <ThemedText themeColor="textSecondary" style={styles.centered}>
+                {t('home.prompt')}
+              </ThemedText>
+            )}
+          </View>
 
           <Pressable
             accessibilityRole="button"
@@ -174,7 +182,9 @@ function ActivityCard({ activity }: { activity: Activity }) {
       <ThemedText type="smallBold" themeColor="textSecondary">
         {activity.neighborhood}
       </ThemedText>
-      <ThemedText style={styles.cardTitle}>{activity.title}</ThemedText>
+      <ThemedText headingLevel={2} style={styles.cardTitle}>
+        {activity.title}
+      </ThemedText>
       <ThemedView type="backgroundElement" style={styles.badges}>
         <Badge icon={CATEGORY_ICONS[activity.category]} label={t(`category.${activity.category}`)} />
         <Badge label={priceLabel} />
@@ -232,12 +242,14 @@ const styles = StyleSheet.create({
   centered: {
     textAlign: 'center',
   },
+  result: {
+    alignSelf: 'stretch',
+  },
   loading: {
     alignItems: 'center',
     gap: Spacing.two,
   },
   card: {
-    alignSelf: 'stretch',
     padding: Spacing.four,
     borderRadius: Spacing.three,
     gap: Spacing.two,
@@ -249,8 +261,10 @@ const styles = StyleSheet.create({
   },
   sourceLink: {
     alignSelf: 'flex-start',
-    // Zone de clic confortable au doigt, sans changer l'alignement visuel.
-    paddingVertical: Spacing.one,
+    // Zone de clic de 44 px (20 de texte + 2 × 12). La marge négative absorbe une partie de cet
+    // espace, sans que deux liens qui se suivent se chevauchent.
+    paddingVertical: Spacing.one + Spacing.two,
+    marginVertical: -Spacing.one,
   },
   cardTitle: {
     fontSize: 22,

@@ -45,18 +45,25 @@ export type TranslationKey = KeyPaths<Translations>;
 const subscribe = () => () => {};
 
 /**
- * Hook à utiliser dans les écrans : const t = useTranslation(); t('home.loading').
+ * Langue affichée.
  *
  * Sur le web, la page est d'abord générée côté serveur, qui ne connaît pas la langue
  * du visiteur. On affiche donc l'anglais au premier rendu, puis la vraie langue une
  * fois dans le navigateur (même principe que useColorScheme), pour éviter un décalage.
  */
-export function useTranslation() {
-  const language = useSyncExternalStore(
+export function useLanguage(): Language {
+  return useSyncExternalStore(
     subscribe,
     detectLanguage, // dans le navigateur ou sur le téléphone
     () => DEFAULT_LANGUAGE, // pendant le rendu serveur
   );
+}
+
+/**
+ * Hook à utiliser dans les écrans : const t = useTranslation(); t('home.loading').
+ */
+export function useTranslation() {
+  const language = useLanguage();
 
   return useCallback(
     (key: TranslationKey, options?: TranslateOptions) => i18n.t(key, { ...options, locale: language }),

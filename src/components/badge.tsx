@@ -14,13 +14,14 @@ type BadgeProps = {
 export function Badge({ label, icon }: BadgeProps) {
   return (
     <ThemedView type="backgroundSelected" style={styles.badge}>
-      <ThemedText type="small">
-        {/* L'emoji est décoratif : le lecteur d'écran ne lit que le libellé. */}
-        {icon ? (
-          <ThemedText type="small" accessibilityElementsHidden importantForAccessibility="no">
-            {`${icon} `}
-          </ThemedText>
-        ) : null}
+      {/* L'emoji est décoratif : le lecteur d'écran ne lit que le libellé.
+          Il a son propre texte, car un texte imbriqué ne peut pas être masqué sur mobile. */}
+      {icon ? (
+        <ThemedText type="small" aria-hidden>
+          {icon}
+        </ThemedText>
+      ) : null}
+      <ThemedText type="small" style={styles.label}>
         {label}
       </ThemedText>
     </ThemedView>
@@ -29,8 +30,14 @@ export function Badge({ label, icon }: BadgeProps) {
 
 const styles = StyleSheet.create({
   badge: {
+    flexDirection: 'row',
+    gap: Spacing.one,
     paddingVertical: Spacing.one,
     paddingHorizontal: Spacing.three,
     borderRadius: Spacing.three,
+  },
+  // Un libellé long passe à la ligne au lieu de dépasser.
+  label: {
+    flexShrink: 1,
   },
 });

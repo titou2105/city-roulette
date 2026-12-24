@@ -4,14 +4,24 @@ import { Fonts, ThemeColor } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 export type ThemedTextProps = TextProps & {
-  type?: 'default' | 'title' | 'small' | 'smallBold' | 'subtitle' | 'link' | 'linkPrimary' | 'code';
+  type?: 'default' | 'title' | 'small' | 'smallBold' | 'subtitle' | 'link' | 'code';
   themeColor?: ThemeColor;
+  /** Rang du titre (1 = écran, 2 = section) : un lecteur d'écran permet de sauter de titre en titre. */
+  headingLevel?: 1 | 2;
 };
 
-export function ThemedText({ style, type = 'default', themeColor, ...rest }: ThemedTextProps) {
+export function ThemedText({ style, type = 'default', themeColor, headingLevel, ...rest }: ThemedTextProps) {
   const theme = useTheme();
 
-  return <Text style={[{ color: theme[themeColor ?? 'text'] }, styles[type], style]} {...rest} />;
+  const headingProps = headingLevel ? { role: 'heading' as const, 'aria-level': headingLevel } : null;
+
+  return (
+    <Text
+      style={[{ color: theme[themeColor ?? 'text'] }, styles[type], style]}
+      {...headingProps}
+      {...rest}
+    />
+  );
 }
 
 const styles = StyleSheet.create({
@@ -43,11 +53,6 @@ const styles = StyleSheet.create({
   link: {
     lineHeight: 30,
     fontSize: 14,
-  },
-  linkPrimary: {
-    lineHeight: 30,
-    fontSize: 14,
-    color: '#3c87f7',
   },
   code: {
     fontFamily: Fonts.mono,

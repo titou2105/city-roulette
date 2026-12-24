@@ -1,5 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
+import { AccessibilityInfo } from 'react-native';
+
 import HomeScreen from '@/app/index';
 import { activityProvider } from '@/data';
 import { en } from '@/i18n/en';
@@ -37,6 +39,32 @@ describe('HomeScreen', () => {
 
     expect(screen.getByText(activity.title)).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: en.home.reroll })).toBeOnTheScreen();
+  });
+
+  test('exposes headings and hides decorative icons for screen readers', async () => {
+    getActivities.mockResolvedValue([activity]);
+    await render(<HomeScreen />);
+    await press(en.home.surpriseMe);
+
+    expect(screen.getByRole('heading', { name: en.home.title })).toBeOnTheScreen();
+    expect(screen.getByRole('heading', { name: activity.title })).toBeOnTheScreen();
+    // Le libellé est seul dans son texte : l'emoji est à part, et masqué.
+    expect(screen.getByText(en.category[activity.category])).toBeOnTheScreen();
+    const icon = /^\p{Extended_Pictographic}/u;
+    expect(screen.getByText(icon, { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.queryByText(icon, { includeHiddenElements: false })).not.toBeOnTheScreen();
+  });
+
+  test('announces the drawn activity on iOS', async () => {
+    // Déjà remplacée par le preset Jest d'Expo : on oublie les appels des tests précédents.
+    const announce = jest.mocked(AccessibilityInfo.announceForAccessibility).mockClear();
+    getActivities.mockResolvedValue([activity]);
+    await render(<HomeScreen />);
+    expect(announce).not.toHaveBeenCalled();
+
+    await press(en.home.surpriseMe);
+
+    expect(announce).toHaveBeenCalledWith(activity.title);
   });
 
   test('draws a different activity when "Try another" is pressed', async () => {
