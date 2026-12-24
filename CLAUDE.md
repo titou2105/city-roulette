@@ -60,7 +60,7 @@ Ne jamais commiter `.env`.
 2026-12-24 — M1 : 8/9 US. Reste au M1 : US-2.3 (identité visuelle, à cadrer avec Thomas).
 La roulette filtre par moment (ce soir / ce week-end) et gère les cas d'erreur ; tirage, fournisseurs et cas d'erreur ont des tests automatiques, lancés par la CI.
 Sources étudiées (US-5.1) : 8 dans `sources.json`, une seule active, l'agenda open data de la Ville (pas un blog).
-Prochaine étape : trancher D12 (date et périmètre de la démo), redécouper l'US-5.2 (L) avec Que Faire à Paris. En parallèle, Thomas écrit aux 4 sites « à étudier » (D13).
+Prochaine étape : trancher D12 (date et périmètre de la démo), ou attaquer l'US-5.2 (M, prête : tirer une vraie sortie de Que Faire à Paris ; suite en 5.4 à 5.6). En parallèle, Thomas écrit aux 4 sites « à étudier » (D13).
 Blocages : dépôt encore privé, passage en public = action de Thomas (GitHub Pages, US-3.1 et 4.2).
 
 ## Décisions

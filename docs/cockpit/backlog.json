@@ -25,7 +25,7 @@
       "id": "M3",
       "title": "Vraies données",
       "goal": "Sorties réelles issues d'1-2 sources autorisées, collecte automatique.",
-      "estimate": "~4 sessions",
+      "estimate": "~9 sessions",
       "targetDate": null
     },
     {
@@ -308,28 +308,75 @@
     {
       "id": "US-5.2",
       "epic": "E5",
-      "title": "Collecter les sorties réelles",
-      "story": "En tant qu'utilisateur, je veux voir des sorties réelles et récentes, afin que les propositions soient vraiment faisables.",
+      "title": "Tirer une vraie sortie",
+      "story": "En tant qu'utilisateur, je veux tirer de vraies sorties parisiennes, afin que les propositions soient vraiment faisables.",
       "criteria": [
-        "EXPO_PUBLIC_DATA_PROVIDER=real affiche des activités issues d'au moins 1 source active de sources.json (Que Faire à Paris d'abord, D13).",
-        "Chaque activité garde le lien et le nom de la source.",
-        "La collecte est automatique : une tâche GitHub Actions planifiée lit les sources actives de sources.json et produit un fichier JSON que l'app lit."
+        "Avec EXPO_PUBLIC_DATA_PROVIDER=real, la roulette tire des sorties de Que Faire à Paris, à venir à la date de la collecte, lues dans un fichier JSON embarqué dans l'app et produit par une commande npm lancée à la main.",
+        "Chaque sortie est au format Activity ; la fiche affiche le titre, la catégorie, le lieu, gratuit ou payant, le nom de la source et le lien vers la page de l'événement.",
+        "Le résumé est composé à partir des faits (type, lieu, public), sans recopier le texte de la source.",
+        "Les sorties réservées aux enfants et celles sans lien sont écartées ; le fichier publié mentionne la source et la licence ODbL."
       ],
-      "size": "L",
+      "size": "M",
       "status": "todo",
-      "note": "La collecte côté GitHub Actions contourne la restriction CORS des navigateurs. Prévoir un délai maximum de chargement : sans réponse, l'écran resterait sur « Chargement… » (relecture US-1.4). Que Faire à Paris se lit par son API (apiUrl), son flux RSS étant presque vide ; licence ODbL : citer la source et publier la base produite sous ODbL."
+      "note": "À faire en premier. Lire apiUrl (le flux RSS est presque vide). Mesuré le 2026-12-24 : 3264 sorties à venir, étiquettes sur presque toutes, prix limité à gratuit / payant (PriceLevel à adapter, sans inventer de fourchette). Garder les dates de chaque sortie dans le fichier pour l'US-5.4. ODbL : citer la source et publier la base produite sous ODbL. Le choix « Ce soir / Ce week-end » reste masqué en mode real jusqu'à l'US-5.4, pour ne pas promettre une date non vérifiée."
+    },
+    {
+      "id": "US-5.4",
+      "epic": "E5",
+      "title": "Filtrer les vraies sorties par date",
+      "story": "En tant qu'utilisateur, je veux que « Ce soir » et « Ce week-end » suivent les vraies dates, afin de ne jamais tomber sur une sortie fermée ou passée.",
+      "criteria": [
+        "Étant donné « Ce soir », quand je tire, alors la sortie a une séance aujourd'hui qui finit après 18 h (heure de Paris) et n'est pas déjà terminée.",
+        "Étant donné « Ce week-end », quand je tire, alors la sortie a une séance pas encore terminée le samedi ou le dimanche du week-end en cours, sinon du prochain.",
+        "Une sortie sans horaire détaillé peut sortir pour « Ce week-end » si ses dates le couvrent, jamais pour « Ce soir ».",
+        "Une sortie terminée n'est jamais tirée, même si le fichier date de plusieurs jours ; des tests couvrent ces règles, dont le vendredi soir et le dimanche."
+      ],
+      "size": "S",
+      "status": "todo",
+      "note": "Après l'US-5.2. Le calcul se fait dans l'app au moment du tirage, pas à la collecte. Mesuré le 2026-12-24 : 81 sorties ce soir, 340 ce week-end ; environ 1 sortie sur 6 n'a pas d'horaire détaillé (seulement un début et une fin). Réaffiche le choix du moment en mode real. Le seuil de 18 h et la règle « sans horaire » sont des défauts proposés, à ajuster par Thomas."
+    },
+    {
+      "id": "US-5.5",
+      "epic": "E5",
+      "title": "Collecter chaque jour automatiquement",
+      "story": "En tant que porteur du projet, je veux que la collecte tourne seule chaque jour, afin que les sorties restent à jour sans intervention.",
+      "criteria": [
+        "Une tâche GitHub Actions planifiée lit les sources actives de sources.json et met à jour le fichier JSON chaque jour.",
+        "Si une source ne répond pas ou renvoie un résultat vide, le dernier fichier valide est conservé et la tâche est signalée en échec.",
+        "La collecte peut aussi être lancée à la main depuis GitHub.",
+        "La démo publiée, si elle existe, tourne en EXPO_PUBLIC_DATA_PROVIDER=real et affiche les sorties de la dernière collecte."
+      ],
+      "size": "S",
+      "status": "todo",
+      "note": "Après l'US-5.2. Gratuit dans le quota GitHub Actions. Une source active d'un autre format (RSS d'un blog ayant donné son accord, D13) demandera son propre lecteur. Où écrire le fichier (commit, artefact, Pages) se choisit au plan. Attention : un push fait avec le GITHUB_TOKEN ne déclenche pas d'autre workflow, donc la collecte doit lancer elle-même la republication (US-3.2)."
+    },
+    {
+      "id": "US-5.6",
+      "epic": "E5",
+      "title": "Recevoir les sorties du jour sans mise à jour",
+      "story": "En tant qu'utilisateur, je veux que l'app charge les dernières sorties en ligne, afin d'avoir l'agenda du jour sans réinstaller l'app.",
+      "criteria": [
+        "L'app lit le fichier publié en ligne au lieu de la copie embarquée.",
+        "Sans réponse après un délai maximum, l'app utilise la copie embarquée au lieu de rester sur « Chargement… ».",
+        "Hors ligne, un tirage reste possible."
+      ],
+      "size": "S",
+      "status": "todo",
+      "note": "Après l'US-5.5. Demande une adresse publique pour le fichier, donc le dépôt public ou GitHub Pages (US-3.1). Utile surtout sur mobile : la démo web peut être republiée après chaque collecte."
     },
     {
       "id": "US-5.3",
       "epic": "E5",
-      "title": "Classer et résumer",
-      "story": "En tant qu'utilisateur, je veux que chaque sortie réelle ait une catégorie, un moment et un résumé court, afin que la roulette et le filtre fonctionnent comme avec les mocks.",
+      "title": "Résumer avec l'IA",
+      "story": "En tant qu'utilisateur, je veux un résumé court et vivant de chaque vraie sortie, afin de savoir en un coup d'œil si elle me tente.",
       "criteria": [
-        "Chaque article est converti au format Activity."
+        "Avec LLM_PROVIDER=claude, chaque sortie collectée a un résumé reformulé de 2 phrases maximum.",
+        "Avec LLM_PROVIDER=mock, tout fonctionne sans clé, avec le résumé composé de l'US-5.2.",
+        "Une sortie déjà résumée n'est pas renvoyée au LLM à la collecte suivante."
       ],
-      "size": "L",
+      "size": "M",
       "status": "todo",
-      "note": "Cible LLM (Claude), hors MVP : règles simples d'abord, derrière LLM_PROVIDER=mock|claude. L'API Claude est payante."
+      "note": "Après l'US-5.5. Hors MVP. ⚠️ L'API Claude est payante : accord de Thomas avant de l'activer. La catégorie et le moment, prévus ici au départ, sont passés dans l'US-5.2 (catégorie) et l'US-5.4 (moment). La clé reste dans les secrets GitHub, jamais dans une variable EXPO_PUBLIC_*."
     }
   ],
   "decisions": [
@@ -460,7 +507,7 @@
       "question": "La seule source autorisée aujourd'hui est l'agenda de la Ville de Paris, pas un blog : comment alimenter l'app en vraies sorties ?",
       "related": [
         "US-5.2",
-        "US-5.3"
+        "US-5.5"
       ],
       "date": "2026-12-24",
       "decision": "Les deux : démarrer avec Que Faire à Paris (open data de la Ville) et demander en parallèle leur accord à Paris Secret, Sortir à Paris, Le Bonbon et Vivre Paris. La promesse parle de « sources reconnues » plutôt que de « blogs reconnus »."
