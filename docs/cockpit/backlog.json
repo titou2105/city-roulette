@@ -156,7 +156,8 @@
         "Le tirage ne propose que des activités compatibles avec le choix."
       ],
       "size": "S",
-      "status": "todo",
+      "status": "done",
+      "doneAt": "2026-12-24",
       "note": "Plan B : reportable après la démo si on glisse avant le 1er décembre."
     },
     {

@@ -1,15 +1,16 @@
 import type { ExternalPathString } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Badge } from '@/components/badge';
 import { ExternalLink } from '@/components/external-link';
+import { MomentFilter } from '@/components/moment-filter';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
-import { activityProvider, pickRandomActivity, type Activity } from '@/data';
-import type { ActivityCategory } from '@/data/types';
+import { activityProvider, filterByMoment, pickRandomActivity, type Activity } from '@/data';
+import type { ActivityCategory, ActivityMoment } from '@/data/types';
 import { useTheme } from '@/hooks/use-theme';
 import { useTranslation } from '@/i18n';
 
@@ -17,6 +18,7 @@ import { useTranslation } from '@/i18n';
 // « Relancer » (US-1.2) : pas de répétition avant d'avoir tout vu.
 // Fiche complète (US-2.1), avec le lien vers l'article source (US-2.2).
 // Chargement échoué ou liste vide : un message et « Réessayer » (US-1.4).
+// Choix du moment avant le tirage : ce soir, ce week-end ou peu importe (US-1.3).
 export default function HomeScreen() {
   const t = useTranslation();
   const theme = useTheme();
@@ -26,6 +28,9 @@ export default function HomeScreen() {
   const [current, setCurrent] = useState<Activity | undefined>();
   // Activités déjà vues pendant la session (en mémoire : vidée si on recharge l'app).
   const [seenIds, setSeenIds] = useState<string[]>([]);
+
+  // undefined = « peu importe » : choix par défaut, pour tirer sans rien régler.
+  const [moment, setMoment] = useState<ActivityMoment | undefined>();
 
   function loadActivities() {
     activityProvider.getActivities().then(setActivities, (error: unknown) => {
@@ -48,17 +53,26 @@ export default function HomeScreen() {
   }
 
   const isLoading = activities === null && !hasLoadError;
+  // On filtre ici plutôt que de recharger : changer de moment est instantané.
+  const candidates = activities ? filterByMoment(activities, moment) : [];
   // Message à afficher quand aucun tirage n'est possible (sinon null).
   const problemKey = hasLoadError
     ? 'home.loadError'
     : activities?.length === 0
       ? 'home.empty'
-      : null;
+      : activities && candidates.length === 0
+        ? 'home.emptyForMoment'
+        : null;
+
+  function handleMomentChange(newMoment: ActivityMoment | undefined) {
+    setMoment(newMoment);
+    // Une fiche déjà affichée mais infaisable au nouveau moment contredirait le choix : on l'enlève.
+    if (current && filterByMoment([current], newMoment).length === 0) setCurrent(undefined);
+  }
 
   function handleSurprise() {
-    if (!activities) return;
     // On passe les activités déjà vues pour ne pas les reproposer avant la fin du tour.
-    const draw = pickRandomActivity(activities, seenIds);
+    const draw = pickRandomActivity(candidates, seenIds);
     setCurrent(draw.activity);
     setSeenIds(draw.seenIds);
   }
@@ -66,42 +80,47 @@ export default function HomeScreen() {
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
-        <ThemedText type="subtitle" style={styles.centered}>
-          {t('home.title')}
-        </ThemedText>
+        {/* Centré quand tout tient à l'écran, défilable sinon (petit téléphone, grands caractères). */}
+        <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
+          <ThemedText type="subtitle" style={styles.centered}>
+            {t('home.title')}
+          </ThemedText>
 
-        {isLoading ? (
-          <ThemedView style={styles.loading} accessibilityRole="progressbar">
-            <ActivityIndicator color={theme.textSecondary} />
-            <ThemedText themeColor="textSecondary">{t('home.loading')}</ThemedText>
-          </ThemedView>
-        ) : problemKey ? (
-          // « alert » : signale le message aux lecteurs d'écran.
-          <ThemedText accessibilityRole="alert" style={styles.centered}>
-            {t(problemKey)}
-          </ThemedText>
-        ) : current ? (
-          <ActivityCard activity={current} />
-        ) : (
-          <ThemedText themeColor="textSecondary" style={styles.centered}>
-            {t('home.prompt')}
-          </ThemedText>
-        )}
+          <MomentFilter value={moment} onChange={handleMomentChange} />
 
-        <Pressable
-          accessibilityRole="button"
-          disabled={isLoading}
-          onPress={problemKey ? handleRetry : handleSurprise}
-          style={({ pressed }) => [
-            styles.button,
-            { backgroundColor: theme.text, opacity: isLoading ? 0.4 : pressed ? 0.8 : 1 },
-          ]}>
-          {/* Un seul bouton : « Réessayer » en cas de problème (US-1.4),
-              « Relancer » une fois une fiche affichée (US-1.2). */}
-          <ThemedText style={{ color: theme.background }}>
-            {t(problemKey ? 'home.retry' : current ? 'home.reroll' : 'home.surpriseMe')}
-          </ThemedText>
-        </Pressable>
+          {isLoading ? (
+            <ThemedView style={styles.loading} accessibilityRole="progressbar">
+              <ActivityIndicator color={theme.textSecondary} />
+              <ThemedText themeColor="textSecondary">{t('home.loading')}</ThemedText>
+            </ThemedView>
+          ) : problemKey ? (
+            // « alert » : signale le message aux lecteurs d'écran.
+            <ThemedText accessibilityRole="alert" style={styles.centered}>
+              {t(problemKey)}
+            </ThemedText>
+          ) : current ? (
+            <ActivityCard activity={current} />
+          ) : (
+            <ThemedText themeColor="textSecondary" style={styles.centered}>
+              {t('home.prompt')}
+            </ThemedText>
+          )}
+
+          <Pressable
+            accessibilityRole="button"
+            disabled={isLoading}
+            onPress={problemKey ? handleRetry : handleSurprise}
+            style={({ pressed }) => [
+              styles.button,
+              { backgroundColor: theme.text, opacity: isLoading ? 0.4 : pressed ? 0.8 : 1 },
+            ]}>
+            {/* Un seul bouton : « Réessayer » en cas de problème (US-1.4),
+                « Relancer » une fois une fiche affichée (US-1.2). */}
+            <ThemedText style={{ color: theme.background }}>
+              {t(problemKey ? 'home.retry' : current ? 'home.reroll' : 'home.surpriseMe')}
+            </ThemedText>
+          </Pressable>
+        </ScrollView>
       </SafeAreaView>
     </ThemedView>
   );
@@ -162,7 +181,14 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     maxWidth: MaxContentWidth,
+  },
+  scroll: {
+    flex: 1,
+  },
+  content: {
+    flexGrow: 1,
     paddingHorizontal: Spacing.four,
+    paddingVertical: Spacing.three,
     justifyContent: 'center',
     alignItems: 'center',
     gap: Spacing.four,

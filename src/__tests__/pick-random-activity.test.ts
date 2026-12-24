@@ -48,6 +48,13 @@ describe('pickRandomActivity', () => {
     expect(draw.seenIds).toEqual([allIds[0]]);
   });
 
+  test('remembers activities seen outside a filtered list when a new round starts', () => {
+    // Liste filtrée (US-1.3) : seule la première activité est possible, et elle a déjà été vue.
+    const draw = pickRandomActivity([activities[0]], [allIds[2], allIds[0]], () => 0);
+
+    expect(draw.seenIds).toEqual([allIds[2], allIds[0]]);
+  });
+
   test('repeats the only activity when there is no other choice', () => {
     const [onlyActivity] = activities;
 

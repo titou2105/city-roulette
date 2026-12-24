@@ -55,8 +55,8 @@ Ne jamais commiter `.env`.
 
 ## Où on en est
 <!-- Remplacé (pas complété) en fin de session, 5 lignes maximum : date — état actuel — prochaine étape — blocages -->
-2026-12-24 — M1 : 7/9 US (US-1.5, 1.1, 1.2, 1.4, 1.6, 2.1, 2.2 livrées). Reste au M1 : US-1.3, 2.3.
-La roulette gère les cas d'erreur ; tirage, fournisseurs et cas d'erreur ont des tests automatiques, lancés par la CI.
+2026-12-24 — M1 : 8/9 US. Reste au M1 : US-2.3 (identité visuelle, à cadrer avec Thomas).
+La roulette filtre par moment (ce soir / ce week-end) et gère les cas d'erreur ; tirage, fournisseurs et cas d'erreur ont des tests automatiques, lancés par la CI.
 Prochaine étape : trancher D12 (la date de démo du 1er déc. est dépassée : démo minimale ou périmètre complet).
 Blocages : dépôt encore privé, passage en public = action de Thomas (GitHub Pages, US-3.1 et 4.2).
 
@@ -67,9 +67,9 @@ Dans `docs/decisions.md` (lu à la demande). Les décisions produit vont dans le
 - [ ] MVP — Roulette
   - [x] Modèle de données `Activity` + ~20 activités mockées à Paris
   - [x] Interface `ActivityProvider` (mock / real) pilotée par `EXPO_PUBLIC_DATA_PROVIDER`
-  - [ ] Interface bilingue EN/FR (i18n)
-  - [ ] Écran « Surprends-moi » : tirage au hasard + fiche courte + lien vers la source
-  - [ ] Filtre « quand » (ce soir / ce week-end)
+  - [x] Interface bilingue EN/FR (i18n)
+  - [x] Écran « Surprends-moi » : tirage au hasard + fiche courte + lien vers la source
+  - [x] Filtre « quand » (ce soir / ce week-end)
 - [ ] Démo web sur GitHub Pages + README portfolio (cible : 1er décembre 2026)
 - [ ] Vraies données : `sources.json` + collecte RSS automatique (GitHub Actions)
 - [ ] Mode liste filtrable

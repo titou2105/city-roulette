@@ -16,6 +16,15 @@ export const en = {
     loadError: 'We couldn’t load the activities. Check your connection and try again.',
     empty: 'No activities available right now. Try again in a moment.',
     retry: 'Try again',
+    // Filtre « quand » (US-1.3) : aucune activité pour le moment choisi.
+    emptyForMoment: 'Nothing for this moment yet. Pick another one, or try again.',
+  },
+  // Choix du moment, avant le tirage (US-1.3).
+  moment: {
+    label: 'When?',
+    tonight: 'Tonight',
+    weekend: 'This weekend',
+    any: 'Anytime',
   },
   // Libellés des catégories d'activités (badge de la fiche, US-2.1).
   category: {

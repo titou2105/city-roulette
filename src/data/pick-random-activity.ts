@@ -30,7 +30,10 @@ export function pickRandomActivity(
     : notSeen;
 
   const activity = candidates[Math.floor(random() * candidates.length)];
-  // En début de tour, on repart d'une liste vide.
-  const previousSeen = isNewRound ? [] : seenIds;
+  // En début de tour, on oublie seulement les activités de la liste reçue. Si elle est filtrée
+  // (US-1.3), celles déjà vues sous un autre choix restent connues.
+  const previousSeen = isNewRound
+    ? seenIds.filter((id) => !activities.some((other) => other.id === id))
+    : seenIds;
   return { activity, seenIds: [...previousSeen, activity.id] };
 }

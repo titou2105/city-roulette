@@ -1,4 +1,5 @@
 import type { ActivityFilter, ActivityProvider } from '@/data/activity-provider';
+import { filterByMoment } from '@/data/filter-by-moment';
 import { mockActivities } from '@/mocks/activities';
 
 // Petit délai artificiel : imite le temps de réponse de la future vraie source (réseau),
@@ -13,8 +14,6 @@ function wait(ms: number) {
 export const mockActivityProvider: ActivityProvider = {
   async getActivities(filter?: ActivityFilter) {
     await wait(SIMULATED_LATENCY_MS);
-    const moment = filter?.moment;
-    if (!moment) return mockActivities;
-    return mockActivities.filter((activity) => activity.moments.includes(moment));
+    return filterByMoment(mockActivities, filter?.moment);
   },
 };

@@ -14,6 +14,13 @@ export const fr: Translations = {
     loadError: 'Impossible de charger les sorties. Vérifie ta connexion et réessaie.',
     empty: 'Aucune sortie disponible pour le moment. Réessaie dans un instant.',
     retry: 'Réessayer',
+    emptyForMoment: 'Rien pour ce moment-là. Choisis-en un autre, ou réessaie.',
+  },
+  moment: {
+    label: 'Quand ?',
+    tonight: 'Ce soir',
+    weekend: 'Ce week-end',
+    any: 'Peu importe',
   },
   category: {
     culture: 'Culture',

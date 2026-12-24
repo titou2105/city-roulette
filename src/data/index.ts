@@ -3,6 +3,7 @@ import { mockActivityProvider } from '@/data/mock-activity-provider';
 import { realActivityProvider } from '@/data/real-activity-provider';
 
 export type { ActivityFilter, ActivityProvider } from '@/data/activity-provider';
+export { filterByMoment } from '@/data/filter-by-moment';
 export type * from '@/data/types';
 export { pickRandomActivity, type DrawResult } from '@/data/pick-random-activity';
 

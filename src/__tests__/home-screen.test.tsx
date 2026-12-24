@@ -79,4 +79,67 @@ describe('HomeScreen', () => {
     expect(screen.queryByText(en.home.empty)).not.toBeOnTheScreen();
     expect(getActivities).toHaveBeenCalledTimes(2);
   });
+
+  describe('moment filter', () => {
+    const tonightOnly = { ...mockActivities[0], id: 'a', title: 'Tonight only', moments: ['tonight' as const] };
+    const weekendOnly = { ...mockActivities[0], id: 'b', title: 'Weekend only', moments: ['weekend' as const] };
+
+    async function choose(label: string) {
+      await fireEvent.press(screen.getByRole('radio', { name: label }));
+    }
+
+    test('offers the three choices before drawing, "Anytime" by default', async () => {
+      getActivities.mockResolvedValue([tonightOnly, weekendOnly]);
+      await render(<HomeScreen />);
+      await screen.findByText(en.home.prompt);
+
+      expect(screen.getByRole('radio', { name: en.moment.tonight })).not.toBeChecked();
+      expect(screen.getByRole('radio', { name: en.moment.weekend })).not.toBeChecked();
+      expect(screen.getByRole('radio', { name: en.moment.any })).toBeChecked();
+    });
+
+    test.each([
+      [en.moment.tonight, tonightOnly, weekendOnly],
+      [en.moment.weekend, weekendOnly, tonightOnly],
+    ])('only draws matching activities: %s', async (label, matching, other) => {
+      // La sortie incompatible est en premier : sans filtre, un hasard à 0 la choisirait.
+      getActivities.mockResolvedValue([other, matching]);
+      jest.spyOn(Math, 'random').mockReturnValue(0);
+      await render(<HomeScreen />);
+      await screen.findByText(en.home.prompt);
+      await choose(label);
+
+      await press(en.home.surpriseMe);
+      expect(screen.getByText(matching.title)).toBeOnTheScreen();
+      await press(en.home.reroll);
+      expect(screen.getByText(matching.title)).toBeOnTheScreen();
+    });
+
+    test('allows every activity again when back to "Anytime"', async () => {
+      getActivities.mockResolvedValue([weekendOnly]);
+      await render(<HomeScreen />);
+      await screen.findByText(en.home.prompt);
+
+      await choose(en.moment.tonight);
+      expect(screen.getByRole('radio', { name: en.moment.tonight })).toBeChecked();
+      expect(screen.getByText(en.home.emptyForMoment)).toBeOnTheScreen();
+
+      await choose(en.moment.any);
+      await press(en.home.surpriseMe);
+      expect(screen.getByText(weekendOnly.title)).toBeOnTheScreen();
+    });
+
+    test('removes the displayed activity when it does not match the new choice', async () => {
+      getActivities.mockResolvedValue([tonightOnly]);
+      await render(<HomeScreen />);
+      await press(en.home.surpriseMe);
+
+      await choose(en.moment.tonight);
+      expect(screen.getByText(tonightOnly.title)).toBeOnTheScreen();
+
+      await choose(en.moment.weekend);
+      expect(screen.queryByText(tonightOnly.title)).not.toBeOnTheScreen();
+      expect(screen.getByText(en.home.emptyForMoment)).toBeOnTheScreen();
+    });
+  });
 });
