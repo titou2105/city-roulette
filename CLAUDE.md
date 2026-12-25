@@ -19,7 +19,7 @@ avec une fiche courte et un lien vers l'article source.
 - Lancer dans le navigateur : `npm run web`
 - Vérifier les types : `npm run typecheck`
 - Linter : `npm run lint`
-- Mettre à jour les vraies sorties : `npm run collect` (réseau, sans clé ; puis relire le diff et commiter)
+- Mettre à jour les vraies sorties : `npm run collect` (réseau, sans clé ; fait chaque matin par `.github/workflows/collect.yml`, qui commite sur `main` ; en local, pour tester seulement : ne pas commiter le résultat)
 - Ajouter un paquet : `npx expo install <paquet>` (jamais `npm install` direct)
 - Régénérer le cockpit (après chaque modif de `backlog.json` ou `product.md`) :
   `node ~/projets/harnais/global/skills/cockpit/build.mjs` (`--check` pour vérifier sans générer)
@@ -37,7 +37,7 @@ avec une fiche courte et un lien vers l'article source.
 - `src/data/` — type `Activity`, interface `ActivityProvider` + implémentations mock/real ;
   les écrans importent uniquement `activityProvider` depuis `@/data`
 - `src/data/collected/` — sorties réelles, fichier **généré** par `npm run collect`, sous licence ODbL (ne pas le modifier ni le lire en entier : 1,8 Mo)
-- `scripts/collect-activities.ts`, `scripts/collect/` — la collecte : un fichier par source, fonctions pures testées
+- `scripts/collect-activities.ts`, `scripts/collect/` — la collecte : `run-collection.ts` lit les sources actives, plus un fichier de conversion par source
 - `docs/product.md` — vision produit (texte uniquement)
 - `docs/cockpit/backlog.json` — jalons, EPIC, US, décisions, risques (format v1 du harnais, source de vérité)
 - `docs/cockpit/index.html` — cockpit **généré** par `build.mjs`, ne jamais le modifier à la main
@@ -59,10 +59,10 @@ Ne jamais commiter `.env`.
   La langue suit l'appareil, anglais par défaut. Les contenus des activités ne sont pas traduits.
 
 ## Où on en est
-2026-12-24 — M1 : 8/9 US. Reste au M1 : US-2.3 (identité visuelle, à cadrer avec Thomas).
+2026-12-25 — M1 : 8/9 US. Reste au M1 : US-2.3 (identité visuelle, à cadrer avec Thomas).
 US-5.2 et 5.4 livrées : en mode `real`, la roulette tire de vraies sorties de Que Faire à Paris, filtrées sur leurs vraies dates (règles : `src/data/schedule-rules.ts`). Le mode mock reste le défaut.
-Prochaine étape : US-5.5 avec Thomas (tâche planifiée qui écrit dans le dépôt). À vérifier sur téléphone : « Ce soir » en mode real. Démo minimale visée le 4 janvier 2027 (D12 : US-3.1 et 4.1). À trancher : sorties pour seniors, libellé « Lire l'article ». Thomas écrit aux 4 sites « à étudier » (D13).
-Blocages : dépôt encore privé, passage en public = action de Thomas (GitHub Pages, US-3.1 et 4.2).
+US-5.5 (collecte quotidienne) : fusionnée. Reste à voir une première « Collecte » réussie sur GitHub (Actions), puis passer l'US `done`. Démo minimale visée le 4 janvier 2027 (D12 : US-3.1 et 4.1). À vérifier sur téléphone : « Ce soir » en mode real. À trancher : sorties pour seniors, libellé « Lire l'article ». Thomas écrit aux 4 sites « à étudier » (D13).
+Dépôt public depuis le 2026-12-25 ; les anciennes PR sont dans une archive privée. Reste à activer GitHub Pages (US-3.1).
 
 ## Décisions
 Dans `docs/decisions.md` (lu à la demande). Les décisions produit vont dans le backlog.

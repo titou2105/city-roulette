@@ -1,0 +1,46 @@
+# Collecte quotidienne (US-5.5) : lit les sources actives de sources.json et commite le résultat sur main.
+# Si une source est en panne ou vide, la collecte échoue avant le commit : le dernier fichier valide reste.
+# À lancer à la main : onglet Actions > Collecte > Run workflow.
+name: Collecte
+
+on:
+  schedule:
+    # Heure UTC : 5 h 17 à Paris en hiver, 6 h 17 en été. GitHub est surchargé aux heures rondes.
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+# Jamais deux collectes en même temps.
+concurrency:
+  group: collect
+
+# Seul droit accordé : écrire dans ce dépôt, pour le commit. Aucun secret, aucun paquet npm installé.
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    # Lancée à la main depuis une autre branche, la collecte ne fait rien : elle n'écrit que sur main.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main # la dernière version, même si cette collecte a attendu la fin d'une autre
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm run collect
+      # Un push fait avec le jeton du workflow ne relance pas la CI : seul le fichier de données change.
+      - name: Commiter les nouvelles sorties
+        run: |
+          git add src/data/collected
+          if git diff --cached --quiet; then
+            echo "Rien de nouveau."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Met à jour les sorties collectées"
+          git push

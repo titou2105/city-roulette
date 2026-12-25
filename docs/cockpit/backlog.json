@@ -265,7 +265,8 @@
         "Un push sur main déclenche le déploiement sans action manuelle (GitHub Actions)."
       ],
       "size": "S",
-      "status": "todo"
+      "status": "todo",
+      "note": "Republier aussi après chaque collecte (US-5.5) : le commit de la collecte ne déclenche pas d'autre workflow (règle du GITHUB_TOKEN). Prévoir dans le workflow de déploiement un déclencheur workflow_run sur « Collecte », limité aux collectes réussies, et construire avec EXPO_PUBLIC_DATA_PROVIDER=real."
     },
     {
       "id": "US-4.1",
@@ -349,8 +350,8 @@
         "La démo publiée, si elle existe, tourne en EXPO_PUBLIC_DATA_PROVIDER=real et affiche les sorties de la dernière collecte."
       ],
       "size": "S",
-      "status": "todo",
-      "note": "Après l'US-5.2. Gratuit dans le quota GitHub Actions. Une source active d'un autre format (RSS d'un blog ayant donné son accord, D13) demandera son propre lecteur. Où écrire le fichier (commit, artefact, Pages) se choisit au plan. Attention : un push fait avec le GITHUB_TOKEN ne déclenche pas d'autre workflow, donc la collecte doit lancer elle-même la republication (US-3.2)."
+      "status": "in_progress",
+      "note": "Après l'US-5.2. Gratuit dans le quota GitHub Actions. Une source active d'un autre format (RSS d'un blog ayant donné son accord, D13) demandera son propre lecteur. Le fichier est commité sur main (raisons dans docs/decisions.md). La tâche planifiée ne s'active qu'à la fusion, faite par Thomas ; l'US passe done après un premier lancement réussi sur GitHub. Critère 4 : la démo n'existe pas encore (D12, US-3.1) ; la republication après collecte est notée dans l'US-3.2."
     },
     {
       "id": "US-5.6",

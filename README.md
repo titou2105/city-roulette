@@ -45,7 +45,9 @@ Run every check (types, lint, tests) with `npm run check`, or only the tests wit
 ### Real events
 
 Set `EXPO_PUBLIC_DATA_PROVIDER=real` in `.env` to draw from real upcoming events. They are read from
-a JSON file bundled with the app; refresh it with `npm run collect` (Node.js 22.18+, no API key).
+a JSON file bundled with the app; refresh it with `npm run collect` (Node.js 22.18+, no API key). A scheduled
+GitHub Actions workflow (`.github/workflows/collect.yml`) does it every morning; if a source is down or empty,
+the run fails and the last valid file is kept.
 
 ## Screenshots
 
