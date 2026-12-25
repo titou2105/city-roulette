@@ -4,7 +4,7 @@
     "name": "City Roulette",
     "tagline": "« Surprends-moi » : décider de sa sortie à Paris en 10 secondes, à partir de sources reconnues.",
     "repo": "titou2105/city-roulette",
-    "updatedAt": "2026-12-24"
+    "updatedAt": "2026-12-25"
   },
   "milestones": [
     {
@@ -19,7 +19,7 @@
       "title": "Démo en ligne",
       "goal": "URL publique + README portfolio.",
       "estimate": "~3 sessions",
-      "targetDate": "2026-12-01"
+      "targetDate": "2027-01-04"
     },
     {
       "id": "M3",
@@ -492,7 +492,7 @@
     },
     {
       "id": "D12",
-      "status": "open",
+      "status": "decided",
       "question": "La date de la démo (1er décembre, D5) est dépassée : quelle nouvelle cible, et avec quel périmètre ?",
       "options": [
         "Démo minimale au plus vite (US-3.1, 4.1), US-1.3 et US-2.3 après",
@@ -501,7 +501,9 @@
       "related": [
         "E3",
         "E4"
-      ]
+      ],
+      "date": "2026-12-25",
+      "decision": "Le 4 janvier 2027, avec la démo minimale : US-3.1 (démo publique) et US-4.1 (README). L'identité visuelle (US-2.3) vient après. Remplace la date de D5."
     },
     {
       "id": "D13",

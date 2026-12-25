@@ -61,7 +61,7 @@ Ne jamais commiter `.env`.
 ## Où on en est
 2026-12-24 — M1 : 8/9 US. Reste au M1 : US-2.3 (identité visuelle, à cadrer avec Thomas).
 US-5.2 et 5.4 livrées : en mode `real`, la roulette tire de vraies sorties de Que Faire à Paris, filtrées sur leurs vraies dates (règles : `src/data/schedule-rules.ts`). Le mode mock reste le défaut.
-Prochaine étape : US-5.5 avec Thomas (tâche planifiée qui écrit dans le dépôt). À vérifier sur téléphone : « Ce soir » en mode real. À trancher : D12 (démo), sorties pour seniors, libellé « Lire l'article ». Thomas écrit aux 4 sites « à étudier » (D13).
+Prochaine étape : US-5.5 avec Thomas (tâche planifiée qui écrit dans le dépôt). À vérifier sur téléphone : « Ce soir » en mode real. Démo minimale visée le 4 janvier 2027 (D12 : US-3.1 et 4.1). À trancher : sorties pour seniors, libellé « Lire l'article ». Thomas écrit aux 4 sites « à étudier » (D13).
 Blocages : dépôt encore privé, passage en public = action de Thomas (GitHub Pages, US-3.1 et 4.2).
 
 ## Décisions
@@ -74,7 +74,7 @@ Dans `docs/decisions.md` (lu à la demande). Les décisions produit vont dans le
   - [x] Interface bilingue EN/FR (i18n)
   - [x] Écran « Surprends-moi » : tirage au hasard + fiche courte + lien vers la source
   - [x] Filtre « quand » (ce soir / ce week-end)
-- [ ] Démo web sur GitHub Pages + README portfolio (cible : 1er décembre 2026)
+- [ ] Démo web sur GitHub Pages + README portfolio (cible : 4 janvier 2027)
 - [ ] Vraies données : `sources.json` + collecte automatique (GitHub Actions)
 - [ ] Mode liste filtrable
 - [ ] Mode swipe + likes (local, puis compte optionnel Supabase)

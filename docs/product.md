@@ -76,7 +76,7 @@ raconte le produit et montre le travail (produit + tech + IA).
 Comme la priorité est la **vitrine**, on **déploie tôt, sur les données mock** (jalon M2), avant de
 brancher les vraies données (jalon M3). Avantage : un lien à montrer très vite, et chaque amélioration
 ensuite est visible en ligne. Le détail des jalons (M1 roulette jouable, M2 démo en ligne le
-1er décembre 2026, M3 vraies données) et le plan B sont dans le cockpit.
+4 janvier 2027, M3 vraies données) et le plan B sont dans le cockpit.
 
 ### Rythme et estimation
 Petites sessions, le soir ou le week-end. Tailles : S = 1 session, M = 2, L = 3+.
