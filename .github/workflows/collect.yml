@@ -1,6 +1,7 @@
 # Collecte quotidienne (US-5.5) : lit les sources actives de sources.json et commite le résultat sur main.
 # Si une source est en panne ou vide, la collecte échoue avant le commit : le dernier fichier valide reste.
 # À lancer à la main : onglet Actions > Collecte > Run workflow.
+# demo.yml se déclenche sur ce nom : changer les deux ensemble.
 name: Collecte
 
 on:

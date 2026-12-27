@@ -21,8 +21,9 @@ Nothing to install: it runs in the browser, on a phone or a computer.
 - **Real events**: the demo draws from [Que Faire à Paris](https://opendata.paris.fr/explore/dataset/que-faire-a-paris-/), the City of Paris open data agenda.
 - **English and French**: the interface follows the device language. Event details stay in their original French.
 
-**Not there yet:** the visual identity is still to come, and the demo is republished by hand, so it can lag behind
-the latest events. Next come automatic deployment, then later a filterable list, a swipe mode and other cities.
+The demo redeploys itself after every change to `main` and every daily event collection, once all checks pass.
+
+**Not there yet:** the visual identity is still to come. Later: a filterable list, a swipe mode and other cities.
 
 ## Product approach
 

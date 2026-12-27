@@ -266,7 +266,7 @@
         "Un push sur main déclenche le déploiement sans action manuelle (GitHub Actions)."
       ],
       "size": "S",
-      "status": "todo",
+      "status": "in_progress",
       "note": "Republier aussi après chaque collecte (US-5.5) : le commit de la collecte ne déclenche pas d'autre workflow (règle du GITHUB_TOKEN). Prévoir dans le workflow de déploiement un déclencheur workflow_run sur « Collecte », limité aux collectes réussies, et construire avec EXPO_PUBLIC_DATA_PROVIDER=real."
     },
     {
@@ -294,7 +294,7 @@
       "size": "S",
       "status": "done",
       "doneAt": "2026-12-27",
-      "note": "Version minimale (lecture seule) créée le 2026-11-13 ; publiée le 2026-12-27 avec la démo (https://titou2105.github.io/city-roulette/cockpit/) et liée depuis le README. Elle se met à jour quand « Démo » est relancé."
+      "note": "Version minimale (lecture seule) créée le 2026-11-13 ; publiée le 2026-12-27 avec la démo (https://titou2105.github.io/city-roulette/cockpit/) et liée depuis le README. Elle se met à jour à chaque publication de la démo."
     },
     {
       "id": "US-5.1",

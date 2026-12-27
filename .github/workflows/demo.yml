@@ -1,13 +1,23 @@
-# Démo publique (US-3.1) : construit la version web et la publie sur https://titou2105.github.io/city-roulette/
-# À lancer à la main : onglet Actions > Démo > Run workflow. La publication automatique viendra avec l'US-3.2.
+# Démo publique (US-3.1, US-3.2) : vérifie, construit et publie la version web sur
+# https://titou2105.github.io/city-roulette/, à chaque push sur main et après chaque collecte réussie.
+# Reste possible à la main : onglet Actions > Démo > Run workflow.
 name: Démo
 
 on:
+  push:
+    branches: [main]
+  # Le commit de la collecte ne déclenche pas « push » (règle du jeton GitHub) : on suit donc la fin du workflow.
+  workflow_run:
+    workflows: [Collecte]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
-# Jamais deux publications en même temps ; on laisse finir celle en cours.
+# Jamais deux publications en même temps : on laisse finir celle en cours, et seule la dernière demande attend.
+# Une exécution qui ne publiera rien (collecte en échec, autre branche) a son propre groupe : sinon elle
+# prendrait la place d'une vraie publication en attente. Même condition que le « if » du job build.
 concurrency:
-  group: pages
+  group: ${{ github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') && 'pages' || format('ignored-{0}', github.run_id) }}
   cancel-in-progress: false
 
 permissions:
@@ -15,19 +25,21 @@ permissions:
 
 jobs:
   build:
-    # La démo montre toujours main, jamais une branche en cours de travail.
-    if: github.ref == 'refs/heads/main'
+    # La démo montre toujours main, jamais une branche en cours de travail, et ignore une collecte en échec.
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: main # la dernière version, collecte du jour comprise
+          ref: main # le dernier commit au moment du lancement, collecte du jour comprise
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
+      # Types, lint et tests, sur le commit et les données à publier : un échec ici arrête tout avant la publication.
+      - run: npm run check
       - name: Construire le site avec les vraies sorties
         run: npx expo export --platform web
         env:
