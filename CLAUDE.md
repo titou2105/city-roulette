@@ -60,8 +60,8 @@ Ne jamais commiter `.env`.
 
 ## Où on en est
 2026-12-27 — Démo minimale du 4 janvier prête (D12) : démo https://titou2105.github.io/city-roulette/ (US-3.1), README portfolio (US-4.1), cockpit sur `/cockpit/` (US-4.2).
-Prochaine : US-3.2 (déploiement automatique), qui clora aussi l'US-5.5 (critère 4). Puis US-2.3 (identité visuelle) : refaire ensuite les captures de `docs/screenshots/`.
-D'ici là, relancer « Démo » (onglet Actions) après une collecte ou une fusion : elle publie l'app et le cockpit. Le mode mock reste le défaut en local.
+US-3.2 : « Démo » se lance seule à chaque push sur `main` et après chaque collecte réussie (à la main : onglet Actions). Reste à le constater sur GitHub après la fusion, puis à clore les US-3.2 et 5.5.
+Prochaine : US-2.3 (identité visuelle) : refaire ensuite les captures de `docs/screenshots/`. Le mode mock reste le défaut en local.
 À vérifier par Thomas : la démo sur un vrai téléphone, dont « Ce soir ». À trancher : sorties pour seniors, libellé « Lire l'article ». Thomas écrit aux 4 sites « à étudier » (D13).
 
 ## Décisions
