@@ -255,7 +255,7 @@
       "size": "M",
       "status": "done",
       "doneAt": "2026-12-27",
-      "note": "GitHub Pages : dépôt public (action de Thomas), export statique (\"output\": \"static\"), sous-chemin /city-roulette/. En ligne : https://titou2105.github.io/city-roulette/ (workflow « Démo », lancé à la main jusqu'à l'US-3.2)."
+      "note": "GitHub Pages : dépôt public (action de Thomas), export statique (\"output\": \"static\"), sous-chemin /city-roulette/. En ligne : https://titou2105.github.io/city-roulette/ (workflow « Démo », lancé à la main jusqu'à l'US-3.2). Testée dans un navigateur en 375x812 et 1280x800 ; essai sur un vrai téléphone restant."
     },
     {
       "id": "US-3.2",
