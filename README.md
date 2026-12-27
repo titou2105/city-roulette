@@ -16,8 +16,8 @@ Nothing to install: it runs in the browser, on a phone or a computer.
 
 ## What it does today
 
-- **One tap, one idea**: a random draw that never repeats an outing until you have seen them all.
-- **Tonight / This weekend / Anytime**: the filter follows the real dates and opening times of each event.
+- **One tap, one idea**: a random draw that never repeats an outing in a session until you have seen them all.
+- **Tonight / This weekend / Anytime**: the filter follows the real dates of each event, and its times when the source gives them.
 - **Real events**: the demo draws from [Que Faire à Paris](https://opendata.paris.fr/explore/dataset/que-faire-a-paris-/), the City of Paris open data agenda.
 - **English and French**: the interface follows the device language. Event details stay in their original French.
 
@@ -62,6 +62,7 @@ To run it on your phone, use `npx expo start` and scan the QR code with [Expo Go
 | `npm run collect` | Downloads the latest events from the City of Paris (no API key) |
 
 To see real events, set `EXPO_PUBLIC_DATA_PROVIDER=real` in `.env` and restart the app.
+Mock outings are fictional, including the source names on their cards: none of those sites is a partner.
 
 ## Content policy
 
