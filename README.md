@@ -1,61 +1,77 @@
 # City Roulette 🎲
 
-**Don't know what to do tonight? Spin the wheel.**
+**Don't know what to do in Paris tonight? Let chance decide.**
 
-City Roulette is a mobile app for Parisians (25–35) who want a quick idea for an outing.
-Tap **"Surprise me"** and get one random activity picked from trusted local sources,
-with a short summary and a link to the original article.
+Ideas for going out are everywhere, and that is the problem: you scroll, you hesitate, you stay home.
+City Roulette is a mobile-first app for Parisians (25–35) that replaces the scrolling with one button.
+Tap **"Surprise me"**, get one real outing with a short summary and a link to its source. Not tempted? Try another.
 
-> Status: early development — the MVP (the roulette) is being built. Data is mocked by default.
+### ▶️ [Try the live demo](https://titou2105.github.io/city-roulette/)
 
-## Features
+Nothing to install: it runs in the browser, on a phone or a computer.
 
-- **Roulette (MVP)** — one tap, one random outing idea, with a "when" filter (tonight / this weekend).
-- *Planned:* filterable list, Tinder-style swipe with favorites, more cities.
+| Pick a moment | Get one idea | In French too |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/home-en.png" width="240" alt="Home screen: Tonight, This weekend or Anytime, and a Surprise me button"> | <img src="docs/screenshots/activity-en.png" width="240" alt="An exhibition drawn for this weekend, with its venue, category, price and source"> | <img src="docs/screenshots/activity-fr.png" width="240" alt="The same screen in French, with an exhibition drawn for tonight"> |
 
-## Content policy
+## What it does today
 
-City Roulette does **not** copy blog content. Each activity shows only a title, a short
-summary and a link to the source article, credited by name. Data will come from official
-feeds and open data, in line with each site's terms of use: every source reviewed so far, and why
-it is allowed or not, is listed in [`sources.json`](sources.json).
+- **One tap, one idea**: a random draw that never repeats an outing until you have seen them all.
+- **Tonight / This weekend / Anytime**: the filter follows the real dates and opening times of each event.
+- **Real events**: the demo draws from [Que Faire à Paris](https://opendata.paris.fr/explore/dataset/que-faire-a-paris-/), the City of Paris open data agenda.
+- **English and French**: the interface follows the device language. Event details stay in their original French.
+
+**Not there yet:** the visual identity is still to come, and the demo is republished by hand, so it can lag behind
+the latest events. Next come automatic deployment, then later a filterable list, a swipe mode and other cities.
+
+## Product approach
+
+This side project is run like a product: a vision first, then a backlog of user stories with acceptance criteria.
+Both documents are in French.
+
+- 🧭 [Product vision](docs/product.md): the problem, the audience, the scope and what is deliberately left out.
+- 📋 [Product cockpit](https://titou2105.github.io/city-roulette/cockpit/): milestones, user stories, decisions and risks on one page.
 
 ## Tech stack
 
-- [Expo](https://expo.dev) (SDK 58) + [Expo Router](https://docs.expo.dev/router/introduction/)
-- TypeScript
-- Mock data by default; real events from the City of Paris open data (switch via `EXPO_PUBLIC_DATA_PROVIDER`)
+- [Expo](https://expo.dev) (SDK 58), React Native and [Expo Router](https://docs.expo.dev/router/introduction/): one codebase for iOS, Android and the web
+- TypeScript, with Jest and React Native Testing Library
+- GitHub Actions for the checks, the daily event collection and the demo deployment to GitHub Pages
+
+Screens only know one `ActivityProvider` interface. An environment variable selects the data behind it: made-up
+activities (`mock`) or real events (`real`). There is no server and no API key.
 
 ## Run locally
 
-Requirements: Node.js (LTS) and the [Expo Go](https://expo.dev/go) app on your phone.
+You need [Node.js](https://nodejs.org) 24, the version used in CI.
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/titou2105/city-roulette.git
 cd city-roulette
 npm install
-npm run setup   # creates .env in mock mode (never overwrites an existing one)
-npx expo start
+npm run setup   # creates .env with mock data (never overwrites an existing one)
+npm run web     # opens the app in your browser
 ```
 
-Scan the QR code with Expo Go, or press `w` to open it in your browser.
+To run it on your phone, use `npx expo start` and scan the QR code with [Expo Go](https://expo.dev/go).
 
-Run every check (types, lint, tests) with `npm run check`, or only the tests with `npm test`.
+| Command | What it does |
+| --- | --- |
+| `npm run check` | Types, lint and tests |
+| `npm test` | Tests only |
+| `npm run collect` | Downloads the latest events from the City of Paris (no API key) |
 
-### Real events
+To see real events, set `EXPO_PUBLIC_DATA_PROVIDER=real` in `.env` and restart the app.
 
-Set `EXPO_PUBLIC_DATA_PROVIDER=real` in `.env` to draw from real upcoming events. They are read from
-a JSON file bundled with the app; refresh it with `npm run collect` (Node.js 22.18+, no API key). A scheduled
-GitHub Actions workflow (`.github/workflows/collect.yml`) does it every morning; if a source is down or empty,
-the run fails and the last valid file is kept.
+## Content policy
 
-## Screenshots
-
-_Coming soon._
+City Roulette never copies articles. An outing shows facts, a short summary written by the app, the name of its source
+and a link to it. A source is used only if its terms allow it: today that is Que Faire à Paris alone. Every source
+reviewed so far, and why it is accepted or not, is listed in [`sources.json`](sources.json) (in French).
 
 ## License
 
-Code: MIT — see [LICENSE](LICENSE).
+Code: MIT, see [LICENSE](LICENSE).
 
 Event data: `src/data/collected/que-faire-a-paris.json` is adapted from
 [Que Faire à Paris](https://opendata.paris.fr/explore/dataset/que-faire-a-paris-/) (Ville de Paris) and made available
