@@ -59,9 +59,9 @@ Ne jamais commiter `.env`.
   La langue suit l'appareil, anglais par défaut. Les contenus des activités ne sont pas traduits.
 
 ## Où on en est
-2026-12-27 — Démo en ligne : https://titou2105.github.io/city-roulette/ (US-3.1 faite). M1 : 8/9 US (reste US-2.3, identité visuelle, après la démo : D12).
-Prochaine : US-4.1 (README portfolio), pour tenir la démo minimale du 4 janvier 2027.
-La démo ne se met pas à jour seule : relancer « Démo » (onglet Actions) après une collecte ou une fusion, jusqu'à l'US-3.2, qui clora aussi l'US-5.5 (critère 4). Le mode mock reste le défaut en local.
+2026-12-27 — Démo minimale du 4 janvier prête (D12) : démo https://titou2105.github.io/city-roulette/ (US-3.1), README portfolio (US-4.1), cockpit sur `/cockpit/` (US-4.2).
+Prochaine : US-3.2 (déploiement automatique), qui clora aussi l'US-5.5 (critère 4). Puis US-2.3 (identité visuelle) : refaire ensuite les captures de `docs/screenshots/`.
+D'ici là, relancer « Démo » (onglet Actions) après une collecte ou une fusion : elle publie l'app et le cockpit. Le mode mock reste le défaut en local.
 À vérifier par Thomas : la démo sur un vrai téléphone, dont « Ce soir ». À trancher : sorties pour seniors, libellé « Lire l'article ». Thomas écrit aux 4 sites « à étudier » (D13).
 
 ## Décisions
@@ -74,9 +74,9 @@ Dans `docs/decisions.md` (lu à la demande). Les décisions produit vont dans le
   - [x] Interface bilingue EN/FR (i18n)
   - [x] Écran « Surprends-moi » : tirage au hasard + fiche courte + lien vers la source
   - [x] Filtre « quand » (ce soir / ce week-end)
-- [ ] Démo web + README portfolio (cible : 4 janvier 2027)
+- [x] Démo web + README portfolio (cible : 4 janvier 2027)
   - [x] Démo web sur GitHub Pages
-  - [ ] README portfolio
+  - [x] README portfolio
 - [ ] Vraies données : `sources.json` + collecte automatique (GitHub Actions)
 - [ ] Mode liste filtrable
 - [ ] Mode swipe + likes (local, puis compte optionnel Supabase)

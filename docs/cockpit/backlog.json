@@ -279,7 +279,9 @@
         "Un lien vers la vision produit et le cockpit."
       ],
       "size": "M",
-      "status": "in_progress"
+      "status": "done",
+      "doneAt": "2026-12-27",
+      "note": "Captures prises sur la démo en ligne, dans docs/screenshots/ : à refaire après l'US-2.3 (identité visuelle)."
     },
     {
       "id": "US-4.2",
@@ -290,8 +292,9 @@
         "Le cockpit HTML est accessible depuis le README."
       ],
       "size": "S",
-      "status": "in_progress",
-      "note": "Version minimale (lecture seule) créée le 2026-11-13 ; reste à la publier et à la lier depuis le README."
+      "status": "done",
+      "doneAt": "2026-12-27",
+      "note": "Version minimale (lecture seule) créée le 2026-11-13 ; publiée le 2026-12-27 avec la démo (https://titou2105.github.io/city-roulette/cockpit/) et liée depuis le README. Elle se met à jour quand « Démo » est relancé."
     },
     {
       "id": "US-5.1",
