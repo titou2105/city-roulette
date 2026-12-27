@@ -34,6 +34,8 @@ jobs:
           EXPO_PUBLIC_DATA_PROVIDER: real
       # GitHub Pages sert 404.html pour toute adresse inconnue ; Expo nomme cette page autrement.
       - run: cp dist/+not-found.html dist/404.html
+      # Le cockpit produit (vision, backlog) est une page autonome : on la publie à côté, sur /city-roulette/cockpit/.
+      - run: mkdir -p dist/cockpit && cp docs/cockpit/index.html dist/cockpit/index.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
