@@ -4,7 +4,7 @@
     "name": "City Roulette",
     "tagline": "« Surprends-moi » : décider de sa sortie à Paris en 10 secondes, à partir de sources reconnues.",
     "repo": "titou2105/city-roulette",
-    "updatedAt": "2026-12-25"
+    "updatedAt": "2026-12-27"
   },
   "milestones": [
     {
@@ -253,7 +253,7 @@
         "La démo fonctionne sur mobile (navigateur) et sur ordinateur."
       ],
       "size": "M",
-      "status": "todo",
+      "status": "in_progress",
       "note": "GitHub Pages : dépôt public (action de Thomas), export statique (\"output\": \"static\"), sous-chemin /city-roulette/. Plan B : Vercel."
     },
     {
@@ -351,7 +351,7 @@
       ],
       "size": "S",
       "status": "in_progress",
-      "note": "Après l'US-5.2. Gratuit dans le quota GitHub Actions. Une source active d'un autre format (RSS d'un blog ayant donné son accord, D13) demandera son propre lecteur. Le fichier est commité sur main (raisons dans docs/decisions.md). La tâche planifiée ne s'active qu'à la fusion, faite par Thomas ; l'US passe done après un premier lancement réussi sur GitHub. Critère 4 : la démo n'existe pas encore (D12, US-3.1) ; la republication après collecte est notée dans l'US-3.2."
+      "note": "Après l'US-5.2. Gratuit dans le quota GitHub Actions. Une source active d'un autre format (RSS d'un blog ayant donné son accord, D13) demandera son propre lecteur. Le fichier est commité sur main (raisons dans docs/decisions.md). La tâche planifiée ne s'active qu'à la fusion, faite par Thomas ; l'US passe done après un premier lancement réussi sur GitHub. Collecte planifiée réussie les 25 et 26 décembre 2026. Reste : un lancement à la main (critère 3), et le critère 4, qui ne tient dans la durée qu'avec la republication après collecte : à clore avec l'US-3.2."
     },
     {
       "id": "US-5.6",

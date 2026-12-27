@@ -1,0 +1,54 @@
+# Démo publique (US-3.1) : construit la version web et la publie sur https://titou2105.github.io/city-roulette/
+# À lancer à la main : onglet Actions > Démo > Run workflow. La publication automatique viendra avec l'US-3.2.
+name: Démo
+
+on:
+  workflow_dispatch:
+
+# Jamais deux publications en même temps ; on laisse finir celle en cours.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # La démo montre toujours main, jamais une branche en cours de travail.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main # la dernière version, collecte du jour comprise
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Construire le site avec les vraies sorties
+        run: npx expo export --platform web
+        env:
+          EXPO_PUBLIC_DATA_PROVIDER: real
+      # GitHub Pages sert 404.html pour toute adresse inconnue ; Expo nomme cette page autrement.
+      - run: cp dist/+not-found.html dist/404.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Droits demandés par GitHub Pages, limités à cette étape.
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment

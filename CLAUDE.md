@@ -59,10 +59,10 @@ Ne jamais commiter `.env`.
   La langue suit l'appareil, anglais par défaut. Les contenus des activités ne sont pas traduits.
 
 ## Où on en est
-2026-12-25 — M1 : 8/9 US. Reste au M1 : US-2.3 (identité visuelle, à cadrer avec Thomas).
-US-5.2 et 5.4 livrées : en mode `real`, la roulette tire de vraies sorties de Que Faire à Paris, filtrées sur leurs vraies dates (règles : `src/data/schedule-rules.ts`). Le mode mock reste le défaut.
-US-5.5 (collecte quotidienne) : fusionnée. Reste à voir une première « Collecte » réussie sur GitHub (Actions), puis passer l'US `done`. Démo minimale visée le 4 janvier 2027 (D12 : US-3.1 et 4.1). À vérifier sur téléphone : « Ce soir » en mode real. À trancher : sorties pour seniors, libellé « Lire l'article ». Thomas écrit aux 4 sites « à étudier » (D13).
-Dépôt public depuis le 2026-12-25 ; les anciennes PR sont dans une archive privée. Reste à activer GitHub Pages (US-3.1).
+2026-12-27 — M1 : 8/9 US (reste US-2.3, identité visuelle, après la démo : D12). Démo minimale visée le 4 janvier 2027 (US-3.1 puis 4.1).
+US-3.1 en cours, plan validé par Thomas (publication comprise) : export statique et workflow « Démo » prêts sur `main`. Reste : activer GitHub Pages (source : GitHub Actions), lancer « Collecte » puis « Démo » à la main, tester https://titou2105.github.io/city-roulette/ (mobile, ordinateur, FR/EN, adresse inconnue), puis passer l'US `done` dans une 2e PR.
+US-5.5 : collecte planifiée réussie les 25 et 26 décembre ; à clore avec l'US-3.2 (critère 4). Le mode mock reste le défaut en local.
+À vérifier sur téléphone : « Ce soir » en mode real. À trancher : sorties pour seniors, libellé « Lire l'article ». Thomas écrit aux 4 sites « à étudier » (D13).
 
 ## Décisions
 Dans `docs/decisions.md` (lu à la demande). Les décisions produit vont dans le backlog.
