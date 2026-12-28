@@ -4,7 +4,7 @@
     "name": "City Roulette",
     "tagline": "« Surprends-moi » : décider de sa sortie à Paris en 10 secondes, à partir de sources reconnues.",
     "repo": "titou2105/city-roulette",
-    "updatedAt": "2026-12-27"
+    "updatedAt": "2026-12-28"
   },
   "milestones": [
     {
@@ -266,8 +266,9 @@
         "Un push sur main déclenche le déploiement sans action manuelle (GitHub Actions)."
       ],
       "size": "S",
-      "status": "in_progress",
-      "note": "Republier aussi après chaque collecte (US-5.5) : le commit de la collecte ne déclenche pas d'autre workflow (règle du GITHUB_TOKEN). Prévoir dans le workflow de déploiement un déclencheur workflow_run sur « Collecte », limité aux collectes réussies, et construire avec EXPO_PUBLIC_DATA_PROVIDER=real."
+      "status": "done",
+      "doneAt": "2026-12-28",
+      "note": "« Démo » se lance à chaque push sur main et après chaque collecte réussie, et ne publie que si npm run check passe. Prouvé sur GitHub : la fusion du 27 décembre a publié seule (exécution 52139694754) ; la collecte du 28 décembre aussi, avec son propre commit (52291766205)."
     },
     {
       "id": "US-4.1",
@@ -354,8 +355,9 @@
         "La démo publiée, si elle existe, tourne en EXPO_PUBLIC_DATA_PROVIDER=real et affiche les sorties de la dernière collecte."
       ],
       "size": "S",
-      "status": "in_progress",
-      "note": "Après l'US-5.2. Gratuit dans le quota GitHub Actions. Une source active d'un autre format (RSS d'un blog ayant donné son accord, D13) demandera son propre lecteur. Le fichier est commité sur main (raisons dans docs/decisions.md). La tâche planifiée ne s'active qu'à la fusion, faite par Thomas ; l'US passe done après un premier lancement réussi sur GitHub. Collecte planifiée réussie les 25 et 26 décembre 2026. Lancement à la main réussi le 27 décembre (critère 3). Reste le critère 4 : vrai à la première publication, il ne tient dans la durée qu'avec la republication après collecte : à clore avec l'US-3.2."
+      "status": "done",
+      "doneAt": "2026-12-28",
+      "note": "Après l'US-5.2. Gratuit dans le quota GitHub Actions. Une source active d'un autre format (RSS d'un blog ayant donné son accord, D13) demandera son propre lecteur. Le fichier est commité sur main (raisons dans docs/decisions.md). La tâche planifiée ne s'active qu'à la fusion, faite par Thomas ; l'US passe done après un premier lancement réussi sur GitHub. Collecte planifiée réussie les 25 et 26 décembre 2026. Lancement à la main réussi le 27 décembre (critère 3). Critère 4 rempli le 28 décembre avec l'US-3.2 : la page en ligne contient exactement les 2570 sorties de la collecte du jour."
     },
     {
       "id": "US-5.6",
