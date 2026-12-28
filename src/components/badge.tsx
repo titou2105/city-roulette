@@ -1,8 +1,8 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
+import { radius, space } from '@/theme/layout';
 
 type BadgeProps = {
   label: string;
@@ -12,8 +12,13 @@ type BadgeProps = {
 
 // Pastille arrondie pour une info courte (catégorie, prix…), lisible d'un coup d'œil.
 export function Badge({ label, icon }: BadgeProps) {
+  const theme = useTheme();
   return (
-    <ThemedView type="backgroundSelected" style={styles.badge}>
+    <View
+      style={[
+        styles.badge,
+        { backgroundColor: theme.colors.surface2, borderColor: theme.colors.border },
+      ]}>
       {/* L'emoji est décoratif : le lecteur d'écran ne lit que le libellé.
           Il a son propre texte, car un texte imbriqué ne peut pas être masqué sur mobile. */}
       {icon ? (
@@ -24,17 +29,18 @@ export function Badge({ label, icon }: BadgeProps) {
       <ThemedText type="small" style={styles.label}>
         {label}
       </ThemedText>
-    </ThemedView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   badge: {
     flexDirection: 'row',
-    gap: Spacing.one,
-    paddingVertical: Spacing.one,
-    paddingHorizontal: Spacing.three,
-    borderRadius: Spacing.three,
+    gap: space[1],
+    paddingVertical: space[1],
+    paddingHorizontal: space[3],
+    borderWidth: 1,
+    borderRadius: radius.full,
   },
   // Un libellé long passe à la ligne au lieu de dépasser.
   label: {

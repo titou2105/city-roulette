@@ -20,6 +20,7 @@ avec une fiche courte et un lien vers l'article source.
 - Vérifier les types : `npm run typecheck`
 - Linter : `npm run lint`
 - Mettre à jour les vraies sorties : `npm run collect` (réseau, sans clé ; fait chaque matin par `.github/workflows/collect.yml`, qui commite sur `main` ; en local, pour tester seulement : ne pas commiter le résultat)
+- Redessiner les icônes après un changement d'accent : `npm run icons`
 - Ajouter un paquet : `npx expo install <paquet>` (jamais `npm install` direct)
 - Régénérer le cockpit (après chaque modif de `backlog.json` ou `product.md`) :
   `node ~/projets/harnais/global/skills/cockpit/build.mjs` (`--check` pour vérifier sans générer)
@@ -28,7 +29,7 @@ avec une fiche courte et un lien vers l'article source.
 ## Structure
 - `src/app/` — écrans et routes (Expo Router : chaque fichier = un écran)
 - `src/components/` — composants réutilisables
-- `src/constants/`, `src/hooks/` — thème, hooks
+- `src/theme/` — design system : `theme.ts` **généré** (voir `docs/design.md`), mesures, polices, effets ; `src/hooks/` — hooks
 - `src/i18n/` — traductions (`en.ts` = référence, `fr.ts`) et hook `useTranslation`
 - `src/__tests__/` — tests Jest (jamais dans `src/app/` : chaque fichier y devient un écran)
 - `sources.json` — sources étudiées : flux, CGU, statut (`active`, `to-review` = à étudier, `rejected` = refusée), raison.

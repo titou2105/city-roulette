@@ -1,13 +1,11 @@
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
 import type { ActivityMoment } from '@/data';
 import { useTheme } from '@/hooks/use-theme';
 import { useTranslation, type TranslationKey } from '@/i18n';
-
-// Hauteur minimale confortable au doigt (recommandation Apple et Google).
-const MIN_TOUCH_HEIGHT = 44;
+import { focusRing, glowShadow } from '@/theme/effects';
+import { radius, space, touchTarget } from '@/theme/layout';
 
 // « undefined » = peu importe : aucun filtre.
 const OPTIONS: { value: ActivityMoment | undefined; labelKey: TranslationKey }[] = [
@@ -55,7 +53,10 @@ export function MomentFilter({ value, onChange }: MomentFilterProps) {
     <View
       role="radiogroup"
       aria-label={t('moment.label')}
-      style={styles.group}
+      style={[
+        styles.group,
+        { backgroundColor: theme.glass.surface, borderColor: theme.glass.border },
+      ]}
       {...groupKeyboardProps}>
       {OPTIONS.map((option) => {
         const isSelected = option.value === value;
@@ -68,11 +69,13 @@ export function MomentFilter({ value, onChange }: MomentFilterProps) {
             onPress={() => onChange(option.value)}
             style={[
               styles.option,
-              { backgroundColor: isSelected ? theme.text : theme.backgroundElement },
+              focusRing(theme),
+              isSelected && {
+                backgroundColor: theme.colors.accent,
+                boxShadow: glowShadow(theme),
+              },
             ]}>
-            <ThemedText
-              type="smallBold"
-              style={{ color: isSelected ? theme.background : theme.text }}>
+            <ThemedText type="smallBold" themeColor={isSelected ? 'accentForeground' : 'text'}>
               {t(option.labelKey)}
             </ThemedText>
           </Pressable>
@@ -87,12 +90,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'center',
-    gap: Spacing.two,
+    gap: space[1],
+    padding: space[1],
+    borderWidth: 1,
+    borderRadius: radius.md,
   },
   option: {
-    minHeight: MIN_TOUCH_HEIGHT,
+    minHeight: touchTarget,
     justifyContent: 'center',
-    paddingHorizontal: Spacing.three,
-    borderRadius: Spacing.four,
+    paddingHorizontal: space[3],
+    borderRadius: radius.sm,
   },
 });

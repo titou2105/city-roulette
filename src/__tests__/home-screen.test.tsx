@@ -9,8 +9,6 @@ import { mockActivities } from '@/mocks/activities';
 
 // Langue fixée : le test ne doit pas dépendre de celle de l'ordinateur.
 jest.mock('expo-localization', () => ({ getLocales: () => [{ languageCode: 'en' }] }));
-// Jest ne lit pas le CSS, qui ne sert qu'au web : on le remplace par un module vide.
-jest.mock('@/global.css', () => ({}));
 
 const [activity] = mockActivities;
 

@@ -240,7 +240,7 @@
         "L'écran fonctionne en thème clair et sombre."
       ],
       "size": "M",
-      "status": "todo",
+      "status": "in_progress",
       "note": "Plan B : reportable après la démo si on glisse avant le 1er décembre."
     },
     {
@@ -522,6 +522,19 @@
       ],
       "date": "2026-12-24",
       "decision": "Les deux : démarrer avec Que Faire à Paris (open data de la Ville) et demander en parallèle leur accord à Paris Secret, Sortir à Paris, Le Bonbon et Vivre Paris. La promesse parle de « sources reconnues » plutôt que de « blogs reconnus »."
+    },
+    {
+      "id": "D14",
+      "status": "open",
+      "question": "L'identité posée par l'US-2.3 (accent rose, icône en dé penché) te convient-elle ?",
+      "options": [
+        "Garder le rose et le dé",
+        "Changer d'accent (violet, indigo, teal, bleu, orange ou sur mesure) : une ligne dans docs/design.md, puis build.mjs et npm run icons",
+        "Changer aussi l'icône"
+      ],
+      "related": [
+        "US-2.3"
+      ]
     }
   ],
   "risks": [

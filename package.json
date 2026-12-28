@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
+    "@expo-google-fonts/plus-jakarta-sans": "^0.4.2",
     "@expo/ui": "~58.0.28",
     "expo": "~58.0.24",
     "expo-constants": "~58.0.16",
@@ -51,6 +52,7 @@
     "test": "jest",
     "check": "npm run typecheck && npm run lint && npm test",
     "collect": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/collect-activities.ts",
+    "icons": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-icons.ts",
     "setup": "node scripts/setup.mjs"
   },
   "private": true,
