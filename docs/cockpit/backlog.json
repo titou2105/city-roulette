@@ -268,7 +268,7 @@
       "size": "S",
       "status": "done",
       "doneAt": "2026-12-28",
-      "note": "« Démo » se lance à chaque push sur main et après chaque collecte réussie, et ne publie que si npm run check passe. Prouvé sur GitHub : la fusion du 27 décembre a publié seule (exécution 52139694754) ; la collecte du 28 décembre aussi, avec son propre commit (52291766205)."
+      "note": "« Démo » se lance à chaque push sur main et après chaque collecte réussie, et ne publie que si npm run check passe. Prouvé sur GitHub : la fusion du 27 décembre a publié seule (exécution 52139694754) ; la collecte du 28 décembre, lancée à la main, a été suivie d'une publication de son propre commit (52291766205)."
     },
     {
       "id": "US-4.1",
