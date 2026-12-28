@@ -60,10 +60,10 @@ Ne jamais commiter `.env`.
   La langue suit l'appareil, anglais par défaut. Les contenus des activités ne sont pas traduits.
 
 ## Où on en est
-2026-12-28 — Démo minimale du 4 janvier prête (D12) : démo https://titou2105.github.io/city-roulette/ (US-3.1), README portfolio (US-4.1), cockpit sur `/cockpit/` (US-4.2).
-US-3.2 et 5.5 closes : « Démo » publie seule à chaque push sur `main` et après chaque collecte réussie (à la main : onglet Actions).
-Prochaine : US-2.3 (identité visuelle) : refaire ensuite les captures de `docs/screenshots/`. Le mode mock reste le défaut en local.
-À vérifier par Thomas : la démo sur un vrai téléphone, dont « Ce soir ». À trancher : sorties pour seniors, libellé « Lire l'article ». Thomas écrit aux 4 sites « à étudier » (D13).
+2026-12-28 — US-2.3 (identité visuelle) construite sur la branche `us-2.3-identite-visuelle`, pas encore fusionnée : thème rose, police, icône en dé, clair et sombre vus à 375 px sur l'export web (données mock).
+Reste pour la livrer : refaire les captures de `docs/screenshots/` (export avec `EXPO_PUBLIC_DATA_PROVIDER=real`), `npm run check`, US `done`, agent `relecteur`, PR, CI verte, fusion. Le serveur de dev a manqué de mémoire le 28/12 : passer par `npx expo export`.
+La démo en ligne (https://titou2105.github.io/city-roulette/) montre encore l'ancien écran ; elle se republie à chaque push sur `main`.
+À vérifier par Thomas : la démo sur un vrai téléphone, dont « Ce soir ». À trancher : D14 (accent et icône), sorties pour seniors, libellé « Lire l'article ». Thomas écrit aux 4 sites « à étudier » (D13).
 
 ## Décisions
 Dans `docs/decisions.md` (lu à la demande). Les décisions produit vont dans le backlog.
