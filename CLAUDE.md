@@ -59,8 +59,8 @@ Ne jamais commiter `.env`.
   La langue suit l'appareil, anglais par défaut. Les contenus des activités ne sont pas traduits.
 
 ## Où on en est
-2026-12-27 — Démo minimale du 4 janvier prête (D12) : démo https://titou2105.github.io/city-roulette/ (US-3.1), README portfolio (US-4.1), cockpit sur `/cockpit/` (US-4.2).
-US-3.2 : « Démo » se lance seule à chaque push sur `main` et après chaque collecte réussie (à la main : onglet Actions). Reste à le constater sur GitHub après la fusion, puis à clore les US-3.2 et 5.5.
+2026-12-28 — Démo minimale du 4 janvier prête (D12) : démo https://titou2105.github.io/city-roulette/ (US-3.1), README portfolio (US-4.1), cockpit sur `/cockpit/` (US-4.2).
+US-3.2 et 5.5 closes : « Démo » publie seule à chaque push sur `main` et après chaque collecte réussie (à la main : onglet Actions).
 Prochaine : US-2.3 (identité visuelle) : refaire ensuite les captures de `docs/screenshots/`. Le mode mock reste le défaut en local.
 À vérifier par Thomas : la démo sur un vrai téléphone, dont « Ce soir ». À trancher : sorties pour seniors, libellé « Lire l'article ». Thomas écrit aux 4 sites « à étudier » (D13).
 
@@ -77,7 +77,7 @@ Dans `docs/decisions.md` (lu à la demande). Les décisions produit vont dans le
 - [x] Démo web + README portfolio (cible : 4 janvier 2027)
   - [x] Démo web sur GitHub Pages
   - [x] README portfolio
-- [ ] Vraies données : `sources.json` + collecte automatique (GitHub Actions)
+- [x] Vraies données : `sources.json` + collecte automatique (GitHub Actions)
 - [ ] Mode liste filtrable
 - [ ] Mode swipe + likes (local, puis compte optionnel Supabase)
 - [ ] Résumés et personnalisation par LLM
