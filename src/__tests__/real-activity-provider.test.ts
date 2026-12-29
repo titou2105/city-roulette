@@ -47,19 +47,24 @@ test('falls back to the bundled copy when offline', async () => {
   await expectBundledCopy(realActivityProvider.getActivities());
 });
 
-test('falls back to the bundled copy when the server stays silent', async () => {
+test.each([
+  ['the server stays silent', false],
+  ['the download is too slow', true],
+])('falls back to the bundled copy when %s', async (_name, hasHeaders) => {
   // Le vrai AbortSignal.timeout échappe aux faux minuteurs : on le refait avec setTimeout.
   jest.spyOn(AbortSignal, 'timeout').mockImplementation((ms) => {
     const controller = new AbortController();
     setTimeout(() => controller.abort(), ms);
     return controller.signal;
   });
-  fetchMock.mockImplementation(
-    (_url, init) =>
-      new Promise((_resolve, reject) => {
-        init?.signal?.addEventListener('abort', () => reject(new Error('Aborted')));
-      }),
-  );
+  fetchMock.mockImplementation((_url, init) => {
+    const untilAborted = new Promise<never>((_resolve, reject) => {
+      init?.signal?.addEventListener('abort', () => reject(new Error('Aborted')));
+    });
+    // Trop lent : la réponse commence, mais son contenu n'arrive jamais en entier.
+    const slowResponse = { ok: true, status: 200, json: () => untilAborted } as unknown as Response;
+    return hasHeaders ? Promise.resolve(slowResponse) : untilAborted;
+  });
   let isSettled = false;
   const result = realActivityProvider.getActivities().finally(() => {
     isSettled = true;
