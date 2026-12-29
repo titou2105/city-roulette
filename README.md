@@ -23,7 +23,7 @@ Nothing to install: it runs in the browser, on a phone or a computer.
 
 The demo redeploys itself after every change to `main` and every daily event collection, once all checks pass.
 
-**Not there yet:** the visual identity is still to come. Later: a filterable list, a swipe mode and other cities.
+**Not there yet:** a filterable list, a swipe mode and other cities.
 
 ## Product approach
 

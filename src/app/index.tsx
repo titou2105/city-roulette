@@ -1,14 +1,12 @@
 import type { ExternalPathString } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Badge } from '@/components/badge';
 import { ExternalLink } from '@/components/external-link';
 import { MomentFilter } from '@/components/moment-filter';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { MaxContentWidth, Spacing } from '@/constants/theme';
 import {
   activityProvider,
   dataLicenseUrl,
@@ -20,6 +18,8 @@ import type { ActivityCategory, ActivityMoment, PriceLevel } from '@/data/types'
 import { useIosAnnouncement } from '@/hooks/use-ios-announcement';
 import { useTheme } from '@/hooks/use-theme';
 import { useTranslation, type TranslationKey } from '@/i18n';
+import { focusRing, glowShadow, haloBackground } from '@/theme/effects';
+import { gap, maxContentWidth, radius, space, touchTarget } from '@/theme/layout';
 
 // Écran « Surprends-moi » (US-1.1) : un bouton tire une sortie au hasard.
 // « Relancer » (US-1.2) : pas de répétition avant d'avoir tout vu.
@@ -99,13 +99,19 @@ export default function HomeScreen() {
   }
 
   return (
-    <ThemedView style={styles.container}>
+    <View style={[styles.container, haloBackground(theme)]}>
       <SafeAreaView style={styles.safeArea}>
         {/* Centré quand tout tient à l'écran, défilable sinon (petit téléphone, grands caractères). */}
         <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
-          <ThemedText type="subtitle" headingLevel={1} style={styles.centered}>
-            {t('home.title')}
-          </ThemedText>
+          <View style={styles.header}>
+            {/* Décoratif : le titre dit déjà le nom de l'app. */}
+            <View aria-hidden>
+              <Image source={require('../../assets/images/logo.png')} style={styles.logo} />
+            </View>
+            <ThemedText type="title" headingLevel={1} style={styles.centered}>
+              {t('home.title')}
+            </ThemedText>
+          </View>
 
           <MomentFilter value={moment} onChange={handleMomentChange} />
 
@@ -117,16 +123,16 @@ export default function HomeScreen() {
               <View style={styles.loading}>
                 {/* Décoratif : le texte dit déjà que ça charge. */}
                 <View aria-hidden>
-                  <ActivityIndicator color={theme.textSecondary} />
+                  <ActivityIndicator color={theme.colors.muted} />
                 </View>
-                <ThemedText themeColor="textSecondary">{t('home.loading')}</ThemedText>
+                <ThemedText themeColor="muted">{t('home.loading')}</ThemedText>
               </View>
             ) : problemKey ? (
               <ThemedText style={styles.centered}>{t(problemKey)}</ThemedText>
             ) : current ? (
               <ActivityCard activity={current} />
             ) : (
-              <ThemedText themeColor="textSecondary" style={styles.centered}>
+              <ThemedText themeColor="muted" style={styles.centered}>
                 {t('home.prompt')}
               </ThemedText>
             )}
@@ -138,17 +144,22 @@ export default function HomeScreen() {
             onPress={problemKey ? handleRetry : handleSurprise}
             style={({ pressed }) => [
               styles.button,
-              { backgroundColor: theme.text, opacity: isLoading ? 0.4 : pressed ? 0.8 : 1 },
+              focusRing(theme),
+              {
+                backgroundColor: theme.colors.accent,
+                boxShadow: glowShadow(theme),
+                opacity: isLoading ? 0.4 : pressed ? 0.8 : 1,
+              },
             ]}>
             {/* Un seul bouton : « Réessayer » en cas de problème (US-1.4),
                 « Relancer » une fois une fiche affichée (US-1.2). */}
-            <ThemedText style={{ color: theme.background }}>
+            <ThemedText type="bold" themeColor="accentForeground">
               {t(problemKey ? 'home.retry' : current ? 'home.reroll' : 'home.surpriseMe')}
             </ThemedText>
           </Pressable>
         </ScrollView>
       </SafeAreaView>
-    </ThemedView>
+    </View>
   );
 }
 
@@ -178,19 +189,23 @@ function ActivityCard({ activity }: { activity: Activity }) {
   const priceLabel = priceKey ? t(priceKey) : activity.price;
 
   return (
-    <ThemedView type="backgroundElement" style={styles.card}>
-      <ThemedText type="smallBold" themeColor="textSecondary">
+    <View
+      style={[
+        styles.card,
+        { backgroundColor: theme.colors.surface, borderColor: theme.colors.border },
+      ]}>
+      <ThemedText type="smallBold" themeColor="muted">
         {activity.neighborhood}
       </ThemedText>
-      <ThemedText headingLevel={2} style={styles.cardTitle}>
+      <ThemedText type="heading" headingLevel={2}>
         {activity.title}
       </ThemedText>
-      <ThemedView type="backgroundElement" style={styles.badges}>
+      <View style={styles.badges}>
         <Badge icon={CATEGORY_ICONS[activity.category]} label={t(`category.${activity.category}`)} />
         <Badge label={priceLabel} />
-      </ThemedView>
+      </View>
       <ThemedText>{activity.summary}</ThemedText>
-      <ThemedText type="small" themeColor="textSecondary">
+      <ThemedText type="small" themeColor="muted">
         {t('home.source', { name: activity.sourceName })}
       </ThemedText>
       {/* Lien vers l'article (US-2.2) : navigateur intégré sur mobile, nouvel onglet sur le web.
@@ -199,8 +214,8 @@ function ActivityCard({ activity }: { activity: Activity }) {
       <ExternalLink
         href={activity.sourceUrl as ExternalPathString}
         accessibilityRole="link"
-        style={styles.sourceLink}>
-        <ThemedText type="smallBold" style={{ color: theme.text }}>
+        style={StyleSheet.flatten([styles.sourceLink, focusRing(theme)])}>
+        <ThemedText type="smallBold" themeColor="accent" style={styles.link}>
           {t('home.readArticle')}
         </ThemedText>
       </ExternalLink>
@@ -208,13 +223,13 @@ function ActivityCard({ activity }: { activity: Activity }) {
         <ExternalLink
           href={dataLicenseUrl as ExternalPathString}
           accessibilityRole="link"
-          style={styles.sourceLink}>
-          <ThemedText type="small" themeColor="textSecondary">
+          style={StyleSheet.flatten([styles.sourceLink, focusRing(theme)])}>
+          <ThemedText type="small" themeColor="muted">
             {t('home.dataLicense')}
           </ThemedText>
         </ExternalLink>
       ) : null}
-    </ThemedView>
+    </View>
   );
 }
 
@@ -226,18 +241,27 @@ const styles = StyleSheet.create({
   },
   safeArea: {
     flex: 1,
-    maxWidth: MaxContentWidth,
+    maxWidth: maxContentWidth,
   },
   scroll: {
     flex: 1,
   },
   content: {
     flexGrow: 1,
-    paddingHorizontal: Spacing.four,
-    paddingVertical: Spacing.three,
+    paddingHorizontal: gap.screen,
+    paddingVertical: gap.section,
     justifyContent: 'center',
     alignItems: 'center',
-    gap: Spacing.four,
+    gap: space[5],
+  },
+  header: {
+    alignItems: 'center',
+    gap: space[3],
+  },
+  logo: {
+    width: space[8],
+    height: space[8],
+    borderRadius: radius.md,
   },
   centered: {
     textAlign: 'center',
@@ -247,33 +271,34 @@ const styles = StyleSheet.create({
   },
   loading: {
     alignItems: 'center',
-    gap: Spacing.two,
+    gap: gap.list,
   },
   card: {
-    padding: Spacing.four,
-    borderRadius: Spacing.three,
-    gap: Spacing.two,
+    padding: gap.card,
+    borderWidth: 1,
+    borderRadius: radius.md,
+    gap: gap.list,
   },
   badges: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: Spacing.two,
+    gap: gap.list,
   },
   sourceLink: {
     alignSelf: 'flex-start',
-    // Zone de clic de 44 px (20 de texte + 2 × 12). La marge négative absorbe une partie de cet
+    // Zone de clic d'au moins 44 px (texte + 2 × 12). La marge négative absorbe une partie de cet
     // espace, sans que deux liens qui se suivent se chevauchent.
-    paddingVertical: Spacing.one + Spacing.two,
-    marginVertical: -Spacing.one,
+    paddingVertical: space[3],
+    marginVertical: -space[1],
   },
-  cardTitle: {
-    fontSize: 22,
-    lineHeight: 28,
-    fontWeight: 600,
+  link: {
+    textDecorationLine: 'underline',
   },
   button: {
-    paddingVertical: Spacing.three,
-    paddingHorizontal: Spacing.five,
-    borderRadius: Spacing.six,
+    minHeight: touchTarget,
+    justifyContent: 'center',
+    paddingVertical: space[3],
+    paddingHorizontal: space[6],
+    borderRadius: radius.sm,
   },
 });

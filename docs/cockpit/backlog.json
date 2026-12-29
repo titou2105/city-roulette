@@ -4,7 +4,7 @@
     "name": "City Roulette",
     "tagline": "« Surprends-moi » : décider de sa sortie à Paris en 10 secondes, à partir de sources reconnues.",
     "repo": "titou2105/city-roulette",
-    "updatedAt": "2026-12-28"
+    "updatedAt": "2026-12-29"
   },
   "milestones": [
     {
@@ -240,7 +240,8 @@
         "L'écran fonctionne en thème clair et sombre."
       ],
       "size": "M",
-      "status": "todo",
+      "status": "done",
+      "doneAt": "2026-12-29",
       "note": "Plan B : reportable après la démo si on glisse avant le 1er décembre."
     },
     {
@@ -522,6 +523,21 @@
       ],
       "date": "2026-12-24",
       "decision": "Les deux : démarrer avec Que Faire à Paris (open data de la Ville) et demander en parallèle leur accord à Paris Secret, Sortir à Paris, Le Bonbon et Vivre Paris. La promesse parle de « sources reconnues » plutôt que de « blogs reconnus »."
+    },
+    {
+      "id": "D14",
+      "status": "decided",
+      "date": "2026-12-29",
+      "question": "L'identité posée par l'US-2.3 (accent rose, icône en dé penché) te convient-elle ?",
+      "decision": "Garder l'accent rose et l'icône en dé penché, vus par Thomas en clair et en sombre avec les vraies données.",
+      "options": [
+        "Garder le rose et le dé",
+        "Changer d'accent (violet, indigo, teal, bleu, orange ou sur mesure) : une ligne dans docs/design.md, puis build.mjs et npm run icons",
+        "Changer aussi l'icône"
+      ],
+      "related": [
+        "US-2.3"
+      ]
     }
   ],
   "risks": [

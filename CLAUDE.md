@@ -20,6 +20,7 @@ avec une fiche courte et un lien vers l'article source.
 - Vérifier les types : `npm run typecheck`
 - Linter : `npm run lint`
 - Mettre à jour les vraies sorties : `npm run collect` (réseau, sans clé ; fait chaque matin par `.github/workflows/collect.yml`, qui commite sur `main` ; en local, pour tester seulement : ne pas commiter le résultat)
+- Redessiner les icônes après un changement d'accent : `npm run icons`
 - Ajouter un paquet : `npx expo install <paquet>` (jamais `npm install` direct)
 - Régénérer le cockpit (après chaque modif de `backlog.json` ou `product.md`) :
   `node ~/projets/harnais/global/skills/cockpit/build.mjs` (`--check` pour vérifier sans générer)
@@ -28,7 +29,7 @@ avec une fiche courte et un lien vers l'article source.
 ## Structure
 - `src/app/` — écrans et routes (Expo Router : chaque fichier = un écran)
 - `src/components/` — composants réutilisables
-- `src/constants/`, `src/hooks/` — thème, hooks
+- `src/theme/` — design system : `theme.ts` **généré** (voir `docs/design.md`), mesures, polices, effets ; `src/hooks/` — hooks
 - `src/i18n/` — traductions (`en.ts` = référence, `fr.ts`) et hook `useTranslation`
 - `src/__tests__/` — tests Jest (jamais dans `src/app/` : chaque fichier y devient un écran)
 - `sources.json` — sources étudiées : flux, CGU, statut (`active`, `to-review` = à étudier, `rejected` = refusée), raison.
@@ -59,16 +60,17 @@ Ne jamais commiter `.env`.
   La langue suit l'appareil, anglais par défaut. Les contenus des activités ne sont pas traduits.
 
 ## Où on en est
-2026-12-28 — Démo minimale du 4 janvier prête (D12) : démo https://titou2105.github.io/city-roulette/ (US-3.1), README portfolio (US-4.1), cockpit sur `/cockpit/` (US-4.2).
-US-3.2 et 5.5 closes : « Démo » publie seule à chaque push sur `main` et après chaque collecte réussie (à la main : onglet Actions).
-Prochaine : US-2.3 (identité visuelle) : refaire ensuite les captures de `docs/screenshots/`. Le mode mock reste le défaut en local.
-À vérifier par Thomas : la démo sur un vrai téléphone, dont « Ce soir ». À trancher : sorties pour seniors, libellé « Lire l'article ». Thomas écrit aux 4 sites « à étudier » (D13).
+2026-12-29 — US-2.3 (identité visuelle) livrée : thème rose, police, icône en dé (D14 tranchée : on garde), clair et sombre. Le jalon M1 est complet.
+Prochaine US : US-5.6 (recevoir les sorties du jour sans mise à jour), à cadrer selon la DoR avant de démarrer.
+Le serveur de dev a manqué de mémoire le 28/12 : pour voir l'écran, `npx expo export --platform web` avec `EXPO_PUBLIC_DATA_PROVIDER=real`.
+À vérifier par Thomas sur un vrai téléphone : la démo (https://titou2105.github.io/city-roulette/), dont « Ce soir », l'icône et les halos du fond.
+À trancher : sorties pour seniors, libellé « Lire l'article ». Thomas écrit aux 4 sites « à étudier » (D13).
 
 ## Décisions
 Dans `docs/decisions.md` (lu à la demande). Les décisions produit vont dans le backlog.
 
 ## Feuille de route
-- [ ] MVP — Roulette
+- [x] MVP — Roulette
   - [x] Modèle de données `Activity` + ~20 activités mockées à Paris
   - [x] Interface `ActivityProvider` (mock / real) pilotée par `EXPO_PUBLIC_DATA_PROVIDER`
   - [x] Interface bilingue EN/FR (i18n)
