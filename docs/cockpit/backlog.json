@@ -371,7 +371,7 @@
         "Hors ligne, un tirage reste possible."
       ],
       "size": "S",
-      "status": "todo",
+      "status": "in_progress",
       "note": "Après l'US-5.5. Demande une adresse publique pour le fichier, donc le dépôt public ou GitHub Pages (US-3.1). Utile surtout sur mobile : la démo web peut être republiée après chaque collecte."
     },
     {
