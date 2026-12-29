@@ -48,6 +48,9 @@ jobs:
       - run: cp dist/+not-found.html dist/404.html
       # Le cockpit produit (vision, backlog) est une page autonome : on la publie à côté, sur /city-roulette/cockpit/.
       - run: mkdir -p dist/cockpit && cp docs/cockpit/index.html dist/cockpit/index.html
+      # Les sorties du jour, lues par l'app au démarrage (US-5.6). Des apps déjà installées lisent cette adresse :
+      # ne pas la changer, voir src/data/real-activity-provider.ts.
+      - run: mkdir -p dist/data && cp src/data/collected/que-faire-a-paris.json dist/data/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
