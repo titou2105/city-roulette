@@ -9,17 +9,17 @@ avec une fiche courte et un lien vers l'article source.
 
 ## Stack
 - Expo SDK 58 + Expo Router + TypeScript (modèle `default` de `create-expo-app`)
-- Données : mock par défaut (`src/mocks/`), ou vraies sorties de Que Faire à Paris (`src/data/collected/`)
+- Données : mock par défaut (`src/mocks/`), ou vraies sorties de Que Faire à Paris (lues en ligne, copie embarquée dans `src/data/collected/`)
 - Supabase plus tard, seulement si besoin (favoris, comptes)
 
 ## Commandes
 - Tout vérifier : `npm run check` (types + lint + tests ; lancé aussi par la CI GitHub à chaque push)
 - Lancer les tests : `npm test` (un seul fichier : `npx jest pick-random`)
 - Lancer en local : `npx expo start` (puis scanner le QR code avec Expo Go)
-- Lancer dans le navigateur : `npm run web`
+- Lancer dans le navigateur : `npm run web` (mémoire insuffisante : `npx expo export --platform web` avec `EXPO_PUBLIC_DATA_PROVIDER=real`)
 - Vérifier les types : `npm run typecheck`
 - Linter : `npm run lint`
-- Mettre à jour les vraies sorties : `npm run collect` (réseau, sans clé ; fait chaque matin par `.github/workflows/collect.yml`, qui commite sur `main` ; en local, pour tester seulement : ne pas commiter le résultat)
+- Mettre à jour les vraies sorties : `npm run collect` (réseau, sans clé ; fait chaque matin par `.github/workflows/collect.yml`, qui commite sur `main` ; en local, pour tester seulement : ne pas commiter le résultat ; en mode `real`, l'app affiche le fichier en ligne, pas celui du disque, sauf hors ligne)
 - Redessiner les icônes après un changement d'accent : `npm run icons`
 - Ajouter un paquet : `npx expo install <paquet>` (jamais `npm install` direct)
 - Régénérer le cockpit (après chaque modif de `backlog.json` ou `product.md`) :
@@ -60,10 +60,10 @@ Ne jamais commiter `.env`.
   La langue suit l'appareil, anglais par défaut. Les contenus des activités ne sont pas traduits.
 
 ## Où on en est
-2026-12-29 — US-2.3 (identité visuelle) livrée : thème rose, police, icône en dé (D14 tranchée : on garde), clair et sombre. Le jalon M1 est complet.
-Prochaine US : US-5.6 (recevoir les sorties du jour sans mise à jour), à cadrer selon la DoR avant de démarrer.
-Le serveur de dev a manqué de mémoire le 28/12 : pour voir l'écran, `npx expo export --platform web` avec `EXPO_PUBLIC_DATA_PROVIDER=real`.
-À vérifier par Thomas sur un vrai téléphone : la démo (https://titou2105.github.io/city-roulette/), dont « Ce soir », l'icône et les halos du fond.
+2026-12-29 — US-5.6 livrée : l'app lit les sorties du jour en ligne (fichier publié avec la démo), sinon la copie embarquée après 5 s ou hors ligne.
+Prochaine US : US-5.3 (résumés par l'IA), à cadrer ; l'API Claude est payante, accord de Thomas nécessaire.
+À surveiller : la collecte planifiée du 28/12 a échoué (l'API de la Ville n'a pas répondu en 60 s), et GitHub la lance souvent vers midi au lieu de 5 h.
+À vérifier par Thomas sur un vrai téléphone : la démo (https://titou2105.github.io/city-roulette/), dont « Ce soir », l'icône, les halos du fond. Le repli hors ligne ne se teste que dans l'app ouverte avec Expo Go ou installée.
 À trancher : sorties pour seniors, libellé « Lire l'article ». Thomas écrit aux 4 sites « à étudier » (D13).
 
 ## Décisions

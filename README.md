@@ -42,6 +42,9 @@ Both documents are in French.
 Screens only know one `ActivityProvider` interface. An environment variable selects the data behind it: made-up
 activities (`mock`) or real events (`real`). There is no server and no API key.
 
+Real events come from a JSON file published next to the demo, so an installed app gets fresh events without an update.
+If the file does not arrive within 5 seconds, or the phone is offline, the app uses the copy it was built with.
+
 ## Run locally
 
 You need [Node.js](https://nodejs.org) 24, the version used in CI.
