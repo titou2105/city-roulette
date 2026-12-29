@@ -60,16 +60,17 @@ Ne jamais commiter `.env`.
   La langue suit l'appareil, anglais par défaut. Les contenus des activités ne sont pas traduits.
 
 ## Où on en est
-2026-12-28 — US-2.3 (identité visuelle) construite sur la branche `us-2.3-identite-visuelle`, pas encore fusionnée : thème rose, police, icône en dé, clair et sombre vus à 375 px sur l'export web (données mock).
-Reste pour la livrer : refaire les captures de `docs/screenshots/` (export avec `EXPO_PUBLIC_DATA_PROVIDER=real`), `npm run check`, US `done`, agent `relecteur`, PR, CI verte, fusion. Le serveur de dev a manqué de mémoire le 28/12 : passer par `npx expo export`.
-La démo en ligne (https://titou2105.github.io/city-roulette/) montre encore l'ancien écran ; elle se republie à chaque push sur `main`.
-À vérifier par Thomas : la démo sur un vrai téléphone, dont « Ce soir ». À trancher : D14 (accent et icône), sorties pour seniors, libellé « Lire l'article ». Thomas écrit aux 4 sites « à étudier » (D13).
+2026-12-29 — US-2.3 (identité visuelle) livrée : thème rose, police, icône en dé (D14 tranchée : on garde), clair et sombre. Le jalon M1 est complet.
+Prochaine US : US-5.6 (recevoir les sorties du jour sans mise à jour), à cadrer selon la DoR avant de démarrer.
+Le serveur de dev a manqué de mémoire le 28/12 : pour voir l'écran, `npx expo export --platform web` avec `EXPO_PUBLIC_DATA_PROVIDER=real`.
+À vérifier par Thomas sur un vrai téléphone : la démo (https://titou2105.github.io/city-roulette/), dont « Ce soir », l'icône et les halos du fond.
+À trancher : sorties pour seniors, libellé « Lire l'article ». Thomas écrit aux 4 sites « à étudier » (D13).
 
 ## Décisions
 Dans `docs/decisions.md` (lu à la demande). Les décisions produit vont dans le backlog.
 
 ## Feuille de route
-- [ ] MVP — Roulette
+- [x] MVP — Roulette
   - [x] Modèle de données `Activity` + ~20 activités mockées à Paris
   - [x] Interface `ActivityProvider` (mock / real) pilotée par `EXPO_PUBLIC_DATA_PROVIDER`
   - [x] Interface bilingue EN/FR (i18n)

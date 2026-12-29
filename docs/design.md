@@ -15,7 +15,7 @@ En ouvrant l'app, on a envie d'appuyer sur le bouton, pas de réfléchir.
 
 ## Accent
 - Couleur : **rose** (`#be185d` en clair, `#f472b6` en sombre), pour les néons d'une soirée en ville.
-  Choix fait sans atelier (US-2.3), à confirmer par Thomas : décision D14 du backlog.
+  Confirmé par Thomas le 2026-12-29 (décision D14 du backlog), comme l'icône.
 - Où elle apparaît : bouton principal, moment choisi, lien vers l'article, focus, halo du fond et icône de l'app.
 - En changer : l'en-tête ci-dessus, `build.mjs`, puis `npm run icons` (l'icône reprend l'accent).
 
