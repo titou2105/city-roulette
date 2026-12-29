@@ -73,6 +73,7 @@ describe('activityProvider', () => {
   afterEach(() => {
     setChoice(initialChoice);
     jest.useRealTimers();
+    jest.restoreAllMocks();
   });
 
   // Le choix se fait au chargement du module : on le recharge avec la variable voulue.
@@ -91,6 +92,9 @@ describe('activityProvider', () => {
   test('uses the real source when the variable is "real"', async () => {
     // Au plus tard à minuit le jour de la collecte (heure de Paris) : aucune sortie n'est terminée.
     jest.useFakeTimers({ now: new Date(`${collected.collectedAt}T00:00:00+02:00`) });
+    // Pas de réseau dans les tests : c'est la copie embarquée qui est lue.
+    jest.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('Network request failed'));
+    jest.spyOn(console, 'warn').mockImplementation(() => {});
     const activities = await loadProvider('real').getActivities();
 
     expect(activities).toHaveLength(collected.activities.length);
