@@ -420,13 +420,13 @@
       "story": "En tant qu'utilisateur, je veux voir la liste des sorties du moment choisi, afin de comparer ce qui existe au lieu de m'en remettre au hasard.",
       "criteria": [
         "Depuis la roulette, « Tout voir » ouvre la liste des sorties du moment choisi (Ce soir, Ce week-end, Peu importe), triées par prochaine date, avec le nombre de résultats.",
-        "Chaque ligne montre le titre, le lieu, le prix et la prochaine séance (jour et heure), ou la date de fin si la source ne donne pas de séances.",
+        "Chaque ligne montre le titre, le lieu, le prix et la prochaine séance (jour, et heure si elle est connue), ou la date de fin si la source ne donne pas de séances. Une donnée fictive, sans date, s'affiche sans cette information.",
         "Un appui sur une ligne ouvre la page de la source ; le nom de la source et la licence sont visibles sur l'écran.",
         "La liste complète (environ 2 600 sorties) défile sans blocage dans la démo."
       ],
       "size": "S",
       "status": "todo",
-      "note": "Première US du M4. Aucune donnée nouvelle à collecter. L'app s'ouvre toujours sur la roulette (D15)."
+      "note": "Première US du M4. Aucune donnée nouvelle à collecter. L'app s'ouvre toujours sur la roulette (D15). « Ce soir » garde la règle actuelle (fin après 18 h) jusqu'à l'US-6.2."
     },
     {
       "id": "US-6.2",
@@ -440,7 +440,7 @@
       ],
       "size": "S",
       "status": "todo",
-      "note": "Remplace la règle de l'US-5.4 (D16). Mesuré pour le 2 janvier 2027 : 127 sorties avec l'ancienne règle, dont 70 commencent avant 17 h et ferment au plus tard à 19 h 30. Règle dans src/data/schedule-rules.ts."
+      "note": "Remplace la règle de l'US-5.4 (D16). Mesuré pour le 2 janvier 2027 : 127 sorties avec l'ancienne règle, dont 70 commencent avant 17 h et ferment au plus tard à 19 h 30. Règle dans src/data/schedule-rules.ts. Une fin après minuit compte comme après 20 h ; une séance sans heure de fin est jugée sur son début ; une séance sans horaire n'apparaît jamais dans « Ce soir » (inchangé)."
     },
     {
       "id": "US-6.3",
@@ -479,7 +479,7 @@
       "criteria": [
         "Depuis la liste, « Surprends-moi dans cette sélection » tire une sortie qui respecte tous les filtres actifs.",
         "Relancer ne répète pas une sortie avant d'avoir vu toute la sélection.",
-        "La fiche affiche la prochaine date et l'heure de la sortie."
+        "La fiche, tirée depuis l'accueil ou depuis la liste, affiche la prochaine date et l'heure de la sortie quand elles sont connues."
       ],
       "size": "S",
       "status": "todo",
@@ -497,7 +497,7 @@
       ],
       "size": "S",
       "status": "todo",
-      "note": "Après l'US-6.1. Mesuré le 1er janvier 2027 : 2 624 sorties pour 2 354 titres différents ; un même titre de concert revient jusqu'à 22 fois."
+      "note": "Après l'US-6.1. Mesuré le 1er janvier 2027 : 2 624 sorties pour 2 354 titres différents ; un même titre de concert revient jusqu'à 22 fois. Le nombre de résultats et les filtres portent sur les événements regroupés."
     },
     {
       "id": "US-14.1",
@@ -511,7 +511,7 @@
       ],
       "size": "S",
       "status": "todo",
-      "note": "Après le M4. La collecte doit ajouter la réservation (access_type, renseigné à 91 %) ; sans cette information, une sortie n'entre pas dans « Gratuit sans réserver »."
+      "note": "Après le M4. La collecte doit ajouter la réservation (access_type, renseigné à 91 %) ; sans cette information, une sortie n'entre pas dans « Gratuit sans réserver ». « Concert ce soir » s'appuie sur la règle du soir (US-6.2) et les types (US-6.3)."
     },
     {
       "id": "US-14.2",
