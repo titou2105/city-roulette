@@ -4,7 +4,7 @@
 
 ## En une phrase
 Pour les Parisiens de 25-35 ans qui ne savent pas quoi faire ce soir ou ce week-end :
-un bouton « Surprends-moi » tire une sortie au hasard, issue de sources reconnues (agenda de la Ville, blogs avec leur accord),
+trouver une sortie à sa façon (au hasard, en parcourant une liste filtrable, en se laissant guider), issue de sources reconnues (agenda de la Ville, blogs avec leur accord),
 avec une fiche courte et un lien vers l'article source.
 
 ## Stack
@@ -60,11 +60,11 @@ Ne jamais commiter `.env`.
   La langue suit l'appareil, anglais par défaut. Les contenus des activités ne sont pas traduits.
 
 ## Où on en est
-2026-12-29 — US-5.6 livrée : l'app lit les sorties du jour en ligne (fichier publié avec la démo), sinon la copie embarquée après 5 s ou hors ligne.
-Prochaine US : US-5.3 (résumés par l'IA), à cadrer ; l'API Claude est payante, accord de Thomas nécessaire.
-À surveiller : la collecte planifiée du 28/12 a échoué (l'API de la Ville n'a pas répondu en 60 s), et GitHub la lance souvent vers midi au lieu de 5 h.
-À vérifier par Thomas sur un vrai téléphone : la démo (https://titou2105.github.io/city-roulette/), dont « Ce soir », l'icône, les halos du fond. Le repli hors ligne ne se teste que dans l'app ouverte avec Expo Go ou installée.
-À trancher : sorties pour seniors, libellé « Lire l'article ». Thomas écrit aux 4 sites « à étudier » (D13).
+2027-01-02 — Nouvelle direction validée : plus qu'une roulette (liste, filtres, puis sélections, près de moi, duel). M1 à M3 terminés ; M4 « Explorer » visé le 31 janvier.
+Prochaine US : US-6.1 (parcourir les sorties, S), prête. Les résumés par l'IA (US-5.3) sont reportés.
+À trancher : D17 (sorties pour seniors), D18 (libellé « Lire l'article »), sans bloquer l'US-6.1. Thomas écrit aux 4 sites « à étudier » (D13), seul moyen d'avoir des restos et des bars.
+À surveiller : la collecte a échoué une fois (28/12, l'API de la Ville n'a pas répondu en 60 s) et tourne souvent vers midi au lieu de 5 h.
+À vérifier par Thomas sur un vrai téléphone : la démo (https://titou2105.github.io/city-roulette/), et le repli hors ligne dans l'app ouverte avec Expo Go.
 
 ## Décisions
 Dans `docs/decisions.md` (lu à la demande). Les décisions produit vont dans le backlog.
@@ -80,7 +80,8 @@ Dans `docs/decisions.md` (lu à la demande). Les décisions produit vont dans le
   - [x] Démo web sur GitHub Pages
   - [x] README portfolio
 - [x] Vraies données : `sources.json` + collecte automatique (GitHub Actions)
-- [ ] Mode liste filtrable
+- [ ] Explorer : liste, filtres, roulette dans la sélection (M4, cible : 31 janvier 2027)
+- [ ] Trouver autrement : sélections toutes prêtes, près de moi, duel (M5)
 - [ ] Mode swipe + likes (local, puis compte optionnel Supabase)
 - [ ] Résumés et personnalisation par LLM
 - [ ] Plus tard : autres grandes villes (Lyon, Montréal), compte Instagram
