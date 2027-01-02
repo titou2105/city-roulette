@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "project": {
     "name": "City Roulette",
-    "tagline": "« Surprends-moi » : décider de sa sortie à Paris en 10 secondes, à partir de sources reconnues.",
+    "tagline": "Trouver sa sortie à Paris, à sa façon : au hasard, en parcourant ou en se laissant guider, à partir de sources reconnues.",
     "repo": "titou2105/city-roulette",
-    "updatedAt": "2026-12-29"
+    "updatedAt": "2027-01-02"
   },
   "milestones": [
     {
@@ -26,6 +26,20 @@
       "title": "Vraies données",
       "goal": "Sorties réelles issues d'1-2 sources autorisées, collecte automatique.",
       "estimate": "~9 sessions",
+      "targetDate": null
+    },
+    {
+      "id": "M4",
+      "title": "Explorer",
+      "goal": "Parcourir toutes les sorties, les filtrer et tirer au sort dans sa sélection.",
+      "estimate": "~6 sessions",
+      "targetDate": "2027-01-31"
+    },
+    {
+      "id": "M5",
+      "title": "Trouver autrement",
+      "goal": "Trois autres façons de trouver une sortie : sélections toutes prêtes, près de moi, duel.",
+      "estimate": "~5 sessions",
       "targetDate": null
     },
     {
@@ -69,9 +83,19 @@
     },
     {
       "id": "E6",
-      "milestone": "LATER",
-      "title": "Mode liste filtrable",
-      "description": "Parcourir et filtrer (quand, budget, catégorie, quartier)."
+      "milestone": "M4",
+      "title": "Explorer toutes les sorties",
+      "description": "Parcourir la liste, la filtrer (moment, type, prix, arrondissement) et tirer au sort dedans.",
+      "outcome": "Garder la main quand le hasard ne suffit pas, sans se noyer : la liste s'ouvre sur le moment choisi, pas sur les 2 600 sorties de l'agenda.",
+      "doneWhen": "On peut partir de la liste, combiner les filtres et tirer une sortie dans le résultat, sans doublon."
+    },
+    {
+      "id": "E14",
+      "milestone": "M5",
+      "title": "Trouver autrement",
+      "description": "Sélections toutes prêtes, sorties près de moi, duel entre deux sorties.",
+      "outcome": "Aider à décider ceux qui ne veulent ni le hasard, ni régler des filtres.",
+      "doneWhen": "Les trois modes sont utilisables dans la démo, sur les vraies sorties."
     },
     {
       "id": "E7",
@@ -377,7 +401,7 @@
     },
     {
       "id": "US-5.3",
-      "epic": "E5",
+      "epic": "E9",
       "title": "Résumer avec l'IA",
       "story": "En tant qu'utilisateur, je veux un résumé court et vivant de chaque vraie sortie, afin de savoir en un coup d'œil si elle me tente.",
       "criteria": [
@@ -387,7 +411,135 @@
       ],
       "size": "M",
       "status": "todo",
-      "note": "Après l'US-5.5. Hors MVP. ⚠️ L'API Claude est payante : accord de Thomas avant de l'activer. La catégorie et le moment, prévus ici au départ, sont passés dans l'US-5.2 (catégorie) et l'US-5.4 (moment). La clé reste dans les secrets GitHub, jamais dans une variable EXPO_PUBLIC_*."
+      "note": "Reportée le 2027-01-02 à la demande de Thomas (D15) : déplacée de l'EPIC E5 (M3) vers E9 (plus tard), numéro conservé. Après l'US-5.5. ⚠️ L'API Claude est payante : accord de Thomas avant de l'activer. La catégorie et le moment, prévus ici au départ, sont passés dans l'US-5.2 (catégorie) et l'US-5.4 (moment). La clé reste dans les secrets GitHub, jamais dans une variable EXPO_PUBLIC_*."
+    },
+    {
+      "id": "US-6.1",
+      "epic": "E6",
+      "title": "Parcourir les sorties",
+      "story": "En tant qu'utilisateur, je veux voir la liste des sorties du moment choisi, afin de comparer ce qui existe au lieu de m'en remettre au hasard.",
+      "criteria": [
+        "Depuis la roulette, « Tout voir » ouvre la liste des sorties du moment choisi (Ce soir, Ce week-end, Peu importe), triées par prochaine date, avec le nombre de résultats.",
+        "Chaque ligne montre le titre, le lieu, le prix et la prochaine séance (jour, et heure si elle est connue), ou la date de fin si la source ne donne pas de séances. Une donnée fictive, sans date, s'affiche sans cette information.",
+        "Un appui sur une ligne ouvre la page de la source ; le nom de la source et la licence sont visibles sur l'écran.",
+        "La liste complète (environ 2 600 sorties) défile sans blocage dans la démo."
+      ],
+      "size": "S",
+      "status": "todo",
+      "note": "Première US du M4. Aucune donnée nouvelle à collecter. L'app s'ouvre toujours sur la roulette (D15). « Ce soir » garde la règle actuelle (fin après 18 h) jusqu'à l'US-6.2."
+    },
+    {
+      "id": "US-6.2",
+      "epic": "E6",
+      "title": "Voir de vraies sorties du soir",
+      "story": "En tant qu'utilisateur, je veux que « Ce soir » ne montre que des sorties de soirée, afin de ne pas tomber sur une expo qui ferme à 18 h 30.",
+      "criteria": [
+        "« Ce soir » garde les séances d'aujourd'hui, pas terminées, qui commencent à 17 h ou après, ou qui finissent après 20 h.",
+        "Une expo ouverte de 10 h à 18 h 30 n'apparaît pas dans « Ce soir ».",
+        "La roulette et la liste suivent la même règle ; des tests couvrent les limites de 17 h et de 20 h."
+      ],
+      "size": "S",
+      "status": "todo",
+      "note": "Remplace la règle de l'US-5.4 (D16). Mesuré pour le 2 janvier 2027 : 127 sorties avec l'ancienne règle, dont 70 commencent avant 17 h et ferment au plus tard à 19 h 30. Règle dans src/data/schedule-rules.ts. Une fin après minuit compte comme après 20 h ; une séance sans heure de fin est jugée sur son début ; une séance sans horaire n'apparaît jamais dans « Ce soir » (inchangé)."
+    },
+    {
+      "id": "US-6.3",
+      "epic": "E6",
+      "title": "Filtrer par type",
+      "story": "En tant qu'utilisateur, je veux choisir un ou plusieurs types de sorties (concert, théâtre, expo…), afin de ne voir que ce qui me tente.",
+      "criteria": [
+        "On peut choisir plusieurs types ; une sortie apparaît si elle a au moins un des types choisis.",
+        "Le nombre de résultats se met à jour à chaque choix.",
+        "Un geste efface tous les types choisis.",
+        "Les noms des types existent en anglais et en français."
+      ],
+      "size": "S",
+      "status": "todo",
+      "note": "Après l'US-6.1. Les catégories actuelles sont trop larges : « Spectacle » couvre 56 % des sorties. La collecte doit garder tous les types d'une sortie (aujourd'hui, ils ne sont que dans le résumé)."
+    },
+    {
+      "id": "US-6.4",
+      "epic": "E6",
+      "title": "Filtrer par prix et arrondissement",
+      "story": "En tant qu'utilisateur, je veux limiter la liste aux sorties gratuites ou à certains arrondissements, afin de respecter mon budget et d'éviter les longs trajets.",
+      "criteria": [
+        "On peut choisir « Gratuit » et un ou plusieurs arrondissements ; la banlieue est un choix à part.",
+        "Ces filtres se combinent avec le type et le moment.",
+        "Si rien ne correspond, un message le dit et propose d'effacer les filtres."
+      ],
+      "size": "S",
+      "status": "todo",
+      "note": "Après l'US-6.3. Pas de filtre par montant : le tarif est un texte libre, sans montant pour 20 % des sorties payantes. 96 % des sorties sont dans Paris."
+    },
+    {
+      "id": "US-6.5",
+      "epic": "E6",
+      "title": "Tirer au sort dans ma sélection",
+      "story": "En tant qu'utilisateur indécis, je veux lancer la roulette sur les sorties que j'ai filtrées, afin de décider vite sans sortir de mes envies.",
+      "criteria": [
+        "Depuis la liste, « Surprends-moi dans cette sélection » tire une sortie qui respecte tous les filtres actifs.",
+        "Relancer ne répète pas une sortie avant d'avoir vu toute la sélection.",
+        "La fiche, tirée depuis l'accueil ou depuis la liste, affiche la prochaine date et l'heure de la sortie quand elles sont connues."
+      ],
+      "size": "S",
+      "status": "todo",
+      "note": "Après l'US-6.4."
+    },
+    {
+      "id": "US-6.6",
+      "epic": "E6",
+      "title": "Regrouper les doublons",
+      "story": "En tant qu'utilisateur, je veux voir une seule fois un même événement, afin de parcourir la liste sans répétitions.",
+      "criteria": [
+        "Les sorties de même titre et de même lieu forment une seule ligne, avec toutes leurs dates.",
+        "La roulette compte un événement regroupé comme une seule sortie.",
+        "Deux événements de même titre dans des lieux différents restent séparés."
+      ],
+      "size": "S",
+      "status": "todo",
+      "note": "Après l'US-6.1. Mesuré le 1er janvier 2027 : 2 624 sorties pour 2 354 titres différents ; un même titre de concert revient jusqu'à 22 fois. Le nombre de résultats et les filtres portent sur les événements regroupés."
+    },
+    {
+      "id": "US-14.1",
+      "epic": "E14",
+      "title": "Choisir une sélection toute prête",
+      "story": "En tant qu'utilisateur pressé, je veux ouvrir une sélection déjà faite, afin de trouver une idée sans régler de filtres.",
+      "criteria": [
+        "Quatre sélections sont proposées : « Dernière chance » (expos qui finissent dans les 14 jours), « Gratuit sans réserver », « Concert ce soir » et « Bouger ».",
+        "Leur contenu est calculé à partir des dates du jour, sans choix manuel.",
+        "Une sélection vide n'est pas affichée."
+      ],
+      "size": "S",
+      "status": "todo",
+      "note": "Après le M4. La collecte doit ajouter la réservation (access_type, renseigné à 91 %) ; sans cette information, une sortie n'entre pas dans « Gratuit sans réserver ». « Concert ce soir » s'appuie sur la règle du soir (US-6.2) et les types (US-6.3)."
+    },
+    {
+      "id": "US-14.2",
+      "epic": "E14",
+      "title": "Trouver près de moi",
+      "story": "En tant qu'utilisateur déjà dehors, je veux voir les sorties les plus proches, afin de me décider sans traverser Paris.",
+      "criteria": [
+        "Avec mon accord pour la localisation, la liste est triée par distance, et la distance est affichée.",
+        "Si je refuse, l'app me propose de choisir un arrondissement.",
+        "La position reste sur le téléphone : elle n'est ni envoyée ni enregistrée."
+      ],
+      "size": "M",
+      "status": "todo",
+      "note": "Après l'US-6.4. La collecte doit ajouter les coordonnées (lat_lon, présentes pour presque toutes les sorties)."
+    },
+    {
+      "id": "US-14.3",
+      "epic": "E14",
+      "title": "Départager en duel",
+      "story": "En tant qu'utilisateur qui hésite, je veux choisir entre deux sorties à la fois, afin d'arriver à une seule sans comparer toute une liste.",
+      "criteria": [
+        "Deux sorties s'affichent côte à côte ; celle que je garde affronte la suivante.",
+        "Après 5 choix au plus, une seule sortie reste, avec sa fiche.",
+        "Le duel respecte les filtres actifs."
+      ],
+      "size": "M",
+      "status": "todo",
+      "note": "Après l'US-6.5. Le plus incertain des trois modes : à confirmer après l'usage du M4."
     }
   ],
   "decisions": [
@@ -539,6 +691,53 @@
       "related": [
         "US-2.3"
       ]
+    },
+    {
+      "id": "D15",
+      "status": "decided",
+      "date": "2027-01-02",
+      "question": "Quelle suite après la roulette et les vraies données ?",
+      "decision": "Faire mieux qu'une roulette : une liste, des filtres, puis trois autres façons de trouver (sélections toutes prêtes, près de moi, duel, dans cet ordre). L'app s'ouvre toujours sur la roulette, qui peut aussi tirer dans une sélection. Les résumés par l'IA sont reportés ; le swipe reste pour plus tard.",
+      "related": [
+        "E6",
+        "E14",
+        "E7",
+        "US-5.3"
+      ]
+    },
+    {
+      "id": "D16",
+      "status": "decided",
+      "date": "2027-01-02",
+      "question": "Qu'est-ce qu'une sortie de « Ce soir » ?",
+      "decision": "Une séance du jour qui commence à 17 h ou après, ou qui finit après 20 h. Remplace le seuil « finit après 18 h » de l'US-5.4.",
+      "related": [
+        "US-6.2"
+      ]
+    },
+    {
+      "id": "D17",
+      "status": "open",
+      "question": "Que faire des sorties réservées aux seniors (à partir de 55 ans ou plus, 19 sorties le 1er janvier 2027) ?",
+      "options": [
+        "Les écarter à la collecte : la cible a 25-35 ans",
+        "Les garder, l'âge étant indiqué dans le résumé"
+      ],
+      "related": [
+        "US-6.1"
+      ]
+    },
+    {
+      "id": "D18",
+      "status": "open",
+      "question": "Le lien « Lire l'article » mène à une page d'agenda, pas à un article : changer le libellé ?",
+      "options": [
+        "« Voir la page de l'événement »",
+        "Garder « Lire l'article »"
+      ],
+      "related": [
+        "US-6.1"
+      ]
     }
   ],
   "risks": [
@@ -565,6 +764,18 @@
       "risk": "Les résumés par LLM coûtent de l'argent (API Claude payante).",
       "impact": "low",
       "mitigation": "Règles simples d'abord ; LLM hors MVP, branchable par LLM_PROVIDER."
+    },
+    {
+      "id": "R5",
+      "risk": "La liste recrée le problème de départ : trop de choix, donc pas de décision.",
+      "impact": "high",
+      "mitigation": "Ouvrir la liste sur le moment choisi, afficher le nombre de résultats, regrouper les doublons (US-6.6) et permettre le tirage dans la sélection (US-6.5)."
+    },
+    {
+      "id": "R6",
+      "risk": "L'agenda de la Ville couvre mal les restos et les bars (12 sorties « À table » et 79 « Nuit » le 1er janvier 2027) : ces filtres paraîtront vides.",
+      "impact": "medium",
+      "mitigation": "Obtenir l'accord d'au moins un des 4 sites à étudier (D13) ; d'ici là, afficher le nombre de résultats."
     }
   ]
 }
